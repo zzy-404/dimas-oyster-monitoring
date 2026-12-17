@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dimas.local/schemas/dimas_result_v1.schema.json",
+  "title": "DI-MAS分析结果协议v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "window_id",
+    "analysis_route",
+    "status",
+    "risk_type",
+    "evidence_strength",
+    "summary",
+    "action",
+    "needs_human_review",
+    "event_context_used",
+    "eligible_for_detection_metric",
+    "trigger_reasons",
+    "evidence",
+    "agent_outputs",
+    "memory_candidate",
+    "processing"
+  ],
+  "properties": {
+    "schema_version": {"const": "dimas.result.v1"},
+    "window_id": {"type": "string", "minLength": 1, "maxLength": 128},
+    "analysis_route": {
+      "enum": [
+        "INPUT_ERROR",
+        "BASELINE_BUILDING",
+        "FAST_PATH_NORMAL",
+        "FULL_ANALYSIS_FORCED",
+        "FULL_ANALYSIS_EVENT",
+        "FULL_ANALYSIS_WATER",
+        "FULL_ANALYSIS_PHYSIO",
+        "FULL_ANALYSIS_SENSOR",
+        "FULL_ANALYSIS_COMBINED",
+        "ADJUDICATED",
+        "CONFLICT_REVIEWED",
+        "FIRST_PASS_FINAL",
+        "SECOND_PASS_FINAL"
+      ]
+    },
+    "status": {
+      "enum": ["normal", "watch", "warning", "sensor_check", "uncertain", "not_assessed", "input_error"]
+    },
+    "risk_type": {
+      "enum": ["none", "water_quality_shift", "physiological_deviation", "combined_anomaly", "sensor_anomaly", "insufficient_evidence"]
+    },
+    "evidence_strength": {"enum": ["low", "moderate", "high"]},
+    "summary": {"type": "string", "minLength": 1, "maxLength": 2000},
+    "action": {"type": "string", "minLength": 1, "maxLength": 2000},
+    "needs_human_review": {"type": "boolean"},
+    "event_context_used": {"type": "boolean"},
+    "eligible_for_detection_metric": {"type": "boolean"},
+    "trigger_reasons": {
+      "type": "array",
+      "items": {"type": "string", "maxLength": 500}
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source", "variable", "observation", "supports", "reliability"],
+        "properties": {
+          "source": {
+            "enum": ["deterministic", "water_quality_agent", "physiological_agent", "sensor_agent", "adjudicator", "conflict_reviewer"]
+          },
+          "variable": {"type": "string", "maxLength": 128},
+          "observation": {"type": "string", "maxLength": 1000},
+          "supports": {"type": "string", "maxLength": 128},
+          "reliability": {"enum": ["low", "moderate", "high"]}
+        }
+      }
+    },
+    "agent_outputs": {"type": "object"},
+    "memory_candidate": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["candidate_id", "case_type", "pattern", "evidence_window_ids", "review_status"],
+          "properties": {
+            "candidate_id": {"type": "string", "minLength": 1, "maxLength": 160},
+            "case_type": {
+              "enum": ["water_quality_shift", "physiological_deviation", "combined_anomaly", "sensor_anomaly", "uncertain_case"]
+            },
+            "pattern": {"type": "string", "minLength": 1, "maxLength": 2000},
+            "evidence_window_ids": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {"type": "string", "minLength": 1, "maxLength": 128}
+            },
+            "review_status": {"const": "pending"}
+          }
+        }
+      ]
+    },
+    "processing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["data_source", "force_full_analysis", "llm_invoked", "llm_call_count"],
+      "properties": {
+        "data_source": {"enum": ["live", "replay"]},
+        "force_full_analysis": {"type": "boolean"},
+        "llm_invoked": {"type": "boolean"},
+        "llm_call_count": {"type": "integer", "minimum": 0, "maximum": 7}
+      }
+    }
+  }
+}

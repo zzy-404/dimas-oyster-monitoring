@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dimas.local/schemas/dimas_heart_optical_capture_manifest_v1.schema.json",
+  "title": "DI-MAS八通道原始光学采集批次清单协议v1",
+  "description": "记录VCNL4040八通道原始光学采集文件的来源、映射、时间范围和完整性；不包含BPM或signal_quality。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "capture_id",
+    "run_id",
+    "tank_id",
+    "algorithm_status",
+    "data_semantics",
+    "device",
+    "channel_map",
+    "raw_csv_fields",
+    "timing",
+    "capture_summary",
+    "files"
+  ],
+  "properties": {
+    "schema_version": {"const": "dimas.heart.optical-capture-manifest.v1"},
+    "capture_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"},
+    "run_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"},
+    "tank_id": {"const": "tank01"},
+    "algorithm_status": {"const": "not_computed"},
+    "data_semantics": {"const": "raw_optical_counts_only"},
+    "device": {"$ref": "#/$defs/device"},
+    "channel_map": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "prefixItems": [
+        {"const": {"mux_channel": 0, "oyster_id": "O01"}},
+        {"const": {"mux_channel": 1, "oyster_id": "O02"}},
+        {"const": {"mux_channel": 2, "oyster_id": "O03"}},
+        {"const": {"mux_channel": 3, "oyster_id": "O04"}},
+        {"const": {"mux_channel": 4, "oyster_id": "O05"}},
+        {"const": {"mux_channel": 5, "oyster_id": "O06"}},
+        {"const": {"mux_channel": 6, "oyster_id": "O07"}},
+        {"const": {"mux_channel": 7, "oyster_id": "O08"}}
+      ],
+      "items": false,
+      "allOf": [
+        {"contains": {"properties": {"mux_channel": {"const": 0}}, "required": ["mux_channel"]}},
+        {"contains": {"properties": {"mux_channel": {"const": 1}}, "required": ["mux_channel"]}},
+        {"contains": {"properties": {"mux_channel": {"const": 2}}, "required": ["mux_channel"]}},
+        {"contains": {"properties": {"mux_channel": {"const": 3}}, "required": ["mux_channel"]}},
+        {"contains": {"properties": {"mux_channel": {"const": 4}}, "required": ["mux_channel"]}},
+        {"contains": {"properties": {"mux_channel": {"const": 5}}, "required": ["mux_channel"]}},
+        {"contains": {"properties": {"mux_channel": {"const": 6}}, "required": ["mux_channel"]}},
+        {"contains": {"properties": {"mux_channel": {"const": 7}}, "required": ["mux_channel"]}}
+      ]
+    },
+    "raw_csv_fields": {
+      "type": "array",
+      "prefixItems": [
+        {"const": "received_at_utc"},
+        {"const": "sample_time_us"},
+        {"const": "frame_seq"},
+        {"const": "mux_channel"},
+        {"const": "oyster_id"},
+        {"const": "prox_raw"},
+        {"const": "als_raw"},
+        {"const": "white_raw"},
+        {"const": "status"}
+      ],
+      "minItems": 9,
+      "maxItems": 9,
+      "items": false
+    },
+    "timing": {"$ref": "#/$defs/timing"},
+    "capture_summary": {"$ref": "#/$defs/capture_summary"},
+    "files": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "oneOf": [
+          {"$ref": "#/$defs/base_file"},
+          {"$ref": "#/$defs/sample_file"}
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "device": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "device_id",
+        "device_id_source",
+        "board_model",
+        "board_model_source",
+        "firmware_version",
+        "firmware_version_source",
+        "serial_baud",
+        "serial_baud_source"
+      ],
+      "properties": {
+        "device_id": {"type": "string", "minLength": 1, "maxLength": 128},
+        "device_id_source": {"const": "operator_declared"},
+        "board_model": {"type": "string", "minLength": 1, "maxLength": 128},
+        "board_model_source": {"const": "operator_declared"},
+        "firmware_version": {"type": "string", "minLength": 1, "maxLength": 128},
+        "firmware_version_source": {"const": "diagnostics_log"},
+        "serial_baud": {"type": "integer", "minimum": 1},
+        "serial_baud_source": {"const": "capture_configuration"}
+      }
+    },
+    "channel_map_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mux_channel", "oyster_id"],
+      "properties": {
+        "mux_channel": {"type": "integer", "minimum": 0, "maximum": 7},
+        "oyster_id": {"enum": ["O01", "O02", "O03", "O04", "O05", "O06", "O07", "O08"]}
+      }
+    },
+    "timing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "device_time_basis",
+        "first_sample_time_us",
+        "last_sample_time_us",
+        "received_time_basis",
+        "first_received_at_utc",
+        "last_received_at_utc"
+      ],
+      "properties": {
+        "device_time_basis": {"const": "esp_timer_since_boot_us"},
+        "first_sample_time_us": {"type": "integer", "minimum": 0},
+        "last_sample_time_us": {"type": "integer", "minimum": 0},
+        "received_time_basis": {"const": "server_utc"},
+        "first_received_at_utc": {"type": "string", "format": "date-time", "pattern": "Z$"},
+        "last_received_at_utc": {"type": "string", "format": "date-time", "pattern": "Z$"}
+      }
+    },
+    "capture_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "capture_status",
+        "capture_reasons",
+        "capture_interrupted",
+        "row_count",
+        "sample_file_count",
+        "first_frame_seq",
+        "last_frame_seq",
+        "invalid_line_count",
+        "firmware_warning_count",
+        "firmware_fatal_count"
+      ],
+      "properties": {
+        "capture_status": {"enum": ["pass", "fail", "incomplete"]},
+        "capture_reasons": {"type": "array", "items": {"type": "string"}},
+        "capture_interrupted": {"type": "boolean"},
+        "row_count": {"type": "integer", "minimum": 0},
+        "sample_file_count": {"type": "integer", "minimum": 0},
+        "first_frame_seq": {"type": "integer", "minimum": 0},
+        "last_frame_seq": {"type": "integer", "minimum": 0},
+        "invalid_line_count": {"type": "integer", "minimum": 0},
+        "firmware_warning_count": {"type": "integer", "minimum": 0},
+        "firmware_fatal_count": {"type": "integer", "minimum": 0}
+      }
+    },
+    "base_file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "role", "size_bytes", "line_count", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "role": {"enum": ["capture_summary", "device_diagnostics"]},
+        "size_bytes": {"type": "integer", "minimum": 0},
+        "line_count": {"type": "integer", "minimum": 0},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "sample_file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "role", "size_bytes", "line_count", "sha256", "data_row_count"],
+      "properties": {
+        "path": {"type": "string", "pattern": "^samples/part_[0-9]{3}\\.csv$"},
+        "role": {"const": "raw_optical_samples"},
+        "size_bytes": {"type": "integer", "minimum": 0},
+        "line_count": {"type": "integer", "minimum": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "data_row_count": {"type": "integer", "minimum": 1}
+      }
+    }
+  }
+}

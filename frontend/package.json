@@ -1,0 +1,25 @@
+{
+  "name": "dimas-dashboard",
+  "private": true,
+  "version": "0.7.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json && vite build",
+    "test": "vitest"
+  },
+  "dependencies": {
+    "echarts": "5.6.0",
+    "lucide-vue-next": "0.468.0",
+    "vue": "3.5.18"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "5.2.4",
+    "@vue/test-utils": "2.4.6",
+    "jsdom": "26.1.0",
+    "typescript": "5.7.3",
+    "vite": "6.1.0",
+    "vitest": "3.2.4",
+    "vue-tsc": "2.2.10"
+  }
+}

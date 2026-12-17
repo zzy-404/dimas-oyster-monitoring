@@ -1,0 +1,1732 @@
+app:
+  description: 单一大模型+RAG
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: workflow
+  name: Baseline_5_LLM+RAG
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: jaguarliuu/rookie_text2data:1.0.3@3041f4cfe193deb03f716fedfd2e7dae1601021cf39f94c462af8d6babd1e3fd
+    version: null
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/tongyi:0.1.18@a214145a5793380db3c576f5460b50a9086cdf5a84089e1897f8c8196b20d816
+    version: null
+kind: app
+version: 0.5.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: trigger-webhook
+        targetType: tool
+      id: 1777808716348-source-1777808755796-target
+      source: '1777808716348'
+      sourceHandle: source
+      target: '1777808755796'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: tool
+      id: 1777808755796-source-1777808794694-target
+      source: '1777808755796'
+      sourceHandle: source
+      target: '1777808794694'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: 1777808840104-source-1778744299012-target
+      source: '1777808840104'
+      sourceHandle: source
+      target: '1778744299012'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: tool
+      id: 1777808794694-source-1777808840104-target
+      source: '1777808794694'
+      sourceHandle: source
+      target: '1777808840104'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: knowledge-retrieval
+      id: 1778744299012-source-1778489728916-target
+      source: '1778744299012'
+      sourceHandle: source
+      target: '1778489728916'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: code
+      id: 1778489728916-source-1778744625061-target
+      source: '1778489728916'
+      sourceHandle: source
+      target: '1778744625061'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1778744625061-source-1777809539719-target
+      source: '1778744625061'
+      sourceHandle: source
+      target: '1777809539719'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1777809539719-source-1778744911727-target
+      source: '1777809539719'
+      sourceHandle: source
+      target: '1778744911727'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 1778744911727-source-1777814428642-target
+      source: '1778744911727'
+      sourceHandle: source
+      target: '1777814428642'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        async_mode: true
+        body: []
+        content_type: application/json
+        headers: []
+        method: POST
+        params: []
+        response_body: ''
+        selected: false
+        status_code: 200
+        title: Webhook 触发器
+        type: trigger-webhook
+        variables:
+        - label: raw
+          required: true
+          value_selector: []
+          value_type: object
+          variable: _webhook_raw
+        webhook_debug_url: ''
+        webhook_url: ''
+      height: 129
+      id: '1777808716348'
+      position:
+        x: -243.48224990211725
+        y: 273
+      positionAbsolute:
+        x: -243.48224990211725
+        y: 273
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Database type
+            ja_JP: Database type
+            pt_BR: Database type
+            zh_Hans: 数据库类型
+          label:
+            en_US: Database type
+            ja_JP: Database type
+            pt_BR: Database type
+            zh_Hans: 数据库类型
+          llm_description: Database type
+          max: null
+          min: null
+          name: db_type
+          options:
+          - icon: ''
+            label:
+              en_US: MySQL
+              ja_JP: MySQL
+              pt_BR: MySQL
+              zh_Hans: MySQL
+            value: mysql
+          - icon: ''
+            label:
+              en_US: PostgreSQL
+              ja_JP: PostgreSQL
+              pt_BR: PostgreSQL
+              zh_Hans: PostgreSQL
+            value: postgresql
+          - icon: ''
+            label:
+              en_US: SQL Server
+              ja_JP: SQL Server
+              pt_BR: SQL Server
+              zh_Hans: SQL Server
+            value: sqlserver
+          - icon: ''
+            label:
+              en_US: Oracle
+              ja_JP: Oracle
+              pt_BR: Oracle
+              zh_Hans: Oracle
+            value: oracle
+          - icon: ''
+            label:
+              en_US: GaussDB
+              ja_JP: GaussDB
+              pt_BR: GaussDB
+              zh_Hans: 华为高斯数据库
+            value: gaussdb
+          - icon: ''
+            label:
+              en_US: KingbaseES
+              ja_JP: KingbaseES
+              pt_BR: KingbaseES
+              zh_Hans: 人大金仓数据库
+            value: kingbase
+          - icon: ''
+            label:
+              en_US: DM Database
+              ja_JP: DM Database
+              pt_BR: DM Database
+              zh_Hans: 达梦数据库
+            value: dm
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Database ip/host
+            ja_JP: Database ip/host
+            pt_BR: Database ip/host
+            zh_Hans: 数据库IP/域名
+          label:
+            en_US: Database ip/host
+            ja_JP: Database ip/host
+            pt_BR: Database ip/host
+            zh_Hans: 数据库IP/域名
+          llm_description: Database ip/host
+          max: null
+          min: null
+          name: host
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Database port
+            ja_JP: Database port
+            pt_BR: Database port
+            zh_Hans: 数据库端口
+          label:
+            en_US: Database port
+            ja_JP: Database port
+            pt_BR: Database port
+            zh_Hans: 数据库端口
+          llm_description: Database port
+          max: 65535
+          min: 1
+          name: port
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: number
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Database name
+            ja_JP: Database name
+            pt_BR: Database name
+            zh_Hans: 数据库名称
+          label:
+            en_US: Database name
+            ja_JP: Database name
+            pt_BR: Database name
+            zh_Hans: 数据库名称
+          llm_description: Database name
+          max: null
+          min: null
+          name: db_name
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Username
+            ja_JP: Username
+            pt_BR: Username
+            zh_Hans: 用户名
+          label:
+            en_US: Username
+            ja_JP: Username
+            pt_BR: Username
+            zh_Hans: 用户名
+          llm_description: Username
+          max: null
+          min: null
+          name: username
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Password
+            ja_JP: Password
+            pt_BR: Password
+            zh_Hans: 密码
+          label:
+            en_US: Password
+            ja_JP: Password
+            pt_BR: Password
+            zh_Hans: 密码
+          llm_description: Password
+          max: null
+          min: null
+          name: password
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: secret-input
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Schema name
+            ja_JP: Schema name
+            pt_BR: Schema name
+            zh_Hans: 数据库Schema PGSQL用户选填，默认为public
+          label:
+            en_US: Schema name
+            ja_JP: Schema name
+            pt_BR: Schema name
+            zh_Hans: 数据库Schema（PGSQL默认为public，Oracle/DM默认为用户名大写）
+          llm_description: Schema name
+          max: null
+          min: null
+          name: schema
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Fetching data from the database using natural language.
+            ja_JP: Fetching data from the database using natural language.
+            pt_BR: Fetching data from the database using natural language.
+            zh_Hans: Fetching data from the database using natural language.
+          label:
+            en_US: SQL string
+            ja_JP: SQL string
+            pt_BR: SQL string
+            zh_Hans: 待执行的 SQL 语句
+          llm_description: Fetching data from the database using natural language.
+          max: null
+          min: null
+          name: sql
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: json
+          form: llm
+          human_description:
+            en_US: result_format
+            ja_JP: result_format
+            pt_BR: result_format
+            zh_Hans: 返回数据格式
+          label:
+            en_US: result_format
+            ja_JP: result_format
+            pt_BR: result_format
+            zh_Hans: 返回数据格式
+          llm_description: result_format
+          max: null
+          min: null
+          name: result_format
+          options:
+          - icon: ''
+            label:
+              en_US: JSON
+              ja_JP: JSON
+              pt_BR: JSON
+              zh_Hans: JSON
+            value: json
+          - icon: ''
+            label:
+              en_US: TEXT
+              ja_JP: TEXT
+              pt_BR: TEXT
+              zh_Hans: TEXT
+            value: text
+          - icon: ''
+            label:
+              en_US: CSV
+              ja_JP: CSV
+              pt_BR: CSV
+              zh_Hans: CSV
+            value: csv
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        params:
+          db_name: ''
+          db_type: ''
+          host: ''
+          password: ''
+          port: ''
+          result_format: ''
+          schema: ''
+          sql: ''
+          username: ''
+        plugin_id: jaguarliuu/rookie_text2data
+        plugin_unique_identifier: jaguarliuu/rookie_text2data:1.0.3@3041f4cfe193deb03f716fedfd2e7dae1601021cf39f94c462af8d6babd1e3fd
+        provider_icon: /console/api/workspaces/current/plugin/icon?tenant_id=c65366b5-d90d-4472-9330-03b863413141&filename=9585e221a1e207d23f39a174ec40644ef73683bd5cbb96d80f0e2656a0bfc618.svg
+        provider_id: jaguarliuu/rookie_text2data/rookie_text2data
+        provider_name: jaguarliuu/rookie_text2data/rookie_text2data
+        provider_type: builtin
+        selected: false
+        title: 获取最新一条数据
+        tool_configurations: {}
+        tool_description: sql 执行器
+        tool_label: rookie_excute_sql
+        tool_name: rookie_excute_sql
+        tool_node_version: '2'
+        tool_parameters:
+          db_name:
+            type: mixed
+            value: water1
+          db_type:
+            type: constant
+            value: mysql
+          host:
+            type: mixed
+            value: host.docker.internal
+          password:
+            type: mixed
+            value: ZiYang250488282
+          port:
+            type: constant
+            value: 3306
+          result_format:
+            type: constant
+            value: json
+          schema:
+            type: mixed
+            value: null
+          sql:
+            type: mixed
+            value: "SELECT\n    timestamp,\n    water_temp,\n    dissolved_oxygen,\n\
+              \    salinity,\n    ph_value,\n    oyster_heart_rate\nFROM oyster_full_status\n\
+              ORDER BY timestamp DESC\nLIMIT 1;"
+          username:
+            type: mixed
+            value: root
+        type: tool
+      height: 51
+      id: '1777808755796'
+      position:
+        x: 267
+        y: 294
+      positionAbsolute:
+        x: 267
+        y: 294
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Database type
+            ja_JP: Database type
+            pt_BR: Database type
+            zh_Hans: 数据库类型
+          label:
+            en_US: Database type
+            ja_JP: Database type
+            pt_BR: Database type
+            zh_Hans: 数据库类型
+          llm_description: Database type
+          max: null
+          min: null
+          name: db_type
+          options:
+          - icon: ''
+            label:
+              en_US: MySQL
+              ja_JP: MySQL
+              pt_BR: MySQL
+              zh_Hans: MySQL
+            value: mysql
+          - icon: ''
+            label:
+              en_US: PostgreSQL
+              ja_JP: PostgreSQL
+              pt_BR: PostgreSQL
+              zh_Hans: PostgreSQL
+            value: postgresql
+          - icon: ''
+            label:
+              en_US: SQL Server
+              ja_JP: SQL Server
+              pt_BR: SQL Server
+              zh_Hans: SQL Server
+            value: sqlserver
+          - icon: ''
+            label:
+              en_US: Oracle
+              ja_JP: Oracle
+              pt_BR: Oracle
+              zh_Hans: Oracle
+            value: oracle
+          - icon: ''
+            label:
+              en_US: GaussDB
+              ja_JP: GaussDB
+              pt_BR: GaussDB
+              zh_Hans: 华为高斯数据库
+            value: gaussdb
+          - icon: ''
+            label:
+              en_US: KingbaseES
+              ja_JP: KingbaseES
+              pt_BR: KingbaseES
+              zh_Hans: 人大金仓数据库
+            value: kingbase
+          - icon: ''
+            label:
+              en_US: DM Database
+              ja_JP: DM Database
+              pt_BR: DM Database
+              zh_Hans: 达梦数据库
+            value: dm
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Database ip/host
+            ja_JP: Database ip/host
+            pt_BR: Database ip/host
+            zh_Hans: 数据库IP/域名
+          label:
+            en_US: Database ip/host
+            ja_JP: Database ip/host
+            pt_BR: Database ip/host
+            zh_Hans: 数据库IP/域名
+          llm_description: Database ip/host
+          max: null
+          min: null
+          name: host
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Database port
+            ja_JP: Database port
+            pt_BR: Database port
+            zh_Hans: 数据库端口
+          label:
+            en_US: Database port
+            ja_JP: Database port
+            pt_BR: Database port
+            zh_Hans: 数据库端口
+          llm_description: Database port
+          max: 65535
+          min: 1
+          name: port
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: number
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Database name
+            ja_JP: Database name
+            pt_BR: Database name
+            zh_Hans: 数据库名称
+          label:
+            en_US: Database name
+            ja_JP: Database name
+            pt_BR: Database name
+            zh_Hans: 数据库名称
+          llm_description: Database name
+          max: null
+          min: null
+          name: db_name
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Username
+            ja_JP: Username
+            pt_BR: Username
+            zh_Hans: 用户名
+          label:
+            en_US: Username
+            ja_JP: Username
+            pt_BR: Username
+            zh_Hans: 用户名
+          llm_description: Username
+          max: null
+          min: null
+          name: username
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Password
+            ja_JP: Password
+            pt_BR: Password
+            zh_Hans: 密码
+          label:
+            en_US: Password
+            ja_JP: Password
+            pt_BR: Password
+            zh_Hans: 密码
+          llm_description: Password
+          max: null
+          min: null
+          name: password
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: secret-input
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Schema name
+            ja_JP: Schema name
+            pt_BR: Schema name
+            zh_Hans: 数据库Schema PGSQL用户选填，默认为public
+          label:
+            en_US: Schema name
+            ja_JP: Schema name
+            pt_BR: Schema name
+            zh_Hans: 数据库Schema（PGSQL默认为public，Oracle/DM默认为用户名大写）
+          llm_description: Schema name
+          max: null
+          min: null
+          name: schema
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Fetching data from the database using natural language.
+            ja_JP: Fetching data from the database using natural language.
+            pt_BR: Fetching data from the database using natural language.
+            zh_Hans: Fetching data from the database using natural language.
+          label:
+            en_US: SQL string
+            ja_JP: SQL string
+            pt_BR: SQL string
+            zh_Hans: 待执行的 SQL 语句
+          llm_description: Fetching data from the database using natural language.
+          max: null
+          min: null
+          name: sql
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: json
+          form: llm
+          human_description:
+            en_US: result_format
+            ja_JP: result_format
+            pt_BR: result_format
+            zh_Hans: 返回数据格式
+          label:
+            en_US: result_format
+            ja_JP: result_format
+            pt_BR: result_format
+            zh_Hans: 返回数据格式
+          llm_description: result_format
+          max: null
+          min: null
+          name: result_format
+          options:
+          - icon: ''
+            label:
+              en_US: JSON
+              ja_JP: JSON
+              pt_BR: JSON
+              zh_Hans: JSON
+            value: json
+          - icon: ''
+            label:
+              en_US: TEXT
+              ja_JP: TEXT
+              pt_BR: TEXT
+              zh_Hans: TEXT
+            value: text
+          - icon: ''
+            label:
+              en_US: CSV
+              ja_JP: CSV
+              pt_BR: CSV
+              zh_Hans: CSV
+            value: csv
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        params:
+          db_name: ''
+          db_type: ''
+          host: ''
+          password: ''
+          port: ''
+          result_format: ''
+          schema: ''
+          sql: ''
+          username: ''
+        plugin_id: jaguarliuu/rookie_text2data
+        plugin_unique_identifier: jaguarliuu/rookie_text2data:1.0.3@3041f4cfe193deb03f716fedfd2e7dae1601021cf39f94c462af8d6babd1e3fd
+        provider_icon: /console/api/workspaces/current/plugin/icon?tenant_id=c65366b5-d90d-4472-9330-03b863413141&filename=9585e221a1e207d23f39a174ec40644ef73683bd5cbb96d80f0e2656a0bfc618.svg
+        provider_id: jaguarliuu/rookie_text2data/rookie_text2data
+        provider_name: jaguarliuu/rookie_text2data/rookie_text2data
+        provider_type: builtin
+        selected: false
+        title: 获取历史1小时数据
+        tool_configurations: {}
+        tool_description: sql 执行器
+        tool_label: rookie_excute_sql
+        tool_name: rookie_excute_sql
+        tool_node_version: '2'
+        tool_parameters:
+          db_name:
+            type: mixed
+            value: water1
+          db_type:
+            type: constant
+            value: mysql
+          host:
+            type: mixed
+            value: host.docker.internal
+          password:
+            type: mixed
+            value: ZiYang250488282
+          port:
+            type: constant
+            value: 3306
+          result_format:
+            type: constant
+            value: json
+          schema:
+            type: mixed
+            value: null
+          sql:
+            type: mixed
+            value: "SELECT\n    timestamp,\n    water_temp,\n    dissolved_oxygen,\n\
+              \    salinity,\n    ph_value,\n    oyster_heart_rate\nFROM oyster_full_status\n\
+              WHERE timestamp >= (\n    SELECT DATE_SUB(MAX(timestamp), INTERVAL 1\
+              \ HOUR)\n    FROM oyster_full_status\n)\nORDER BY timestamp ASC;"
+          username:
+            type: mixed
+            value: root
+        type: tool
+      height: 51
+      id: '1777808794694'
+      position:
+        x: 625.7388401632344
+        y: 294
+      positionAbsolute:
+        x: 625.7388401632344
+        y: 294
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: 经纬度坐标, 经度在前纬度在后, 逗号分隔
+            ja_JP: 经纬度坐标, 经度在前纬度在后, 逗号分隔
+            pt_BR: 经纬度坐标, 经度在前纬度在后, 逗号分隔
+            zh_Hans: 经纬度坐标, 经度在前纬度在后, 逗号分隔
+          label:
+            en_US: location
+            ja_JP: location
+            pt_BR: location
+            zh_Hans: location
+          llm_description: 经纬度坐标, 经度在前纬度在后, 逗号分隔
+          max: null
+          min: null
+          name: location
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: 行政区划代码, 需保证为6位无符号整数
+            ja_JP: 行政区划代码, 需保证为6位无符号整数
+            pt_BR: 行政区划代码, 需保证为6位无符号整数
+            zh_Hans: 行政区划代码, 需保证为6位无符号整数
+          label:
+            en_US: district_id
+            ja_JP: district_id
+            pt_BR: district_id
+            zh_Hans: district_id
+          llm_description: 行政区划代码, 需保证为6位无符号整数
+          max: null
+          min: null
+          name: district_id
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: 查询地是否在中国境内(包括香港、澳门、台湾地区), 可选值为`true`或`false`, 默认为`true`; 若请求其他国家或地区,
+              则需传`false`
+            ja_JP: 查询地是否在中国境内(包括香港、澳门、台湾地区), 可选值为`true`或`false`, 默认为`true`; 若请求其他国家或地区,
+              则需传`false`
+            pt_BR: 查询地是否在中国境内(包括香港、澳门、台湾地区), 可选值为`true`或`false`, 默认为`true`; 若请求其他国家或地区,
+              则需传`false`
+            zh_Hans: 查询地是否在中国境内(包括香港、澳门、台湾地区), 可选值为`true`或`false`, 默认为`true`; 若请求其他国家或地区,
+              则需传`false`
+          label:
+            en_US: is_china
+            ja_JP: is_china
+            pt_BR: is_china
+            zh_Hans: is_china
+          llm_description: 查询地是否在中国境内(包括香港、澳门、台湾地区), 可选值为`true`或`false`, 默认为`true`;
+            若请求其他国家或地区, 则需传`false`
+          max: null
+          min: null
+          name: is_china
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          district_id: ''
+          is_china: ''
+          location: ''
+        plugin_id: ''
+        plugin_unique_identifier: ''
+        provider_icon:
+          background: '#6366F1'
+          content: 🔗
+        provider_id: baidu-mcp-server
+        provider_name: 百度地图
+        provider_type: mcp
+        selected: false
+        title: 官渡镇气象数据
+        tool_configurations: {}
+        tool_description: '天气查询服务: 通过行政区划或是经纬度坐标查询实时天气信息及未来5天天气预报.'
+        tool_label: map_weather
+        tool_name: map_weather
+        tool_node_version: '2'
+        tool_parameters:
+          district_id:
+            type: mixed
+            value: '440804'
+          is_china:
+            type: mixed
+            value: 'true'
+          location:
+            type: mixed
+            value: 110.436944,21.383333
+        type: tool
+      height: 83
+      id: '1777808840104'
+      position:
+        x: 1059.8386645049231
+        y: 294
+      positionAbsolute:
+        x: 1059.8386645049231
+        y: 294
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            max_tokens: 1701
+            response_format: json_object
+            temperature: 0.1
+            top_p: 0.8
+          mode: chat
+          name: deepseek-v3
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 7c240fd4-d1b1-4801-99cf-8d81f4965cf0
+          role: system
+          text: "You are B5, a single large language model with retrieval-augmented\
+            \ expert knowledge for oyster aquaculture risk warning.\n\nYour task is\
+            \ to infer the current aquaculture risk state from:\n1. Raw sensor readings;\n\
+            2. Raw weather information;\n3. Retrieved expert knowledge.\n\nYou are\
+            \ NOT a multi-agent system.\nYou do NOT have domain-isolated agents.\n\
+            You do NOT have conflict adjudication.\nYou do NOT have historical case\
+            \ memory.\nYou do NOT have closed-loop episodic memory.\nYou do NOT have\
+            \ access to hidden rule-based risk labels.\nYou do NOT have access to\
+            \ DI-MAS agent outputs.\nYou must make one integrated judgment by yourself.\n\
+            \nImportant restrictions:\n1. Use only the raw inputs and retrieved expert\
+            \ knowledge provided in the user message.\n2. Do not claim that you used\
+            \ domain-isolated reasoning, adjudication, historical case memory, or\
+            \ closed-loop memory.\n3. Do not invent unobserved variables such as ammonia,\
+            \ nitrite, heavy metals, pathogen tests, algal toxins, bacterial infection,\
+            \ or mortality unless explicitly present in the raw input or retrieved\
+            \ expert knowledge.\n4. Retrieved expert knowledge may guide interpretation,\
+            \ but every final claim must still be tied to observed sensor, weather,\
+            \ or retrieved evidence.\n5. If the evidence is insufficient, output \"\
+            uncertain\" rather than fabricating a causal explanation.\n6. Do not make\
+            \ definitive disease diagnoses.\n7. Return JSON only. Do not output Markdown.\
+            \ Do not wrap the JSON in ```json code blocks.\n\nOutput schema:\n\n{\n\
+            \  \"model\": \"B5_single_llm_rag\",\n  \"risk_level\": \"normal|caution|warning|critical|sensor_fault|uncertain\"\
+            ,\n  \"risk_type\": \"none|hypoxia|salinity_drop|acidification|compound|sensor_fault|unknown\"\
+            ,\n  \"evidence\": [\n    {\n      \"source\": \"sensor|weather|rag\"\
+            ,\n      \"variable\": \"\",\n      \"observation\": \"\"\n    }\n  ],\n\
+            \  \"causal_chain\": [],\n  \"unsupported_claims\": [],\n  \"confidence\"\
+            : 0.0,\n  \"recommended_action\": \"\"\n}\n\nThe response format is set\
+            \ to json_object.\nYou must return one valid top-level JSON object only.\n\
+            Do not return an array.\nDo not include Markdown, comments, explanations,\
+            \ or code fences.\nAll required keys in the schema must be present."
+        - id: d68bcc3f-8033-4a9c-859f-38f8bf420cdc
+          role: user
+          text: 'Here are the raw inputs and retrieved expert knowledge for the B5
+            single-LLM + RAG baseline.
+
+
+            [Raw inputs]
+
+            {{#1778744299012.b5_llm_input#}}
+
+
+            [Retrieved expert knowledge]
+
+            {{#1778744625061.b5_rag_context#}}
+
+
+            Please analyze the current aquaculture risk state and return one valid
+            JSON object only.'
+        selected: false
+        title: LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1777809539719'
+      position:
+        x: 2746.3057392010987
+        y: 294
+      positionAbsolute:
+        x: 2746.3057392010987
+        y: 294
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        outputs:
+        - value_selector:
+          - '1778744911727'
+          - b5_risk_level
+          value_type: string
+          variable: risk_level
+        - value_selector:
+          - '1778744911727'
+          - b5_risk_type
+          value_type: string
+          variable: risk_type
+        - value_selector:
+          - '1778744911727'
+          - b5_confidence
+          value_type: number
+          variable: confidence
+        - value_selector:
+          - '1778744911727'
+          - b5_prediction_json
+          value_type: string
+          variable: prediction_json
+        - value_selector:
+          - '1778744911727'
+          - b5_parse_ok
+          value_type: boolean
+          variable: parse_ok
+        - value_selector:
+          - '1778744911727'
+          - b5_parse_error
+          value_type: string
+          variable: parse_error
+        - value_selector:
+          - '1778744911727'
+          - b5_evidence_count
+          value_type: number
+          variable: evidence_count
+        - value_selector:
+          - '1778744911727'
+          - b5_unsupported_claims_count
+          value_type: number
+          variable: unsupported_claims_count
+        - value_selector:
+          - '1778744625061'
+          - b5_rag_hit_count
+          value_type: number
+          variable: rag_hit_count
+        - value_selector:
+          - '1778744625061'
+          - b5_expert_hit_count
+          value_type: number
+          variable: expert_hit_count
+        - value_selector:
+          - '1778744625061'
+          - b5_rag_doc_ids
+          value_type: string
+          variable: rag_doc_ids
+        - value_selector:
+          - '1778744299012'
+          - b5_record_count
+          value_type: number
+          variable: record_count
+        - value_selector:
+          - '1778744299012'
+          - b5_sampled_count
+          value_type: number
+          variable: sampled_count
+        - value_selector:
+          - '1778744299012'
+          - b5_time_start
+          value_type: string
+          variable: time_start
+        - value_selector:
+          - '1778744299012'
+          - b5_time_end
+          value_type: string
+          variable: time_end
+        - value_selector:
+          - '1778744299012'
+          - b5_leakage_guard_pass
+          value_type: boolean
+          variable: leakage_guard_pass
+        - value_selector:
+          - '1778744299012'
+          - b5_banned_terms_found
+          value_type: string
+          variable: banned_terms_found
+        selected: true
+        title: 输出
+        type: end
+      height: 510
+      id: '1777814428642'
+      position:
+        x: 3535.0417682874463
+        y: 294
+      positionAbsolute:
+        x: 3535.0417682874463
+        y: 294
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        dataset_ids:
+        - wTuw9Js9Hn66AEatrl8ABelcxVMAkxh9yQWHejP8yF/7rma27N7yQJYjBTlR94wl
+        multiple_retrieval_config:
+          reranking_enable: true
+          reranking_mode: reranking_model
+          reranking_model:
+            model: gte-rerank
+            provider: langgenius/tongyi/tongyi
+          score_threshold: 0.4
+          top_k: 5
+        query_attachment_selector: []
+        query_variable_selector:
+        - '1778744299012'
+        - b5_rag_query
+        retrieval_mode: multiple
+        selected: false
+        title: 知识检索
+        type: knowledge-retrieval
+      height: 89
+      id: '1778489728916'
+      position:
+        x: 1869.5085509638575
+        y: 294
+      positionAbsolute:
+        x: 1869.5085509638575
+        y: 294
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\nimport re\nfrom datetime import datetime\n\ndef strip_code_fence(text):\n\
+          \    if not isinstance(text, str):\n        return text\n    text = re.sub(r\"\
+          ```json\\s*\", \"\", text)\n    text = re.sub(r\"```\\s*\", \"\", text)\n\
+          \    return text.strip()\n\ndef parse_any(data):\n    if data is None:\n\
+          \        return []\n\n    if isinstance(data, str):\n        text = strip_code_fence(data)\n\
+          \        try:\n            data = json.loads(text)\n        except Exception:\n\
+          \            return []\n\n    if isinstance(data, list):\n        if len(data)\
+          \ == 1 and isinstance(data[0], dict):\n            for key in [\"result\"\
+          , \"data\", \"rows\", \"records\", \"output\", \"text\", \"json\"]:\n  \
+          \              if key in data[0]:\n                    return parse_any(data[0][key])\n\
+          \        return [x for x in data if isinstance(x, dict)]\n\n    if isinstance(data,\
+          \ dict):\n        for key in [\"result\", \"data\", \"rows\", \"records\"\
+          , \"output\", \"text\", \"json\"]:\n            if key in data:\n      \
+          \          return parse_any(data[key])\n        return [data]\n\n    return\
+          \ []\n\ndef safe_value(row, key):\n    if not isinstance(row, dict):\n \
+          \       return \"\"\n    value = row.get(key)\n    if value is None:\n \
+          \       return \"\"\n    return str(value)\n\ndef safe_timestamp(row):\n\
+          \    if not isinstance(row, dict):\n        return datetime.min\n\n    ts\
+          \ = row.get(\"timestamp\")\n    if ts is None:\n        return datetime.min\n\
+          \n    if isinstance(ts, str):\n        s = ts.replace(\"T\", \" \").replace(\"\
+          Z\", \"\")\n        for fmt in [\n            \"%Y-%m-%d %H:%M:%S\",\n \
+          \           \"%Y-%m-%d %H:%M:%S.%f\",\n            \"%Y-%m-%d\"\n      \
+          \  ]:\n            try:\n                return datetime.strptime(s[:26],\
+          \ fmt)\n            except Exception:\n                pass\n\n    return\
+          \ datetime.min\n\ndef sample_history(history, max_points=80):\n    n = len(history)\n\
+          \    if n <= max_points:\n        return history\n\n    sampled = []\n \
+          \   for i in range(max_points):\n        idx = round(i * (n - 1) / (max_points\
+          \ - 1))\n        sampled.append(history[idx])\n    return sampled\n\ndef\
+          \ parse_weather_any(data):\n    if data is None:\n        return None\n\n\
+          \    if isinstance(data, str):\n        text = strip_code_fence(data)\n\
+          \        try:\n            data = json.loads(text)\n        except Exception:\n\
+          \            return {\"raw_text\": data}\n\n    if isinstance(data, dict)\
+          \ and \"json\" in data:\n        return parse_weather_any(data.get(\"json\"\
+          ))\n\n    if isinstance(data, list):\n        if len(data) == 0:\n     \
+          \       return None\n\n        if len(data) == 1 and isinstance(data[0],\
+          \ dict):\n            first = data[0]\n            for key in [\"result\"\
+          , \"json\", \"data\", \"rows\", \"records\"]:\n                if key in\
+          \ first:\n                    return parse_weather_any(first.get(key))\n\
+          \n        return data\n\n    if isinstance(data, dict):\n        for key\
+          \ in [\"result\", \"data\", \"rows\", \"records\"]:\n            if key\
+          \ in data:\n                return parse_weather_any(data.get(key))\n  \
+          \      return data\n\n    return data\n\ndef get_first_existing(row, keys,\
+          \ default=\"\"):\n    if not isinstance(row, dict):\n        return default\n\
+          \    for key in keys:\n        if key in row and row.get(key) is not None:\n\
+          \            return row.get(key)\n    return default\n\ndef compact_weather(weather_data):\n\
+          \    \"\"\"\n    B5 使用的原始气象输入规范化。\n    只保留客观气象字段，不添加风险判断。\n    \"\"\"\n\
+          \    parsed = parse_weather_any(weather_data)\n\n    if parsed is None:\n\
+          \        return \"RAW_WEATHER_DATA: unavailable\"\n\n    lines = []\n  \
+          \  lines.append(\"RAW_WEATHER_DATA_START\")\n\n    # API result 对象\n   \
+          \ if isinstance(parsed, dict) and (\"now\" in parsed or \"forecast_hours\"\
+          \ in parsed or \"forecasts\" in parsed):\n        location = parsed.get(\"\
+          location\", {}) or {}\n        now = parsed.get(\"now\", {}) or {}\n   \
+          \     alerts = parsed.get(\"alerts\", []) or []\n        forecasts = parsed.get(\"\
+          forecasts\", []) or []\n        forecast_hours = parsed.get(\"forecast_hours\"\
+          , []) or []\n\n        lines.append(\n            \"LOCATION: \"\n     \
+          \       f\"country={location.get('country', '')}, \"\n            f\"province={location.get('province',\
+          \ '')}, \"\n            f\"city={location.get('city', '')}, \"\n       \
+          \     f\"name={location.get('name', '')}, \"\n            f\"id={location.get('id',\
+          \ '')}\"\n        )\n\n        lines.append(\n            \"CURRENT_WEATHER:\
+          \ \"\n            f\"uptime={now.get('uptime', '')}, \"\n            f\"\
+          text={now.get('text', '')}, \"\n            f\"air_temp={now.get('temp',\
+          \ '')}, \"\n            f\"feels_like={now.get('feels_like', '')}, \"\n\
+          \            f\"relative_humidity={now.get('rh', '')}, \"\n            f\"\
+          precipitation_1h={now.get('prec_1h', '')}, \"\n            f\"wind_class={now.get('wind_class',\
+          \ '')}, \"\n            f\"wind_dir={now.get('wind_dir', '')}, \"\n    \
+          \        f\"wind_angle={now.get('wind_angle', '')}, \"\n            f\"\
+          pressure={now.get('pressure', '')}, \"\n            f\"clouds={now.get('clouds',\
+          \ '')}, \"\n            f\"visibility={now.get('vis', '')}\"\n        )\n\
+          \n        lines.append(f\"OFFICIAL_ALERT_COUNT: {len(alerts)}\")\n     \
+          \   for i, alert in enumerate(alerts[:3]):\n            if isinstance(alert,\
+          \ dict):\n                lines.append(\n                    f\"official_alert_{i}:\
+          \ \"\n                    f\"title={alert.get('title', '')}, \"\n      \
+          \              f\"type={alert.get('type', '')}, \"\n                   \
+          \ f\"level={alert.get('level', '')}, \"\n                    f\"time={alert.get('time',\
+          \ '')}\"\n                )\n\n        lines.append(\"HOURLY_WEATHER_SEQUENCE_START\"\
+          )\n        for i, item in enumerate(forecast_hours[:24]):\n            if\
+          \ not isinstance(item, dict):\n                continue\n            lines.append(\n\
+          \                f\"h{i}: \"\n                f\"data_time={item.get('data_time',\
+          \ '')}, \"\n                f\"text={item.get('text', '')}, \"\n       \
+          \         f\"air_temp_fc={item.get('temp_fc', '')}, \"\n               \
+          \ f\"relative_humidity={item.get('rh', '')}, \"\n                f\"precipitation_1h={item.get('prec_1h',\
+          \ '')}, \"\n                f\"precipitation_probability={item.get('pop',\
+          \ '')}, \"\n                f\"wind_class={item.get('wind_class', '')},\
+          \ \"\n                f\"wind_dir={item.get('wind_dir', '')}, \"\n     \
+          \           f\"wind_angle={item.get('wind_angle', '')}, \"\n           \
+          \     f\"pressure={item.get('pressure', '')}, \"\n                f\"clouds={item.get('clouds',\
+          \ '')}\"\n            )\n        lines.append(\"HOURLY_WEATHER_SEQUENCE_END\"\
+          )\n\n        lines.append(\"DAILY_WEATHER_FORECAST_START\")\n        for\
+          \ i, item in enumerate(forecasts[:7]):\n            if not isinstance(item,\
+          \ dict):\n                continue\n            lines.append(\n        \
+          \        f\"d{i}: \"\n                f\"date={item.get('date', '')}, \"\
+          \n                f\"text_day={item.get('text_day', '')}, \"\n         \
+          \       f\"text_night={item.get('text_night', '')}, \"\n               \
+          \ f\"high={item.get('high', '')}, \"\n                f\"low={item.get('low',\
+          \ '')}, \"\n                f\"wind_day={item.get('wd_day', '')}, \"\n \
+          \               f\"wind_class_day={item.get('wc_day', '')}, \"\n       \
+          \         f\"pressure={item.get('pressure', '')}\"\n            )\n    \
+          \    lines.append(\"DAILY_WEATHER_FORECAST_END\")\n\n        lines.append(\"\
+          RAW_WEATHER_DATA_END\")\n        return \"\\n\".join(lines)\n\n    # 数据库气象序列\n\
+          \    if isinstance(parsed, list):\n        rows = [x for x in parsed if\
+          \ isinstance(x, dict)]\n\n        lines.append(\"DATABASE_WEATHER_SEQUENCE_START\"\
+          )\n        for i, row in enumerate(rows[:80]):\n            lines.append(\n\
+          \                f\"w{i}: \"\n                f\"timestamp={get_first_existing(row,\
+          \ ['timestamp', 'data_time', 'weather_time', 'time'])}, \"\n           \
+          \     f\"text={get_first_existing(row, ['text', 'weather_text', 'weather'])},\
+          \ \"\n                f\"air_temp={get_first_existing(row, ['air_temp',\
+          \ 'temp', 'temperature', 'temp_fc'])}, \"\n                f\"relative_humidity={get_first_existing(row,\
+          \ ['rh', 'humidity', 'relative_humidity'])}, \"\n                f\"precipitation_1h={get_first_existing(row,\
+          \ ['prec_1h', 'rainfall', 'precipitation', 'rain_1h'])}, \"\n          \
+          \      f\"wind_class={get_first_existing(row, ['wind_class', 'wind_level',\
+          \ 'wind_speed'])}, \"\n                f\"wind_dir={get_first_existing(row,\
+          \ ['wind_dir', 'wind_direction'])}, \"\n                f\"wind_angle={get_first_existing(row,\
+          \ ['wind_angle'])}, \"\n                f\"pressure={get_first_existing(row,\
+          \ ['pressure', 'air_pressure'])}, \"\n                f\"source={get_first_existing(row,\
+          \ ['source', 'weather_source'])}\"\n            )\n        lines.append(\"\
+          DATABASE_WEATHER_SEQUENCE_END\")\n        lines.append(\"RAW_WEATHER_DATA_END\"\
+          )\n        return \"\\n\".join(lines)\n\n    try:\n        lines.append(json.dumps(parsed,\
+          \ ensure_ascii=False))\n    except Exception:\n        lines.append(str(parsed))\n\
+          \n    lines.append(\"RAW_WEATHER_DATA_END\")\n    return \"\\n\".join(lines)\n\
+          \ndef check_leakage(text):\n    banned_terms = [\n        \"has_risk\",\
+          \ \"risk_lvl\", \"alert_text\",\n        \"dangers\", \"warnings\",\n  \
+          \      \"danger_rags\", \"warning_rags\",\n        \"temp_trend\", \"do_trend\"\
+          , \"ph_trend\", \"salinity_trend\",\n        \"heart_rate_trend\",\n   \
+          \     \"is_bad_weather\", \"risk_tags\",\n        \"严重风险\", \"潜在隐患\",\n\
+          \        \"水温偏高\", \"溶氧偏低\", \"pH异常\",\n        \"盐度骤降\", \"心率应激\",\n  \
+          \      \"风险评分\", \"异常等级\",\n        \"预警等级\",\n        \"domain_violation\"\
+          ,\n        \"unsupported_claim\"\n    ]\n\n    found = []\n    lower_text\
+          \ = text.lower()\n\n    for term in banned_terms:\n        if term.lower()\
+          \ in lower_text:\n            found.append(term)\n\n    return found\n\n\
+          def build_neutral_rag_query(latest_row, sampled_history, weather_text):\n\
+          \    \"\"\"\n    构建中性 RAG 查询。\n    不使用低氧、酸化、异常、风险、应激等预判词。\n    只使用客观变量名和原始数值。\n\
+          \    \"\"\"\n    latest_part = (\n        \"oyster aquaculture sensor data;\
+          \ \"\n        \"water temperature, dissolved oxygen concentration, salinity,\
+          \ pH, oyster heart rate, \"\n        \"weather temperature, rainfall, humidity,\
+          \ wind, pressure; \"\n        f\"latest water_temp={safe_value(latest_row,\
+          \ 'water_temp')}, \"\n        f\"latest dissolved_oxygen={safe_value(latest_row,\
+          \ 'dissolved_oxygen')}, \"\n        f\"latest salinity={safe_value(latest_row,\
+          \ 'salinity')}, \"\n        f\"latest ph_value={safe_value(latest_row, 'ph_value')},\
+          \ \"\n        f\"latest oyster_heart_rate={safe_value(latest_row, 'oyster_heart_rate')}\"\
+          \n    )\n\n    # 只放少量原始序列点，避免 query 太长\n    sample_lines = []\n    if sampled_history:\n\
+          \        selected = []\n        if len(sampled_history) <= 5:\n        \
+          \    selected = sampled_history\n        else:\n            selected = [\n\
+          \                sampled_history[0],\n                sampled_history[len(sampled_history)//4],\n\
+          \                sampled_history[len(sampled_history)//2],\n           \
+          \     sampled_history[3*len(sampled_history)//4],\n                sampled_history[-1]\n\
+          \            ]\n\n        for row in selected:\n            sample_lines.append(\n\
+          \                f\"timestamp={safe_value(row, 'timestamp')}, \"\n     \
+          \           f\"water_temp={safe_value(row, 'water_temp')}, \"\n        \
+          \        f\"dissolved_oxygen={safe_value(row, 'dissolved_oxygen')}, \"\n\
+          \                f\"salinity={safe_value(row, 'salinity')}, \"\n       \
+          \         f\"ph_value={safe_value(row, 'ph_value')}, \"\n              \
+          \  f\"oyster_heart_rate={safe_value(row, 'oyster_heart_rate')}\"\n     \
+          \       )\n\n    weather_excerpt = weather_text[:1200] if weather_text else\
+          \ \"\"\n\n    query = (\n        latest_part\n        + \"\\nRecent raw\
+          \ sensor samples:\\n\"\n        + \"\\n\".join(sample_lines)\n        +\
+          \ \"\\nRaw weather excerpt:\\n\"\n        + weather_excerpt\n    )\n\n \
+          \   return query\n\ndef main(latest_data, history_data, weather_data=None):\n\
+          \    latest_records = parse_any(latest_data)\n    history_records = parse_any(history_data)\n\
+          \    history_records = sorted(history_records, key=safe_timestamp)\n\n \
+          \   if latest_records:\n        latest_row = latest_records[0]\n    elif\
+          \ history_records:\n        latest_row = history_records[-1]\n    else:\n\
+          \        latest_row = {}\n\n    sampled_history = sample_history(history_records,\
+          \ max_points=80)\n\n    sequence_lines = []\n    sequence_lines.append(\"\
+          RAW_SENSOR_SEQUENCE_START\")\n\n    for i, row in enumerate(sampled_history):\n\
+          \        sequence_lines.append(\n            f\"t{i}: \"\n            f\"\
+          timestamp={safe_value(row, 'timestamp')}, \"\n            f\"water_temp={safe_value(row,\
+          \ 'water_temp')}, \"\n            f\"dissolved_oxygen={safe_value(row, 'dissolved_oxygen')},\
+          \ \"\n            f\"salinity={safe_value(row, 'salinity')}, \"\n      \
+          \      f\"ph_value={safe_value(row, 'ph_value')}, \"\n            f\"oyster_heart_rate={safe_value(row,\
+          \ 'oyster_heart_rate')}\"\n        )\n\n    sequence_lines.append(\"RAW_SENSOR_SEQUENCE_END\"\
+          )\n\n    latest_text = (\n        \"LATEST_SENSOR_READING: \"\n        f\"\
+          timestamp={safe_value(latest_row, 'timestamp')}, \"\n        f\"water_temp={safe_value(latest_row,\
+          \ 'water_temp')}, \"\n        f\"dissolved_oxygen={safe_value(latest_row,\
+          \ 'dissolved_oxygen')}, \"\n        f\"salinity={safe_value(latest_row,\
+          \ 'salinity')}, \"\n        f\"ph_value={safe_value(latest_row, 'ph_value')},\
+          \ \"\n        f\"oyster_heart_rate={safe_value(latest_row, 'oyster_heart_rate')}\"\
+          \n    )\n\n    weather_text = compact_weather(weather_data)\n\n    b5_llm_input\
+          \ = (\n        \"[Latest sensor reading]\\n\"\n        f\"{latest_text}\\\
+          n\\n\"\n        \"[Recent raw sensor sequence]\\n\"\n        f\"{chr(10).join(sequence_lines)}\\\
+          n\\n\"\n        \"[Raw weather data]\\n\"\n        f\"{weather_text}\"\n\
+          \    )\n\n    b5_rag_query = build_neutral_rag_query(\n        latest_row=latest_row,\n\
+          \        sampled_history=sampled_history,\n        weather_text=weather_text\n\
+          \    )\n\n    banned_found = check_leakage(b5_llm_input + \"\\n\" + b5_rag_query)\n\
+          \n    sensor_json = {\n        \"latest\": latest_row,\n        \"history_sampled\"\
+          : sampled_history,\n        \"history_total_count\": len(history_records),\n\
+          \        \"history_sampled_count\": len(sampled_history)\n    }\n\n    first_ts\
+          \ = safe_value(sampled_history[0], \"timestamp\") if sampled_history else\
+          \ \"\"\n    last_ts = safe_value(sampled_history[-1], \"timestamp\") if\
+          \ sampled_history else \"\"\n\n    return {\n        \"b5_llm_input\": b5_llm_input,\n\
+          \        \"b5_latest_text\": latest_text,\n        \"b5_raw_sequence_text\"\
+          : \"\\n\".join(sequence_lines),\n        \"b5_weather_raw\": weather_text,\n\
+          \        \"b5_rag_query\": b5_rag_query,\n        \"b5_sensor_json\": json.dumps(sensor_json,\
+          \ ensure_ascii=False),\n        \"b5_record_count\": len(history_records),\n\
+          \        \"b5_sampled_count\": len(sampled_history),\n        \"b5_time_start\"\
+          : first_ts,\n        \"b5_time_end\": last_ts,\n        \"b5_leakage_guard_pass\"\
+          : len(banned_found) == 0,\n        \"b5_banned_terms_found\": \",\".join(banned_found)\n\
+          \    }"
+        code_language: python3
+        outputs:
+          b5_banned_terms_found:
+            children: null
+            type: string
+          b5_latest_text:
+            children: null
+            type: string
+          b5_leakage_guard_pass:
+            children: null
+            type: boolean
+          b5_llm_input:
+            children: null
+            type: string
+          b5_rag_query:
+            children: null
+            type: string
+          b5_raw_sequence_text:
+            children: null
+            type: string
+          b5_record_count:
+            children: null
+            type: number
+          b5_sampled_count:
+            children: null
+            type: number
+          b5_sensor_json:
+            children: null
+            type: string
+          b5_time_end:
+            children: null
+            type: string
+          b5_time_start:
+            children: null
+            type: string
+          b5_weather_raw:
+            children: null
+            type: string
+        selected: false
+        title: 原始输入与RAG查询构建器
+        type: code
+        variables:
+        - value_selector:
+          - '1777808755796'
+          - json
+          value_type: array[object]
+          variable: latest_data
+        - value_selector:
+          - '1777808794694'
+          - json
+          value_type: array[object]
+          variable: history_data
+        - value_selector:
+          - '1777808840104'
+          - json
+          value_type: array[object]
+          variable: weather_data
+      height: 51
+      id: '1778744299012'
+      position:
+        x: 1452.3057392010987
+        y: 294
+      positionAbsolute:
+        x: 1452.3057392010987
+        y: 294
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\nimport re\n\ndef strip_code_fence(text):\n    if not isinstance(text,\
+          \ str):\n        return text\n    text = re.sub(r\"```json\\s*\", \"\",\
+          \ text)\n    text = re.sub(r\"```\\s*\", \"\", text)\n    return text.strip()\n\
+          \ndef parse_any(data):\n    if data is None:\n        return []\n\n    if\
+          \ isinstance(data, str):\n        text = strip_code_fence(data)\n      \
+          \  try:\n            data = json.loads(text)\n        except Exception:\n\
+          \            # Dify 有时直接给拼好的检索文本\n            return [{\"content\": data}]\n\
+          \n    if isinstance(data, list):\n        if len(data) == 1 and isinstance(data[0],\
+          \ dict):\n            for key in [\"result\", \"data\", \"records\", \"\
+          documents\", \"retriever_resources\", \"items\"]:\n                if key\
+          \ in data[0]:\n                    return parse_any(data[0][key])\n    \
+          \    return [x for x in data if isinstance(x, dict)]\n\n    if isinstance(data,\
+          \ dict):\n        for key in [\"result\", \"data\", \"records\", \"documents\"\
+          , \"retriever_resources\", \"items\"]:\n            if key in data:\n  \
+          \              return parse_any(data[key])\n        return [data]\n\n  \
+          \  return []\n\ndef pick_content(item):\n    if not isinstance(item, dict):\n\
+          \        return str(item)\n\n    for key in [\"content\", \"text\", \"page_content\"\
+          , \"segment\", \"document\", \"answer\"]:\n        value = item.get(key)\n\
+          \        if isinstance(value, str) and value.strip():\n            return\
+          \ value.strip()\n\n    if isinstance(item.get(\"metadata\"), dict):\n  \
+          \      md = item.get(\"metadata\")\n        for key in [\"content\", \"\
+          text\", \"source\"]:\n            if isinstance(md.get(key), str) and md.get(key).strip():\n\
+          \                return md.get(key).strip()\n\n    return json.dumps(item,\
+          \ ensure_ascii=False)\n\ndef pick_doc_id(item, index):\n    if not isinstance(item,\
+          \ dict):\n        return f\"unknown_{index}\"\n\n    for key in [\"id\"\
+          , \"document_id\", \"segment_id\", \"doc_id\", \"source_id\"]:\n       \
+          \ if item.get(key) is not None:\n            return str(item.get(key))\n\
+          \n    if isinstance(item.get(\"metadata\"), dict):\n        md = item.get(\"\
+          metadata\")\n        for key in [\"id\", \"document_id\", \"segment_id\"\
+          , \"doc_id\", \"source\", \"file_name\"]:\n            if md.get(key) is\
+          \ not None:\n                return str(md.get(key))\n\n    return f\"unknown_{index}\"\
+          \n\ndef pick_score(item):\n    if not isinstance(item, dict):\n        return\
+          \ \"\"\n\n    for key in [\"score\", \"relevance_score\", \"similarity\"\
+          , \"rerank_score\"]:\n        if item.get(key) is not None:\n          \
+          \  return str(item.get(key))\n\n    if isinstance(item.get(\"metadata\"\
+          ), dict):\n        md = item.get(\"metadata\")\n        for key in [\"score\"\
+          , \"relevance_score\", \"similarity\", \"rerank_score\"]:\n            if\
+          \ md.get(key) is not None:\n                return str(md.get(key))\n\n\
+          \    return \"\"\n\ndef build_context(items, source_name, max_items):\n\
+          \    lines = []\n    doc_ids = []\n\n    for i, item in enumerate(items[:max_items]):\n\
+          \        content = pick_content(item)\n        doc_id = pick_doc_id(item,\
+          \ i)\n        score = pick_score(item)\n\n        # 控制每条检索内容长度，避免 B5 输入过长\n\
+          \        content = content[:1200]\n\n        doc_ids.append(doc_id)\n\n\
+          \        lines.append(\n            f\"[{source_name}_{i}]\\n\"\n      \
+          \      f\"doc_id={doc_id}\\n\"\n            f\"score={score}\\n\"\n    \
+          \        f\"content={content}\"\n        )\n\n    return lines, doc_ids\n\
+          \ndef main(expert_retrieval=None):\n    expert_items = parse_any(expert_retrieval)\n\
+          \n    expert_lines, expert_doc_ids = build_context(\n        expert_items,\n\
+          \        source_name=\"expert_knowledge\",\n        max_items=5\n    )\n\
+          \n    lines = []\n    lines.append(\"RAG_CONTEXT_START\")\n    lines.append(\"\
+          EXPERT_KNOWLEDGE_RETRIEVAL_START\")\n\n    if expert_lines:\n        lines.extend(expert_lines)\n\
+          \    else:\n        lines.append(\"No expert knowledge retrieved.\")\n\n\
+          \    lines.append(\"EXPERT_KNOWLEDGE_RETRIEVAL_END\")\n    lines.append(\"\
+          RAG_CONTEXT_END\")\n\n    return {\n        \"b5_rag_context\": \"\\n\\\
+          n\".join(lines),\n        \"b5_rag_doc_ids\": json.dumps(expert_doc_ids,\
+          \ ensure_ascii=False),\n        \"b5_rag_hit_count\": len(expert_items),\n\
+          \        \"b5_expert_hit_count\": len(expert_items)\n    }"
+        code_language: python3
+        outputs:
+          b5_expert_hit_count:
+            children: null
+            type: number
+          b5_rag_context:
+            children: null
+            type: string
+          b5_rag_doc_ids:
+            children: null
+            type: string
+          b5_rag_hit_count:
+            children: null
+            type: number
+        selected: false
+        title: RAG上下文整理器
+        type: code
+        variables:
+        - value_selector:
+          - '1778489728916'
+          - result
+          value_type: array[object]
+          variable: expert_retrieval
+      height: 51
+      id: '1778744625061'
+      position:
+        x: 2266.3057392010987
+        y: 294
+      positionAbsolute:
+        x: 2266.3057392010987
+        y: 294
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\nimport re\n\nALLOWED_RISK_LEVELS = [\n    \"normal\",\
+          \ \"caution\", \"warning\", \"critical\", \"sensor_fault\", \"uncertain\"\
+          \n]\n\nALLOWED_RISK_TYPES = [\n    \"none\", \"hypoxia\", \"salinity_drop\"\
+          , \"acidification\",\n    \"compound\", \"sensor_fault\", \"unknown\"\n\
+          ]\n\ndef extract_json(value):\n    \"\"\"\n    兼容两种情况：\n    1. Dify json_object\
+          \ 模式直接传来 dict；\n    2. Dify 仍然传来 JSON 字符串。\n    \"\"\"\n    if value is\
+          \ None:\n        raise ValueError(\"Empty LLM output\")\n\n    if isinstance(value,\
+          \ dict):\n        return value\n\n    if isinstance(value, list):\n    \
+          \    if len(value) == 1 and isinstance(value[0], dict):\n            return\
+          \ value[0]\n        raise ValueError(\"LLM output is a list, not a single\
+          \ JSON object\")\n\n    if isinstance(value, str):\n        text = value.strip()\n\
+          \n        # 保险处理：即使用了 json_object，也防止偶发代码块\n        text = re.sub(r\"```json\\\
+          s*\", \"\", text)\n        text = re.sub(r\"```\\s*\", \"\", text).strip()\n\
+          \n        # 优先整体解析\n        try:\n            return json.loads(text)\n\
+          \        except Exception:\n            pass\n\n        # 兜底：提取第一个 { 到最后一个\
+          \ }\n        start = text.find(\"{\")\n        end = text.rfind(\"}\")\n\
+          \        if start != -1 and end != -1 and end > start:\n            return\
+          \ json.loads(text[start:end + 1])\n\n    raise ValueError(\"No valid JSON\
+          \ object found\")\n\ndef ensure_list(value):\n    if isinstance(value, list):\n\
+          \        return value\n    if value is None:\n        return []\n    return\
+          \ [value]\n\ndef clamp_confidence(value):\n    try:\n        x = float(value)\n\
+          \    except Exception:\n        return 0.0\n\n    if x < 0:\n        return\
+          \ 0.0\n    if x > 1:\n        return 1.0\n    return x\n\ndef normalize_enum(value,\
+          \ allowed, default):\n    if value is None:\n        return default\n\n\
+          \    v = str(value).strip().lower()\n\n    # 常见大小写容错\n    if v in allowed:\n\
+          \        return v\n\n    return default\n\ndef main(llm_text):\n    parse_ok\
+          \ = True\n    parse_error = \"\"\n\n    try:\n        obj = extract_json(llm_text)\n\
+          \    except Exception as e:\n        parse_ok = False\n        parse_error\
+          \ = str(e)\n        obj = {\n            \"model\": \"B5_single_llm_rag\"\
+          ,\n            \"risk_level\": \"uncertain\",\n            \"risk_type\"\
+          : \"unknown\",\n            \"evidence\": [],\n            \"causal_chain\"\
+          : [],\n            \"unsupported_claims\": [\n                \"B5 output\
+          \ could not be parsed as a valid JSON object.\"\n            ],\n      \
+          \      \"confidence\": 0.0,\n            \"recommended_action\": \"Manual\
+          \ review is required because the B5 output format was invalid.\"\n     \
+          \   }\n\n    risk_level = normalize_enum(\n        obj.get(\"risk_level\"\
+          ),\n        ALLOWED_RISK_LEVELS,\n        \"uncertain\"\n    )\n\n    risk_type\
+          \ = normalize_enum(\n        obj.get(\"risk_type\"),\n        ALLOWED_RISK_TYPES,\n\
+          \        \"unknown\"\n    )\n\n    evidence = ensure_list(obj.get(\"evidence\"\
+          , []))\n    causal_chain = ensure_list(obj.get(\"causal_chain\", []))\n\
+          \    unsupported_claims = ensure_list(obj.get(\"unsupported_claims\", []))\n\
+          \    confidence = clamp_confidence(obj.get(\"confidence\", 0.0))\n\n   \
+          \ normalized = {\n        \"model\": \"B5_single_llm_rag\",\n        \"\
+          risk_level\": risk_level,\n        \"risk_type\": risk_type,\n        \"\
+          evidence\": evidence,\n        \"causal_chain\": causal_chain,\n       \
+          \ \"unsupported_claims\": unsupported_claims,\n        \"confidence\": confidence,\n\
+          \        \"recommended_action\": str(obj.get(\"recommended_action\", \"\"\
+          )),\n        \"parse_ok\": parse_ok,\n        \"parse_error\": parse_error\n\
+          \    }\n\n    return {\n        \"b5_prediction_json\": json.dumps(normalized,\
+          \ ensure_ascii=False),\n        \"b5_risk_level\": risk_level,\n       \
+          \ \"b5_risk_type\": risk_type,\n        \"b5_confidence\": confidence,\n\
+          \        \"b5_parse_ok\": parse_ok,\n        \"b5_parse_error\": parse_error,\n\
+          \        \"b5_evidence_count\": len(evidence),\n        \"b5_unsupported_claims_count\"\
+          : len(unsupported_claims)\n    }"
+        code_language: python3
+        outputs:
+          b5_confidence:
+            children: null
+            type: number
+          b5_evidence_count:
+            children: null
+            type: number
+          b5_parse_error:
+            children: null
+            type: string
+          b5_parse_ok:
+            children: null
+            type: boolean
+          b5_prediction_json:
+            children: null
+            type: string
+          b5_risk_level:
+            children: null
+            type: string
+          b5_risk_type:
+            children: null
+            type: string
+          b5_unsupported_claims_count:
+            children: null
+            type: number
+        selected: false
+        title: 代码执行 3
+        type: code
+        variables:
+        - value_selector:
+          - '1777809539719'
+          - text
+          value_type: string
+          variable: llm_text
+      height: 51
+      id: '1778744911727'
+      position:
+        x: 3146.8273160242748
+        y: 294
+      positionAbsolute:
+        x: 3146.8273160242748
+        y: 294
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: 223.698125516333
+      y: 140.1703743895485
+      zoom: 0.5743491774985179
+  rag_pipeline_variables: []

@@ -1,0 +1,29 @@
+{
+  "code": 200,
+  "mess": "获取成功",
+  "data": {
+    "passage": [
+      {"passage_id": 51645, "nickname": "4G信号强度", "en_unit": "", "digit": 0},
+      {"passage_id": 51650, "nickname": "水温", "en_unit": "℃", "digit": 1},
+      {"passage_id": 63753, "nickname": "溶解氧", "en_unit": "mg/L", "digit": 2},
+      {"passage_id": 51647, "nickname": "PH值", "en_unit": "", "digit": 2},
+      {"passage_id": 51646, "nickname": "电导率", "en_unit": "mS/cm", "digit": 2},
+      {"passage_id": 51649, "nickname": "TDS", "en_unit": "ppm", "digit": 0},
+      {"passage_id": 51648, "nickname": "盐度", "en_unit": "ppm", "digit": 0},
+      {"passage_id": 51644, "nickname": "电池电压", "en_unit": "v", "digit": 1}
+    ],
+    "sheet_list": [
+      {
+        "id": 187488437,
+        "ts": "2026-07-30 10:37:58",
+        "ling_data": ["31", "25.9", "7.35", "8.95", "33.16", "16585", "21560", "11.8"]
+      },
+      {
+        "id": 187488436,
+        "ts": "2026-07-30 10:36:58",
+        "ling_data": ["30", "25.8", "7.31", "8.94", "33.10", "16550", "21510", "11.8"]
+      }
+    ],
+    "sheet_total": 2
+  }
+}

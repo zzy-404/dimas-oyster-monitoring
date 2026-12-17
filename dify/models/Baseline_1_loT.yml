@@ -1,0 +1,756 @@
+app:
+  description: 单一大模型
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: workflow
+  name: Baseline_1_loT
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: jaguarliuu/rookie_text2data:1.0.3@3041f4cfe193deb03f716fedfd2e7dae1601021cf39f94c462af8d6babd1e3fd
+    version: null
+kind: app
+version: 0.5.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: trigger-webhook
+        targetType: tool
+      id: 1777808716348-source-1777808755796-target
+      source: '1777808716348'
+      sourceHandle: source
+      target: '1777808755796'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: 1777808755796-source-1778901828368-target
+      source: '1777808755796'
+      sourceHandle: source
+      target: '1778901828368'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 1778901828368-source-1778902099019-target
+      source: '1778901828368'
+      sourceHandle: source
+      target: '1778902099019'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        async_mode: true
+        body: []
+        content_type: application/json
+        headers: []
+        method: POST
+        params: []
+        response_body: ''
+        selected: false
+        status_code: 200
+        title: Webhook 触发器
+        type: trigger-webhook
+        variables:
+        - label: raw
+          required: true
+          value_selector: []
+          value_type: object
+          variable: _webhook_raw
+        webhook_debug_url: ''
+        webhook_url: ''
+      height: 129
+      id: '1777808716348'
+      position:
+        x: -243.48224990211725
+        y: 273
+      positionAbsolute:
+        x: -243.48224990211725
+        y: 273
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Database type
+            ja_JP: Database type
+            pt_BR: Database type
+            zh_Hans: 数据库类型
+          label:
+            en_US: Database type
+            ja_JP: Database type
+            pt_BR: Database type
+            zh_Hans: 数据库类型
+          llm_description: Database type
+          max: null
+          min: null
+          name: db_type
+          options:
+          - icon: ''
+            label:
+              en_US: MySQL
+              ja_JP: MySQL
+              pt_BR: MySQL
+              zh_Hans: MySQL
+            value: mysql
+          - icon: ''
+            label:
+              en_US: PostgreSQL
+              ja_JP: PostgreSQL
+              pt_BR: PostgreSQL
+              zh_Hans: PostgreSQL
+            value: postgresql
+          - icon: ''
+            label:
+              en_US: SQL Server
+              ja_JP: SQL Server
+              pt_BR: SQL Server
+              zh_Hans: SQL Server
+            value: sqlserver
+          - icon: ''
+            label:
+              en_US: Oracle
+              ja_JP: Oracle
+              pt_BR: Oracle
+              zh_Hans: Oracle
+            value: oracle
+          - icon: ''
+            label:
+              en_US: GaussDB
+              ja_JP: GaussDB
+              pt_BR: GaussDB
+              zh_Hans: 华为高斯数据库
+            value: gaussdb
+          - icon: ''
+            label:
+              en_US: KingbaseES
+              ja_JP: KingbaseES
+              pt_BR: KingbaseES
+              zh_Hans: 人大金仓数据库
+            value: kingbase
+          - icon: ''
+            label:
+              en_US: DM Database
+              ja_JP: DM Database
+              pt_BR: DM Database
+              zh_Hans: 达梦数据库
+            value: dm
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Database ip/host
+            ja_JP: Database ip/host
+            pt_BR: Database ip/host
+            zh_Hans: 数据库IP/域名
+          label:
+            en_US: Database ip/host
+            ja_JP: Database ip/host
+            pt_BR: Database ip/host
+            zh_Hans: 数据库IP/域名
+          llm_description: Database ip/host
+          max: null
+          min: null
+          name: host
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Database port
+            ja_JP: Database port
+            pt_BR: Database port
+            zh_Hans: 数据库端口
+          label:
+            en_US: Database port
+            ja_JP: Database port
+            pt_BR: Database port
+            zh_Hans: 数据库端口
+          llm_description: Database port
+          max: 65535
+          min: 1
+          name: port
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: number
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Database name
+            ja_JP: Database name
+            pt_BR: Database name
+            zh_Hans: 数据库名称
+          label:
+            en_US: Database name
+            ja_JP: Database name
+            pt_BR: Database name
+            zh_Hans: 数据库名称
+          llm_description: Database name
+          max: null
+          min: null
+          name: db_name
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Username
+            ja_JP: Username
+            pt_BR: Username
+            zh_Hans: 用户名
+          label:
+            en_US: Username
+            ja_JP: Username
+            pt_BR: Username
+            zh_Hans: 用户名
+          llm_description: Username
+          max: null
+          min: null
+          name: username
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Password
+            ja_JP: Password
+            pt_BR: Password
+            zh_Hans: 密码
+          label:
+            en_US: Password
+            ja_JP: Password
+            pt_BR: Password
+            zh_Hans: 密码
+          llm_description: Password
+          max: null
+          min: null
+          name: password
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: secret-input
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Schema name
+            ja_JP: Schema name
+            pt_BR: Schema name
+            zh_Hans: 数据库Schema PGSQL用户选填，默认为public
+          label:
+            en_US: Schema name
+            ja_JP: Schema name
+            pt_BR: Schema name
+            zh_Hans: 数据库Schema（PGSQL默认为public，Oracle/DM默认为用户名大写）
+          llm_description: Schema name
+          max: null
+          min: null
+          name: schema
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Fetching data from the database using natural language.
+            ja_JP: Fetching data from the database using natural language.
+            pt_BR: Fetching data from the database using natural language.
+            zh_Hans: Fetching data from the database using natural language.
+          label:
+            en_US: SQL string
+            ja_JP: SQL string
+            pt_BR: SQL string
+            zh_Hans: 待执行的 SQL 语句
+          llm_description: Fetching data from the database using natural language.
+          max: null
+          min: null
+          name: sql
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: json
+          form: llm
+          human_description:
+            en_US: result_format
+            ja_JP: result_format
+            pt_BR: result_format
+            zh_Hans: 返回数据格式
+          label:
+            en_US: result_format
+            ja_JP: result_format
+            pt_BR: result_format
+            zh_Hans: 返回数据格式
+          llm_description: result_format
+          max: null
+          min: null
+          name: result_format
+          options:
+          - icon: ''
+            label:
+              en_US: JSON
+              ja_JP: JSON
+              pt_BR: JSON
+              zh_Hans: JSON
+            value: json
+          - icon: ''
+            label:
+              en_US: TEXT
+              ja_JP: TEXT
+              pt_BR: TEXT
+              zh_Hans: TEXT
+            value: text
+          - icon: ''
+            label:
+              en_US: CSV
+              ja_JP: CSV
+              pt_BR: CSV
+              zh_Hans: CSV
+            value: csv
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        params:
+          db_name: ''
+          db_type: ''
+          host: ''
+          password: ''
+          port: ''
+          result_format: ''
+          schema: ''
+          sql: ''
+          username: ''
+        plugin_id: jaguarliuu/rookie_text2data
+        plugin_unique_identifier: jaguarliuu/rookie_text2data:1.0.3@3041f4cfe193deb03f716fedfd2e7dae1601021cf39f94c462af8d6babd1e3fd
+        provider_icon: /console/api/workspaces/current/plugin/icon?tenant_id=c65366b5-d90d-4472-9330-03b863413141&filename=9585e221a1e207d23f39a174ec40644ef73683bd5cbb96d80f0e2656a0bfc618.svg
+        provider_id: jaguarliuu/rookie_text2data/rookie_text2data
+        provider_name: jaguarliuu/rookie_text2data/rookie_text2data
+        provider_type: builtin
+        selected: false
+        title: 获取最新一条数据
+        tool_configurations: {}
+        tool_description: sql 执行器
+        tool_label: rookie_excute_sql
+        tool_name: rookie_excute_sql
+        tool_node_version: '2'
+        tool_parameters:
+          db_name:
+            type: mixed
+            value: water1
+          db_type:
+            type: constant
+            value: mysql
+          host:
+            type: mixed
+            value: host.docker.internal
+          password:
+            type: mixed
+            value: ZiYang250488282
+          port:
+            type: constant
+            value: 3306
+          result_format:
+            type: constant
+            value: json
+          schema:
+            type: mixed
+            value: null
+          sql:
+            type: mixed
+            value: "SELECT\n    timestamp,\n    water_temp,\n    dissolved_oxygen,\n\
+              \    salinity,\n    ph_value,\n    oyster_heart_rate\nFROM oyster_full_status\n\
+              ORDER BY timestamp DESC\nLIMIT 1;"
+          username:
+            type: mixed
+            value: root
+        type: tool
+      height: 51
+      id: '1777808755796'
+      position:
+        x: 168.4784231768242
+        y: 294
+      positionAbsolute:
+        x: 168.4784231768242
+        y: 294
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\nimport re\n\nMODEL_NAME = \"B1_static_water_quality_threshold\"\
+          \n\nTHRESHOLDS = {\n    \"water_temp\": {\n        \"unit\": \"°C\",\n \
+          \       \"min_critical\": 10.0,\n        \"min_warning\": 15.0,\n      \
+          \  \"max_warning\": 32.0,\n        \"max_critical\": 35.0\n    },\n    \"\
+          dissolved_oxygen\": {\n        \"unit\": \"mg/L\",\n        \"min_critical\"\
+          : 2.0,\n        \"min_warning\": 4.0\n    },\n    \"salinity\": {\n    \
+          \    \"unit\": \"ppt\",\n        \"min_critical\": 8.0,\n        \"min_warning\"\
+          : 12.0,\n        \"max_warning\": 32.0,\n        \"max_critical\": 35.0\n\
+          \    },\n    \"ph_value\": {\n        \"unit\": \"\",\n        \"min_critical\"\
+          : 6.8,\n        \"min_warning\": 7.4,\n        \"max_warning\": 8.8,\n \
+          \       \"max_critical\": 9.2\n    }\n}\n\nRISK_LEVEL_INT = {\n    \"normal\"\
+          : 0,\n    \"warning\": 1,\n    \"critical\": 2\n}\n\n\ndef strip_code_fence(text):\n\
+          \    if not isinstance(text, str):\n        return text\n    text = re.sub(r\"\
+          ```json\\s*\", \"\", text)\n    text = re.sub(r\"```\\s*\", \"\", text)\n\
+          \    return text.strip()\n\n\ndef parse_any(data):\n    \"\"\"\n    兼容 Dify\
+          \ SQL 节点常见输出：\n    - list[dict]\n    - dict\n    - JSON string\n    - {\"\
+          result\": ...}\n    - {\"data\": ...}\n    - {\"rows\": ...}\n    \"\"\"\
+          \n    if data is None:\n        return []\n\n    if isinstance(data, str):\n\
+          \        text = strip_code_fence(data)\n        try:\n            data =\
+          \ json.loads(text)\n        except Exception:\n            return []\n\n\
+          \    if isinstance(data, list):\n        if len(data) == 1 and isinstance(data[0],\
+          \ dict):\n            for key in [\"result\", \"data\", \"rows\", \"records\"\
+          , \"output\", \"text\", \"json\"]:\n                if key in data[0]:\n\
+          \                    return parse_any(data[0][key])\n        return [x for\
+          \ x in data if isinstance(x, dict)]\n\n    if isinstance(data, dict):\n\
+          \        for key in [\"result\", \"data\", \"rows\", \"records\", \"output\"\
+          , \"text\", \"json\"]:\n            if key in data:\n                return\
+          \ parse_any(data[key])\n        return [data]\n\n    return []\n\n\ndef\
+          \ to_float(value):\n    try:\n        if value is None:\n            return\
+          \ None\n        if isinstance(value, str) and value.strip() == \"\":\n \
+          \           return None\n        return float(value)\n    except Exception:\n\
+          \        return None\n\n\ndef get_value(row, canonical_name):\n    aliases\
+          \ = {\n        \"timestamp\": [\"timestamp\", \"Timestamp\", \"time\"],\n\
+          \        \"water_temp\": [\"water_temp\", \"Temp\", \"temp\", \"temperature\"\
+          , \"water_temperature\"],\n        \"dissolved_oxygen\": [\"dissolved_oxygen\"\
+          , \"DO\", \"do\", \"oxygen\"],\n        \"salinity\": [\"salinity\", \"\
+          Salinity\", \"salt\"],\n        \"ph_value\": [\"ph_value\", \"pH\", \"\
+          ph\", \"PH\"]\n    }\n\n    for key in aliases.get(canonical_name, [canonical_name]):\n\
+          \        if isinstance(row, dict) and key in row:\n            return row.get(key)\n\
+          \n    return None\n\n\ndef add_trigger(triggers, variable, value, unit,\
+          \ severity, rule, risk_type):\n    triggers.append({\n        \"variable\"\
+          : variable,\n        \"value\": value,\n        \"unit\": unit,\n      \
+          \  \"severity\": severity,\n        \"rule\": rule,\n        \"risk_type\"\
+          : risk_type\n    })\n\n\ndef determine_overall_risk(triggers):\n    if any(t[\"\
+          severity\"] == \"critical\" for t in triggers):\n        return \"critical\"\
+          \n    if any(t[\"severity\"] == \"warning\" for t in triggers):\n      \
+          \  return \"warning\"\n    return \"normal\"\n\n\ndef determine_risk_type(triggers):\n\
+          \    if not triggers:\n        return \"none\"\n\n    risk_types = []\n\
+          \    for t in triggers:\n        rt = t.get(\"risk_type\", \"unknown\")\n\
+          \        if rt not in risk_types:\n            risk_types.append(rt)\n\n\
+          \    if len(risk_types) >= 2:\n        return \"compound\"\n\n    return\
+          \ risk_types[0]\n\n\ndef diagnose_water_quality(row):\n    timestamp = get_value(row,\
+          \ \"timestamp\")\n\n    water_temp = to_float(get_value(row, \"water_temp\"\
+          ))\n    dissolved_oxygen = to_float(get_value(row, \"dissolved_oxygen\"\
+          ))\n    salinity = to_float(get_value(row, \"salinity\"))\n    ph_value\
+          \ = to_float(get_value(row, \"ph_value\"))\n\n    triggers = []\n\n    #\
+          \ 1. Water temperature\n    if water_temp is not None:\n        cfg = THRESHOLDS[\"\
+          water_temp\"]\n\n        if water_temp <= cfg[\"min_critical\"]:\n     \
+          \       add_trigger(\n                triggers,\n                \"water_temp\"\
+          ,\n                water_temp,\n                cfg[\"unit\"],\n       \
+          \         \"critical\",\n                f\"water_temp <= {cfg['min_critical']}\"\
+          ,\n                \"temperature_extreme\"\n            )\n        elif\
+          \ water_temp >= cfg[\"max_critical\"]:\n            add_trigger(\n     \
+          \           triggers,\n                \"water_temp\",\n               \
+          \ water_temp,\n                cfg[\"unit\"],\n                \"critical\"\
+          ,\n                f\"water_temp >= {cfg['max_critical']}\",\n         \
+          \       \"temperature_extreme\"\n            )\n        elif water_temp\
+          \ < cfg[\"min_warning\"]:\n            add_trigger(\n                triggers,\n\
+          \                \"water_temp\",\n                water_temp,\n        \
+          \        cfg[\"unit\"],\n                \"warning\",\n                f\"\
+          water_temp < {cfg['min_warning']}\",\n                \"temperature_extreme\"\
+          \n            )\n        elif water_temp > cfg[\"max_warning\"]:\n     \
+          \       add_trigger(\n                triggers,\n                \"water_temp\"\
+          ,\n                water_temp,\n                cfg[\"unit\"],\n       \
+          \         \"warning\",\n                f\"water_temp > {cfg['max_warning']}\"\
+          ,\n                \"temperature_extreme\"\n            )\n\n    # 2. Dissolved\
+          \ oxygen\n    if dissolved_oxygen is not None:\n        cfg = THRESHOLDS[\"\
+          dissolved_oxygen\"]\n\n        if dissolved_oxygen <= cfg[\"min_critical\"\
+          ]:\n            add_trigger(\n                triggers,\n              \
+          \  \"dissolved_oxygen\",\n                dissolved_oxygen,\n          \
+          \      cfg[\"unit\"],\n                \"critical\",\n                f\"\
+          dissolved_oxygen <= {cfg['min_critical']}\",\n                \"hypoxia\"\
+          \n            )\n        elif dissolved_oxygen <= cfg[\"min_warning\"]:\n\
+          \            add_trigger(\n                triggers,\n                \"\
+          dissolved_oxygen\",\n                dissolved_oxygen,\n               \
+          \ cfg[\"unit\"],\n                \"warning\",\n                f\"dissolved_oxygen\
+          \ <= {cfg['min_warning']}\",\n                \"hypoxia\"\n            )\n\
+          \n    # 3. Salinity\n    if salinity is not None:\n        cfg = THRESHOLDS[\"\
+          salinity\"]\n\n        if salinity <= cfg[\"min_critical\"]:\n         \
+          \   add_trigger(\n                triggers,\n                \"salinity\"\
+          ,\n                salinity,\n                cfg[\"unit\"],\n         \
+          \       \"critical\",\n                f\"salinity <= {cfg['min_critical']}\"\
+          ,\n                \"salinity_drop\"\n            )\n        elif salinity\
+          \ >= cfg[\"max_critical\"]:\n            add_trigger(\n                triggers,\n\
+          \                \"salinity\",\n                salinity,\n            \
+          \    cfg[\"unit\"],\n                \"critical\",\n                f\"\
+          salinity >= {cfg['max_critical']}\",\n                \"salinity_extreme\"\
+          \n            )\n        elif salinity < cfg[\"min_warning\"]:\n       \
+          \     add_trigger(\n                triggers,\n                \"salinity\"\
+          ,\n                salinity,\n                cfg[\"unit\"],\n         \
+          \       \"warning\",\n                f\"salinity < {cfg['min_warning']}\"\
+          ,\n                \"salinity_drop\"\n            )\n        elif salinity\
+          \ > cfg[\"max_warning\"]:\n            add_trigger(\n                triggers,\n\
+          \                \"salinity\",\n                salinity,\n            \
+          \    cfg[\"unit\"],\n                \"warning\",\n                f\"salinity\
+          \ > {cfg['max_warning']}\",\n                \"salinity_extreme\"\n    \
+          \        )\n\n    # 4. pH\n    if ph_value is not None:\n        cfg = THRESHOLDS[\"\
+          ph_value\"]\n\n        if ph_value <= cfg[\"min_critical\"]:\n         \
+          \   add_trigger(\n                triggers,\n                \"ph_value\"\
+          ,\n                ph_value,\n                cfg[\"unit\"],\n         \
+          \       \"critical\",\n                f\"ph_value <= {cfg['min_critical']}\"\
+          ,\n                \"acidification\"\n            )\n        elif ph_value\
+          \ >= cfg[\"max_critical\"]:\n            add_trigger(\n                triggers,\n\
+          \                \"ph_value\",\n                ph_value,\n            \
+          \    cfg[\"unit\"],\n                \"critical\",\n                f\"\
+          ph_value >= {cfg['max_critical']}\",\n                \"alkalinity_extreme\"\
+          \n            )\n        elif ph_value < cfg[\"min_warning\"]:\n       \
+          \     add_trigger(\n                triggers,\n                \"ph_value\"\
+          ,\n                ph_value,\n                cfg[\"unit\"],\n         \
+          \       \"warning\",\n                f\"ph_value < {cfg['min_warning']}\"\
+          ,\n                \"acidification\"\n            )\n        elif ph_value\
+          \ > cfg[\"max_warning\"]:\n            add_trigger(\n                triggers,\n\
+          \                \"ph_value\",\n                ph_value,\n            \
+          \    cfg[\"unit\"],\n                \"warning\",\n                f\"ph_value\
+          \ > {cfg['max_warning']}\",\n                \"alkalinity_extreme\"\n  \
+          \          )\n\n    risk_level = determine_overall_risk(triggers)\n    risk_level_int\
+          \ = RISK_LEVEL_INT[risk_level]\n    risk_type = determine_risk_type(triggers)\n\
+          \n    if risk_level == \"normal\":\n        diagnostic_log = \"NORMAL: No\
+          \ water-quality hard-threshold rule was triggered.\"\n        confidence\
+          \ = 0.95\n    else:\n        trigger_text = \"; \".join([\n            f\"\
+          {t['severity'].upper()} {t['variable']}={t['value']}{t['unit']} ({t['rule']})\"\
+          \n            for t in triggers\n        ])\n        diagnostic_log = f\"\
+          {risk_level.upper()}: Water-quality hard-threshold rule triggered. {trigger_text}\"\
+          \n        confidence = 1.0\n\n    prediction = {\n        \"model\": MODEL_NAME,\n\
+          \        \"timestamp\": timestamp,\n        \"risk_level\": risk_level,\n\
+          \        \"risk_level_int\": risk_level_int,\n        \"risk_type\": risk_type,\n\
+          \        \"triggered_factors\": triggers,\n        \"trigger_count\": len(triggers),\n\
+          \        \"confidence\": confidence,\n        \"diagnostic_log\": diagnostic_log,\n\
+          \        \"input_values\": {\n            \"water_temp\": water_temp,\n\
+          \            \"dissolved_oxygen\": dissolved_oxygen,\n            \"salinity\"\
+          : salinity,\n            \"ph_value\": ph_value\n        },\n        \"\
+          notes\": [\n            \"This is a traditional single-factor water-quality\
+          \ threshold baseline.\",\n            \"It does not use oyster heart rate,\
+          \ weather data, LLM reasoning, RAG retrieval, multi-agent adjudication,\
+          \ or memory.\"\n        ]\n    }\n\n    return prediction\n\n\ndef main(latest_data):\n\
+          \    records = parse_any(latest_data)\n\n    if records:\n        latest_row\
+          \ = records[0]\n    else:\n        latest_row = {}\n\n    prediction = diagnose_water_quality(latest_row)\n\
+          \    triggered_factors = prediction.get(\"triggered_factors\", [])\n\n \
+          \   return {\n        \"b1_prediction_json\": json.dumps(prediction, ensure_ascii=False),\n\
+          \        \"b1_risk_level\": prediction[\"risk_level\"],\n        \"b1_risk_level_int\"\
+          : prediction[\"risk_level_int\"],\n        \"b1_risk_type\": prediction[\"\
+          risk_type\"],\n        \"b1_confidence\": prediction[\"confidence\"],\n\
+          \        \"b1_triggered_factors_json\": json.dumps(triggered_factors, ensure_ascii=False),\n\
+          \        \"b1_trigger_count\": len(triggered_factors),\n        \"b1_diagnostic_log\"\
+          : prediction[\"diagnostic_log\"]\n    }"
+        code_language: python3
+        outputs:
+          b1_confidence:
+            children: null
+            type: number
+          b1_diagnostic_log:
+            children: null
+            type: string
+          b1_prediction_json:
+            children: null
+            type: string
+          b1_risk_level:
+            children: null
+            type: string
+          b1_risk_level_int:
+            children: null
+            type: number
+          b1_risk_type:
+            children: null
+            type: string
+          b1_trigger_count:
+            children: null
+            type: number
+          b1_triggered_factors_json:
+            children: null
+            type: string
+        selected: false
+        title: 传统硬阈值判断
+        type: code
+        variables:
+        - value_selector:
+          - '1777808755796'
+          - json
+          value_type: array[object]
+          variable: latest_data
+      height: 51
+      id: '1778901828368'
+      position:
+        x: 470.4784231768242
+        y: 294
+      positionAbsolute:
+        x: 470.4784231768242
+        y: 294
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        outputs:
+        - value_selector:
+          - '1778901828368'
+          - b1_risk_level
+          value_type: string
+          variable: risk_level
+        - value_selector:
+          - '1778901828368'
+          - b1_risk_level_int
+          value_type: number
+          variable: risk_level_int
+        - value_selector:
+          - '1778901828368'
+          - b1_risk_type
+          value_type: string
+          variable: risk_type
+        - value_selector:
+          - '1778901828368'
+          - b1_confidence
+          value_type: number
+          variable: confidence
+        - value_selector:
+          - '1778901828368'
+          - b1_prediction_json
+          value_type: string
+          variable: prediction_json
+        - value_selector:
+          - '1778901828368'
+          - b1_triggered_factors_json
+          value_type: string
+          variable: triggered_factors_json
+        - value_selector:
+          - '1778901828368'
+          - b1_trigger_count
+          value_type: number
+          variable: trigger_count
+        - value_selector:
+          - '1778901828368'
+          - b1_diagnostic_log
+          value_type: string
+          variable: diagnostic_log
+        selected: true
+        title: 输出
+        type: end
+      height: 272
+      id: '1778902099019'
+      position:
+        x: 772.4784231768242
+        y: 294
+      positionAbsolute:
+        x: 772.4784231768242
+        y: 294
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: 204.7300856329644
+      y: 214.6099837609122
+      zoom: 0.3789291416275998
+  rag_pipeline_variables: []

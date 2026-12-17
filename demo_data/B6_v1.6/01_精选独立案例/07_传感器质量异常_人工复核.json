@@ -1,0 +1,531 @@
+{
+  "schema_version": "dimas.window.v2",
+  "window_id": "CONT_B6_23_20260721T035000Z",
+  "run_id": "b6_v1_6_continuous_suite",
+  "tank_id": "tank01",
+  "data_source": "replay",
+  "force_full_analysis": false,
+  "generated_at": "2026-07-21T04:00:05Z",
+  "window": {
+    "window_start": "2026-07-21T03:50:00Z",
+    "window_end": "2026-07-21T04:00:00Z",
+    "duration_seconds": 600,
+    "boundary": "left_closed_right_open"
+  },
+  "water_quality": {
+    "temperature_c": {
+      "mean": 25.0,
+      "min": 24.95,
+      "max": 25.05,
+      "std": 0.04,
+      "slope_per_min": 0.0,
+      "valid_count": 10,
+      "expected_count": 10,
+      "missing_rate": 0.0,
+      "quality_flag": "good",
+      "baseline_robust_z": 0.0,
+      "change_flag": "stable"
+    },
+    "salinity_ppt": {
+      "mean": 25.0,
+      "min": 24.9,
+      "max": 25.1,
+      "std": 0.04,
+      "slope_per_min": 0.0,
+      "valid_count": 10,
+      "expected_count": 10,
+      "missing_rate": 0.0,
+      "quality_flag": "good",
+      "baseline_robust_z": 0.0,
+      "change_flag": "stable"
+    },
+    "ph": {
+      "mean": 8.05,
+      "min": 8.040000000000001,
+      "max": 8.06,
+      "std": 0.04,
+      "slope_per_min": 0.0,
+      "valid_count": 10,
+      "expected_count": 10,
+      "missing_rate": 0.0,
+      "quality_flag": "good",
+      "baseline_robust_z": 0.0,
+      "change_flag": "stable"
+    },
+    "dissolved_oxygen_mg_l": {
+      "mean": 6.8,
+      "min": 6.75,
+      "max": 6.85,
+      "std": 0.04,
+      "slope_per_min": 0.0,
+      "valid_count": 10,
+      "expected_count": 10,
+      "missing_rate": 0.0,
+      "quality_flag": "poor",
+      "baseline_robust_z": 0.0,
+      "change_flag": "unknown"
+    },
+    "conductivity_ms_cm": {
+      "mean": 40.1,
+      "min": 39.9,
+      "max": 40.3,
+      "std": 0.12,
+      "slope_per_min": 0.0,
+      "valid_count": 10,
+      "expected_count": 10,
+      "missing_rate": 0.0,
+      "quality_flag": "good",
+      "baseline_robust_z": 0.1,
+      "change_flag": "stable"
+    },
+    "tds_mg_l": {
+      "mean": 25000.0,
+      "min": 24920.0,
+      "max": 25080.0,
+      "std": 45.0,
+      "slope_per_min": 1.0,
+      "valid_count": 10,
+      "expected_count": 10,
+      "missing_rate": 0.0,
+      "quality_flag": "good",
+      "baseline_robust_z": 0.1,
+      "change_flag": "stable"
+    }
+  },
+  "heart_rate": {
+    "expected_oyster_count": 8,
+    "minimum_valid_oyster_count": 6,
+    "valid_oyster_count": 8,
+    "abnormal_oyster_count": 0,
+    "abnormal_ratio": 0.0,
+    "median_robust_z": 0.2,
+    "group_direction": "stable",
+    "baseline_ready": true,
+    "individuals": [
+      {
+        "oyster_id": "O01",
+        "bpm_mean": 29.8,
+        "bpm_min": 28.8,
+        "bpm_max": 30.8,
+        "bpm_std": 1.1,
+        "valid_minutes": 10,
+        "expected_minutes": 10,
+        "missing_rate": 0.0,
+        "signal_quality": 0.92,
+        "quality_flag": "good",
+        "baseline_bpm": 29.8,
+        "baseline_mad": 1.2,
+        "deviation_pct": 0.0,
+        "robust_z": 0.2,
+        "direction": "stable",
+        "abnormal": false
+      },
+      {
+        "oyster_id": "O02",
+        "bpm_mean": 29.1,
+        "bpm_min": 28.1,
+        "bpm_max": 30.1,
+        "bpm_std": 1.1,
+        "valid_minutes": 10,
+        "expected_minutes": 10,
+        "missing_rate": 0.0,
+        "signal_quality": 0.92,
+        "quality_flag": "good",
+        "baseline_bpm": 29.1,
+        "baseline_mad": 1.0,
+        "deviation_pct": 0.0,
+        "robust_z": 0.2,
+        "direction": "stable",
+        "abnormal": false
+      },
+      {
+        "oyster_id": "O03",
+        "bpm_mean": 30.9,
+        "bpm_min": 29.9,
+        "bpm_max": 31.9,
+        "bpm_std": 1.1,
+        "valid_minutes": 10,
+        "expected_minutes": 10,
+        "missing_rate": 0.0,
+        "signal_quality": 0.92,
+        "quality_flag": "good",
+        "baseline_bpm": 30.9,
+        "baseline_mad": 1.1,
+        "deviation_pct": 0.0,
+        "robust_z": 0.2,
+        "direction": "stable",
+        "abnormal": false
+      },
+      {
+        "oyster_id": "O04",
+        "bpm_mean": 28.0,
+        "bpm_min": 27.0,
+        "bpm_max": 29.0,
+        "bpm_std": 1.1,
+        "valid_minutes": 10,
+        "expected_minutes": 10,
+        "missing_rate": 0.0,
+        "signal_quality": 0.92,
+        "quality_flag": "good",
+        "baseline_bpm": 28.0,
+        "baseline_mad": 0.9,
+        "deviation_pct": 0.0,
+        "robust_z": 0.2,
+        "direction": "stable",
+        "abnormal": false
+      },
+      {
+        "oyster_id": "O05",
+        "bpm_mean": 31.7,
+        "bpm_min": 30.7,
+        "bpm_max": 32.7,
+        "bpm_std": 1.1,
+        "valid_minutes": 10,
+        "expected_minutes": 10,
+        "missing_rate": 0.0,
+        "signal_quality": 0.92,
+        "quality_flag": "good",
+        "baseline_bpm": 31.7,
+        "baseline_mad": 1.2,
+        "deviation_pct": 0.0,
+        "robust_z": 0.2,
+        "direction": "stable",
+        "abnormal": false
+      },
+      {
+        "oyster_id": "O06",
+        "bpm_mean": 29.5,
+        "bpm_min": 28.5,
+        "bpm_max": 30.5,
+        "bpm_std": 1.1,
+        "valid_minutes": 10,
+        "expected_minutes": 10,
+        "missing_rate": 0.0,
+        "signal_quality": 0.92,
+        "quality_flag": "good",
+        "baseline_bpm": 29.5,
+        "baseline_mad": 1.0,
+        "deviation_pct": 0.0,
+        "robust_z": 0.2,
+        "direction": "stable",
+        "abnormal": false
+      },
+      {
+        "oyster_id": "O07",
+        "bpm_mean": 30.2,
+        "bpm_min": 29.2,
+        "bpm_max": 31.2,
+        "bpm_std": 1.1,
+        "valid_minutes": 10,
+        "expected_minutes": 10,
+        "missing_rate": 0.0,
+        "signal_quality": 0.92,
+        "quality_flag": "good",
+        "baseline_bpm": 30.2,
+        "baseline_mad": 1.1,
+        "deviation_pct": 0.0,
+        "robust_z": 0.2,
+        "direction": "stable",
+        "abnormal": false
+      },
+      {
+        "oyster_id": "O08",
+        "bpm_mean": 32.7,
+        "bpm_min": 31.700000000000003,
+        "bpm_max": 33.7,
+        "bpm_std": 1.1,
+        "valid_minutes": 10,
+        "expected_minutes": 10,
+        "missing_rate": 0.0,
+        "signal_quality": 0.92,
+        "quality_flag": "good",
+        "baseline_bpm": 32.7,
+        "baseline_mad": 1.2,
+        "deviation_pct": 0.0,
+        "robust_z": 0.2,
+        "direction": "stable",
+        "abnormal": false
+      }
+    ]
+  },
+  "data_quality": {
+    "window_valid": true,
+    "water_quality_valid": false,
+    "heart_rate_valid": true,
+    "max_clock_skew_seconds": 1.2,
+    "late_record_count": 0,
+    "duplicate_record_count": 0,
+    "flags": [
+      "water_channel_missing"
+    ]
+  },
+  "event_context": {
+    "present": false,
+    "visible_to_agents": false,
+    "event_id": null,
+    "event_type": "none",
+    "phase": "none",
+    "event_start": null,
+    "event_end": null,
+    "note": ""
+  },
+  "history_60m": {
+    "history_start": "2026-07-21T02:50:00Z",
+    "history_end": "2026-07-21T03:50:00Z",
+    "expected_window_count": 6,
+    "valid_window_count": 6,
+    "coverage_ratio": 1.0,
+    "history_ready": true,
+    "window_ids": [
+      "CONT_B6_17_20260721T025000Z",
+      "CONT_B6_18_20260721T030000Z",
+      "CONT_B6_19_20260721T031000Z",
+      "CONT_B6_20_20260721T032000Z",
+      "CONT_B6_21_20260721T033000Z",
+      "CONT_B6_22_20260721T034000Z"
+    ],
+    "window_end_times": [
+      "2026-07-21T03:00:00Z",
+      "2026-07-21T03:10:00Z",
+      "2026-07-21T03:20:00Z",
+      "2026-07-21T03:30:00Z",
+      "2026-07-21T03:40:00Z",
+      "2026-07-21T03:50:00Z"
+    ],
+    "water_quality": {
+      "temperature_c": {
+        "window_means": [
+          26.6,
+          27.0,
+          25.2,
+          25.0,
+          25.0,
+          25.0
+        ],
+        "valid_window_count": 6,
+        "slope_per_hour": -1.6000000000000014,
+        "temporal_pattern": "variable",
+        "consecutive_shift_windows": 0
+      },
+      "salinity_ppt": {
+        "window_means": [
+          25.0,
+          25.0,
+          25.0,
+          25.0,
+          25.0,
+          25.0
+        ],
+        "valid_window_count": 6,
+        "slope_per_hour": 0.0,
+        "temporal_pattern": "stable",
+        "consecutive_shift_windows": 0
+      },
+      "ph": {
+        "window_means": [
+          8.05,
+          8.05,
+          8.05,
+          8.05,
+          8.05,
+          8.05
+        ],
+        "valid_window_count": 6,
+        "slope_per_hour": 0.0,
+        "temporal_pattern": "stable",
+        "consecutive_shift_windows": 0
+      },
+      "dissolved_oxygen_mg_l": {
+        "window_means": [
+          6.8,
+          6.8,
+          6.8,
+          6.8,
+          6.8,
+          6.8
+        ],
+        "valid_window_count": 6,
+        "slope_per_hour": 0.0,
+        "temporal_pattern": "stable",
+        "consecutive_shift_windows": 0
+      }
+    },
+    "heart_rate": {
+      "group_median_bpms": [
+        34.35,
+        34.35,
+        30.549999999999997,
+        30.0,
+        30.0,
+        30.0
+      ],
+      "group_abnormal_ratios": [
+        0.5,
+        0.5,
+        0.125,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "valid_oyster_counts": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "temporal_pattern": "recovering",
+      "consecutive_abnormal_windows": 0,
+      "individuals": [
+        {
+          "oyster_id": "O01",
+          "bpm_means": [
+            37.8,
+            37.8,
+            37.8,
+            29.8,
+            29.8,
+            29.8
+          ],
+          "valid_window_count": 6,
+          "slope_bpm_per_hour": -7.9999999999999964,
+          "temporal_pattern": "recovering",
+          "consecutive_abnormal_windows": 0
+        },
+        {
+          "oyster_id": "O02",
+          "bpm_means": [
+            37.1,
+            37.1,
+            29.1,
+            29.1,
+            29.1,
+            29.1
+          ],
+          "valid_window_count": 6,
+          "slope_bpm_per_hour": -8.0,
+          "temporal_pattern": "recovering",
+          "consecutive_abnormal_windows": 0
+        },
+        {
+          "oyster_id": "O03",
+          "bpm_means": [
+            38.9,
+            38.9,
+            30.9,
+            30.9,
+            30.9,
+            30.9
+          ],
+          "valid_window_count": 6,
+          "slope_bpm_per_hour": -8.0,
+          "temporal_pattern": "recovering",
+          "consecutive_abnormal_windows": 0
+        },
+        {
+          "oyster_id": "O04",
+          "bpm_means": [
+            36.0,
+            36.0,
+            28.0,
+            28.0,
+            28.0,
+            28.0
+          ],
+          "valid_window_count": 6,
+          "slope_bpm_per_hour": -8.0,
+          "temporal_pattern": "recovering",
+          "consecutive_abnormal_windows": 0
+        },
+        {
+          "oyster_id": "O05",
+          "bpm_means": [
+            31.7,
+            31.7,
+            31.7,
+            31.7,
+            31.7,
+            31.7
+          ],
+          "valid_window_count": 6,
+          "slope_bpm_per_hour": 0.0,
+          "temporal_pattern": "recovering",
+          "consecutive_abnormal_windows": 0
+        },
+        {
+          "oyster_id": "O06",
+          "bpm_means": [
+            29.5,
+            29.5,
+            29.5,
+            29.5,
+            29.5,
+            29.5
+          ],
+          "valid_window_count": 6,
+          "slope_bpm_per_hour": 0.0,
+          "temporal_pattern": "recovering",
+          "consecutive_abnormal_windows": 0
+        },
+        {
+          "oyster_id": "O07",
+          "bpm_means": [
+            30.2,
+            30.2,
+            30.2,
+            30.2,
+            30.2,
+            30.2
+          ],
+          "valid_window_count": 6,
+          "slope_bpm_per_hour": 0.0,
+          "temporal_pattern": "recovering",
+          "consecutive_abnormal_windows": 0
+        },
+        {
+          "oyster_id": "O08",
+          "bpm_means": [
+            32.7,
+            32.7,
+            32.7,
+            32.7,
+            32.7,
+            32.7
+          ],
+          "valid_window_count": 6,
+          "slope_bpm_per_hour": 0.0,
+          "temporal_pattern": "recovering",
+          "consecutive_abnormal_windows": 0
+        }
+      ]
+    },
+    "data_quality": {
+      "window_valid_flags": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "water_quality_valid_flags": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "heart_rate_valid_flags": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "aggregated_flags": []
+    }
+  }
+}

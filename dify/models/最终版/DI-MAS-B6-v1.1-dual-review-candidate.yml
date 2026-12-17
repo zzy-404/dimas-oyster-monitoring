@@ -1,0 +1,1659 @@
+app:
+  description: 单缸牡蛎连续监测工作流，保留水质与生理双领域二审及独立最终仲裁。
+  icon: 🤖
+  icon_background: '#D1E0FF'
+  mode: workflow
+  name: DI-MAS-B6-v1.1-dual-review
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/tongyi:0.1.18@a214145a5793380db3c576f5460b50a9086cdf5a84089e1897f8c8196b20d816
+    version: null
+kind: app
+version: 0.5.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: code
+      id: 2100000000001-source-2100000000002-target
+      source: '2100000000001'
+      sourceHandle: source
+      target: '2100000000002'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: 2100000000002-source-2100000000003-target
+      source: '2100000000002'
+      sourceHandle: source
+      target: '2100000000003'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: end
+      id: 2100000000003-false-2100000000004-target
+      source: '2100000000003'
+      sourceHandle: 'false'
+      target: '2100000000004'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: knowledge-retrieval
+      id: 2100000000003-true-2100000000011-target
+      source: '2100000000003'
+      sourceHandle: 'true'
+      target: '2100000000011'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: knowledge-retrieval
+      id: 2100000000003-true-2100000000012-target
+      source: '2100000000003'
+      sourceHandle: 'true'
+      target: '2100000000012'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: knowledge-retrieval
+      id: 2100000000003-true-2100000000013-target
+      source: '2100000000003'
+      sourceHandle: 'true'
+      target: '2100000000013'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: knowledge-retrieval
+      id: 2100000000003-true-2100000000014-target
+      source: '2100000000003'
+      sourceHandle: 'true'
+      target: '2100000000014'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: knowledge-retrieval
+      id: 2100000000003-true-2100000000015-target
+      source: '2100000000003'
+      sourceHandle: 'true'
+      target: '2100000000015'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 2100000000011-source-2100000000021-target
+      source: '2100000000011'
+      sourceHandle: source
+      target: '2100000000021'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 2100000000012-source-2100000000022-target
+      source: '2100000000012'
+      sourceHandle: source
+      target: '2100000000022'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 2100000000013-source-2100000000023-target
+      source: '2100000000013'
+      sourceHandle: source
+      target: '2100000000023'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 2100000000021-source-2100000000031-target
+      source: '2100000000021'
+      sourceHandle: source
+      target: '2100000000031'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 2100000000022-source-2100000000031-target
+      source: '2100000000022'
+      sourceHandle: source
+      target: '2100000000031'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 2100000000023-source-2100000000031-target
+      source: '2100000000023'
+      sourceHandle: source
+      target: '2100000000031'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 2100000000031-source-2100000000041-target
+      source: '2100000000031'
+      sourceHandle: source
+      target: '2100000000041'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 2100000000014-source-2100000000041-target
+      source: '2100000000014'
+      sourceHandle: source
+      target: '2100000000041'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 2100000000015-source-2100000000041-target
+      source: '2100000000015'
+      sourceHandle: source
+      target: '2100000000041'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 2100000000041-source-2100000000042-target
+      source: '2100000000041'
+      sourceHandle: source
+      target: '2100000000042'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: 2100000000042-source-2100000000043-target
+      source: '2100000000042'
+      sourceHandle: source
+      target: '2100000000043'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: code
+      id: 2100000000043-false-2100000000051-target
+      source: '2100000000043'
+      sourceHandle: 'false'
+      target: '2100000000051'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 2100000000051-source-2100000000052-target
+      source: '2100000000051'
+      sourceHandle: source
+      target: '2100000000052'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 2100000000043-true-2100000000061-target
+      source: '2100000000043'
+      sourceHandle: 'true'
+      target: '2100000000061'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 2100000000043-true-2100000000062-target
+      source: '2100000000043'
+      sourceHandle: 'true'
+      target: '2100000000062'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 2100000000061-source-2100000000063-target
+      source: '2100000000061'
+      sourceHandle: source
+      target: '2100000000063'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 2100000000062-source-2100000000063-target
+      source: '2100000000062'
+      sourceHandle: source
+      target: '2100000000063'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 2100000000063-source-2100000000071-target
+      source: '2100000000063'
+      sourceHandle: source
+      target: '2100000000071'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 2100000000014-source-2100000000071-target
+      source: '2100000000014'
+      sourceHandle: source
+      target: '2100000000071'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 2100000000015-source-2100000000071-target
+      source: '2100000000015'
+      sourceHandle: source
+      target: '2100000000071'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 2100000000071-source-2100000000072-target
+      source: '2100000000071'
+      sourceHandle: source
+      target: '2100000000072'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 2100000000072-source-2100000000073-target
+      source: '2100000000072'
+      sourceHandle: source
+      target: '2100000000073'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: 接收服务器生成的dimas.window.v1十分钟窗口JSON字符串。
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - default: ''
+          hint: 由Jetson/服务器提交的完整十分钟窗口JSON字符串
+          label: window_payload
+          max_length: 200000
+          options: []
+          required: true
+          type: paragraph
+          variable: window_payload
+      height: 116
+      id: '2100000000001'
+      position:
+        x: 0
+        y: 340
+      positionAbsolute:
+        x: 0
+        y: 340
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "from __future__ import annotations\n\nimport copy\nimport json\nfrom datetime import datetime\nfrom typing import Any\n\n\nSCHEMA_VERSION = \"dimas.window.v1\"\nRESULT_SCHEMA_VERSION = \"dimas.result.v1\"\nCORE_WATER_FIELDS = (\n    \"temperature_c\",\n    \"salinity_ppt\",\n    \"ph\",\n    \"dissolved_oxygen_mg_l\",\n)\nTOP_LEVEL_FIELDS = {\n    \"schema_version\",\n    \"window_id\",\n    \"run_id\",\n    \"tank_id\",\n    \"data_source\",\n    \"force_full_analysis\",\n    \"generated_at\",\n    \"window\",\n    \"water_quality\",\n    \"heart_rate\",\n    \"data_quality\",\n    \"event_context\",\n}\nWINDOW_FIELDS = {\"window_start\", \"window_end\", \"duration_seconds\", \"boundary\"}\nDATA_QUALITY_FIELDS = {\n    \"window_valid\",\n    \"water_quality_valid\",\n    \"heart_rate_valid\",\n    \"max_clock_skew_seconds\",\n    \"late_record_count\",\n    \"duplicate_record_count\",\n    \"flags\",\n}\nEVENT_FIELDS = {\n    \"present\",\n    \"visible_to_agents\",\n   \
+          \ \"event_id\",\n    \"event_type\",\n    \"phase\",\n    \"event_start\",\n    \"event_end\",\n    \"note\",\n}\nSTATISTIC_FIELDS = {\n    \"mean\",\n    \"min\",\n    \"max\",\n    \"std\",\n    \"slope_per_min\",\n    \"valid_count\",\n    \"expected_count\",\n    \"missing_rate\",\n    \"quality_flag\",\n    \"baseline_robust_z\",\n    \"change_flag\",\n}\nINDIVIDUAL_FIELDS = {\n    \"oyster_id\",\n    \"bpm_mean\",\n    \"bpm_min\",\n    \"bpm_max\",\n    \"bpm_std\",\n    \"valid_minutes\",\n    \"expected_minutes\",\n    \"missing_rate\",\n    \"signal_quality\",\n    \"quality_flag\",\n    \"baseline_bpm\",\n    \"baseline_mad\",\n    \"deviation_pct\",\n    \"robust_z\",\n    \"direction\",\n    \"abnormal\",\n}\nHEART_RATE_FIELDS = {\n    \"expected_oyster_count\",\n    \"minimum_valid_oyster_count\",\n    \"valid_oyster_count\",\n    \"abnormal_oyster_count\",\n    \"abnormal_ratio\",\n    \"median_robust_z\",\n    \"group_direction\",\n    \"baseline_ready\",\n    \"\
+          individuals\",\n}\nEXPECTED_OYSTER_IDS = {f\"O{index:02d}\" for index in range(1, 9)}\nPHYSICAL_RANGES = {\n    \"temperature_c\": (-2.0, 60.0),\n    \"salinity_ppt\": (0.0, 60.0),\n    \"ph\": (0.0, 14.0),\n    \"dissolved_oxygen_mg_l\": (0.0, 30.0),\n}\n\n\ndef _parse_payload(value: str | dict[str, Any]) -> tuple[dict[str, Any] | None, str | None]:\n    if isinstance(value, dict):\n        return copy.deepcopy(value), None\n    if not isinstance(value, str):\n        return None, \"window_payload必须是JSON字符串或对象。\"\n    try:\n        parsed = json.loads(value)\n    except json.JSONDecodeError as exc:\n        return None, f\"window_payload不是有效JSON：{exc.msg}。\"\n    if not isinstance(parsed, dict):\n        return None, \"window_payload顶层必须是JSON对象。\"\n    return parsed, None\n\n\ndef _parse_time(value: Any) -> datetime:\n    if not isinstance(value, str):\n        raise ValueError(\"时间字段必须是字符串\")\n    normalized = value[:-1] + \"+00:00\" if value.endswith(\"Z\") else value\n    parsed\
+          \ = datetime.fromisoformat(normalized)\n    if parsed.tzinfo is None:\n        raise ValueError(\"时间字段必须包含时区\")\n    return parsed\n\n\ndef _exact_fields(value: Any, expected: set[str], label: str, errors: list[str]) -> None:\n    if not isinstance(value, dict):\n        errors.append(f\"{label}必须是对象。\")\n        return\n    missing = sorted(expected - set(value))\n    unknown = sorted(set(value) - expected)\n    if missing:\n        errors.append(f\"{label}缺少字段：{', '.join(missing)}。\")\n    if unknown:\n        errors.append(f\"{label}包含未知字段：{', '.join(unknown)}。\")\n\n\ndef _validate_payload(payload: dict[str, Any]) -> list[str]:\n    errors: list[str] = []\n    unknown_top = sorted(set(payload) - TOP_LEVEL_FIELDS)\n    missing_top = sorted(TOP_LEVEL_FIELDS - set(payload))\n    if unknown_top:\n        errors.append(f\"未知顶层字段：{', '.join(unknown_top)}。\")\n    if missing_top:\n        errors.append(f\"缺少顶层字段：{', '.join(missing_top)}。\")\n    if errors:\n        return errors\n\
+          \n    if payload.get(\"schema_version\") != SCHEMA_VERSION:\n        errors.append(f\"schema_version必须为{SCHEMA_VERSION}。\")\n    if payload.get(\"tank_id\") != \"tank01\":\n        errors.append(\"tank_id必须为tank01。\")\n    if payload.get(\"data_source\") not in {\"live\", \"replay\"}:\n        errors.append(\"data_source必须为live或replay。\")\n    if not isinstance(payload.get(\"force_full_analysis\"), bool):\n        errors.append(\"force_full_analysis必须为布尔值。\")\n\n    window = payload.get(\"window\")\n    _exact_fields(window, WINDOW_FIELDS, \"window\", errors)\n    if isinstance(window, dict) and WINDOW_FIELDS.issubset(window):\n        if window.get(\"duration_seconds\") != 600:\n            errors.append(\"window.duration_seconds必须为600秒。\")\n        if window.get(\"boundary\") != \"left_closed_right_open\":\n            errors.append(\"window.boundary必须为left_closed_right_open。\")\n        try:\n            start = _parse_time(window.get(\"window_start\"))\n            end = _parse_time(window.get(\"\
+          window_end\"))\n            if (end - start).total_seconds() != 600:\n                errors.append(\"window起止时间必须恰好相差600秒。\")\n        except (TypeError, ValueError) as exc:\n            errors.append(f\"window时间无效：{exc}。\")\n\n    try:\n        _parse_time(payload.get(\"generated_at\"))\n    except (TypeError, ValueError) as exc:\n        errors.append(f\"generated_at无效：{exc}。\")\n\n    water = payload.get(\"water_quality\")\n    if not isinstance(water, dict):\n        errors.append(\"water_quality必须是对象。\")\n    else:\n        missing_water = sorted(set(CORE_WATER_FIELDS) - set(water))\n        allowed_water = set(CORE_WATER_FIELDS) | {\n            \"dissolved_oxygen_saturation_pct\",\n            \"do_probe_temperature_c\",\n            \"conductivity_ms_cm\",\n            \"tds_mg_l\",\n        }\n        unknown_water = sorted(set(water) - allowed_water)\n        if missing_water:\n            errors.append(f\"water_quality缺少核心字段：{', '.join(missing_water)}。\")\n        if\
+          \ unknown_water:\n            errors.append(f\"water_quality包含未知字段：{', '.join(unknown_water)}。\")\n        for name, statistic in water.items():\n            _exact_fields(statistic, STATISTIC_FIELDS, f\"water_quality.{name}\", errors)\n\n    heart_rate = payload.get(\"heart_rate\")\n    _exact_fields(heart_rate, HEART_RATE_FIELDS, \"heart_rate\", errors)\n    if isinstance(heart_rate, dict) and HEART_RATE_FIELDS.issubset(heart_rate):\n        if heart_rate.get(\"expected_oyster_count\") != 8:\n            errors.append(\"heart_rate.expected_oyster_count必须为8。\")\n        if heart_rate.get(\"minimum_valid_oyster_count\") != 6:\n            errors.append(\"heart_rate.minimum_valid_oyster_count必须为6。\")\n        individuals = heart_rate.get(\"individuals\")\n        if not isinstance(individuals, list) or len(individuals) != 8:\n            errors.append(\"heart_rate.individuals必须包含8只牡蛎。\")\n        else:\n            ids: list[str] = []\n            for index, item in enumerate(individuals):\n\
+          \                _exact_fields(item, INDIVIDUAL_FIELDS, f\"heart_rate.individuals[{index}]\", errors)\n                if isinstance(item, dict):\n                    ids.append(str(item.get(\"oyster_id\")))\n            if set(ids) != EXPECTED_OYSTER_IDS or len(set(ids)) != 8:\n                errors.append(\"heart_rate.individuals必须且只能包含O01至O08。\")\n\n    _exact_fields(payload.get(\"data_quality\"), DATA_QUALITY_FIELDS, \"data_quality\", errors)\n    _exact_fields(payload.get(\"event_context\"), EVENT_FIELDS, \"event_context\", errors)\n    return errors\n\n\ndef _input_error(window_id: str, message: str) -> dict[str, Any]:\n    return {\n        \"window_id\": window_id or \"unknown\",\n        \"analysis_route\": \"INPUT_ERROR\",\n        \"status\": \"input_error\",\n        \"full_analysis_required\": False,\n        \"summary\": message,\n        \"action\": \"检查服务器窗口生成程序和JSON协议版本后重新提交。\",\n        \"trigger_reasons\": [\"input:contract_error\"],\n        \"event_context_used\"\
+          : False,\n        \"eligible_for_detection_metric\": False,\n        \"contexts\": {\"water_quality\": \"\", \"physiological\": \"\", \"sensor\": \"\", \"adjudication\": \"\"},\n        \"rag_queries\": {\"water_quality\": \"\", \"physiological\": \"\", \"sensor\": \"\", \"adjudication\": \"\"},\n    }\n\n\ndef _build_contexts(payload: dict[str, Any], decision_core: dict[str, Any]) -> tuple[dict[str, str], dict[str, str]]:\n    event = payload[\"event_context\"]\n    event_visible = bool(event[\"present\"] and event[\"visible_to_agents\"])\n    event_for_context = event if event_visible else None\n\n    water_context: dict[str, Any] = {\n        \"window_id\": payload[\"window_id\"],\n        \"window\": payload[\"window\"],\n        \"core_water_quality\": {name: payload[\"water_quality\"][name] for name in CORE_WATER_FIELDS},\n        \"auxiliary_consistency_fields\": {\n            name: payload[\"water_quality\"][name]\n            for name in (\"conductivity_ms_cm\", \"tds_mg_l\"\
+          )\n            if name in payload[\"water_quality\"]\n        },\n    }\n    if event_for_context is not None:\n        water_context[\"registered_event_context\"] = event_for_context\n\n    physio_context = {\n        \"window_id\": payload[\"window_id\"],\n        \"heart_rate\": payload[\"heart_rate\"],\n        \"boundary\": \"不得依据水质、事件或病原信息解释心率原因。\",\n    }\n    sensor_context = {\n        \"window_id\": payload[\"window_id\"],\n        \"data_quality\": payload[\"data_quality\"],\n        \"water_channel_quality\": {\n            name: {\n                \"mean\": statistic.get(\"mean\"),\n                \"valid_count\": statistic.get(\"valid_count\"),\n                \"expected_count\": statistic.get(\"expected_count\"),\n                \"missing_rate\": statistic.get(\"missing_rate\"),\n                \"quality_flag\": statistic.get(\"quality_flag\"),\n                \"change_flag\": statistic.get(\"change_flag\"),\n            }\n            for name, statistic in\
+          \ payload[\"water_quality\"].items()\n        },\n        \"heart_rate_channel_quality\": [\n            {\n                \"oyster_id\": item[\"oyster_id\"],\n                \"valid_minutes\": item[\"valid_minutes\"],\n                \"missing_rate\": item[\"missing_rate\"],\n                \"signal_quality\": item[\"signal_quality\"],\n                \"quality_flag\": item[\"quality_flag\"],\n            }\n            for item in payload[\"heart_rate\"][\"individuals\"]\n        ],\n    }\n    adjudication_context: dict[str, Any] = {\n        \"window_id\": payload[\"window_id\"],\n        \"deterministic_route\": decision_core[\"analysis_route\"],\n        \"trigger_reasons\": decision_core[\"trigger_reasons\"],\n        \"event_context_used\": event_visible,\n        \"eligible_for_detection_metric\": not event_visible,\n    }\n    if event_for_context is not None:\n        adjudication_context[\"registered_event_context\"] = event_for_context\n\n    contexts = {\n  \
+          \      \"water_quality\": json.dumps(water_context, ensure_ascii=False, sort_keys=True),\n        \"physiological\": json.dumps(physio_context, ensure_ascii=False, sort_keys=True),\n        \"sensor\": json.dumps(sensor_context, ensure_ascii=False, sort_keys=True),\n        \"adjudication\": json.dumps(adjudication_context, ensure_ascii=False, sort_keys=True),\n    }\n\n    water_patterns = [\n        f\"{name}:{payload['water_quality'][name]['change_flag']}\"\n        for name in CORE_WATER_FIELDS\n        if payload[\"water_quality\"][name][\"change_flag\"] != \"stable\"\n    ]\n    rag_queries = {\n        \"water_quality\": \"牡蛎养殖水质变化解释；\" + (\"；\".join(water_patterns) if water_patterns else \"稳定窗口\"),\n        \"physiological\": (\n            \"牡蛎个体心率稳健基线与群体响应；\"\n            f\"方向={payload['heart_rate']['group_direction']}；\"\n            f\"异常比例={payload['heart_rate']['abnormal_ratio']}\"\n        ),\n        \"sensor\": \"连续监测传感器可信性；\" + (\n            \"；\".join(payload[\"\
+          data_quality\"][\"flags\"]) if payload[\"data_quality\"][\"flags\"] else \"无质量标记\"\n        ),\n        \"adjudication\": \"领域隔离证据仲裁、证据不足、传感器优先和人工复核规则\",\n    }\n    return contexts, rag_queries\n\n\ndef evaluate_window(value: str | dict[str, Any]) -> dict[str, Any]:\n    payload, parse_error = _parse_payload(value)\n    if parse_error:\n        return _input_error(\"unknown\", parse_error)\n    assert payload is not None\n\n    validation_errors = _validate_payload(payload)\n    if validation_errors:\n        return _input_error(str(payload.get(\"window_id\") or \"unknown\"), \" \".join(validation_errors))\n\n    water_reasons: list[str] = []\n    physio_reasons: list[str] = []\n    sensor_reasons: list[str] = []\n\n    data_quality = payload[\"data_quality\"]\n    for flag in data_quality[\"flags\"]:\n        sensor_reasons.append(f\"data_quality:{flag}\")\n    if not data_quality[\"window_valid\"]:\n        sensor_reasons.append(\"data_quality:window_invalid\")\n    if not data_quality[\"\
+          water_quality_valid\"]:\n        sensor_reasons.append(\"data_quality:water_quality_invalid\")\n    if not data_quality[\"heart_rate_valid\"]:\n        sensor_reasons.append(\"data_quality:heart_rate_invalid\")\n\n    for name in CORE_WATER_FIELDS:\n        statistic = payload[\"water_quality\"][name]\n        quality = statistic[\"quality_flag\"]\n        change = statistic[\"change_flag\"]\n        mean_value = statistic[\"mean\"]\n        if quality in {\"poor\", \"missing\"}:\n            sensor_reasons.append(f\"{name}:quality_{quality}\")\n        if change in {\"spike\", \"stuck\"}:\n            sensor_reasons.append(f\"{name}:{change}\")\n        if change in {\"shift\", \"drift\"} and quality in {\"good\", \"usable\"}:\n            water_reasons.append(f\"{name}:{change}\")\n        robust_z = statistic[\"baseline_robust_z\"]\n        if robust_z is not None and abs(float(robust_z)) >= 3.0 and quality in {\"good\", \"usable\"}:\n            water_reasons.append(f\"{name}:baseline_robust_z\"\
+          )\n        if mean_value is not None:\n            lower, upper = PHYSICAL_RANGES[name]\n            if float(mean_value) < lower or float(mean_value) > upper:\n                sensor_reasons.append(f\"{name}:gross_range\")\n\n    heart_rate = payload[\"heart_rate\"]\n    if heart_rate[\"valid_oyster_count\"] < heart_rate[\"minimum_valid_oyster_count\"]:\n        sensor_reasons.append(\"heart_rate:valid_oysters_below_minimum\")\n    poor_channels = sum(\n        item[\"quality_flag\"] in {\"poor\", \"missing\"}\n        for item in heart_rate[\"individuals\"]\n    )\n    if poor_channels >= 3:\n        sensor_reasons.append(\"heart_rate:multiple_low_quality_channels\")\n\n    if (\n        heart_rate[\"baseline_ready\"]\n        and data_quality[\"heart_rate_valid\"]\n        and heart_rate[\"valid_oyster_count\"] >= heart_rate[\"minimum_valid_oyster_count\"]\n        and heart_rate[\"abnormal_oyster_count\"] >= 2\n        and heart_rate[\"abnormal_ratio\"] >= 0.25\n    ):\n  \
+          \      physio_reasons.append(\"heart_rate:abnormal_ratio\")\n\n    water_reasons = list(dict.fromkeys(water_reasons))\n    physio_reasons = list(dict.fromkeys(physio_reasons))\n    sensor_reasons = list(dict.fromkeys(sensor_reasons))\n    event = payload[\"event_context\"]\n    event_visible = bool(event[\"present\"] and event[\"visible_to_agents\"])\n\n    evidence_groups = sum(bool(group) for group in (water_reasons, physio_reasons, sensor_reasons))\n    if payload[\"force_full_analysis\"]:\n        route = \"FULL_ANALYSIS_FORCED\"\n        reasons = [\"control:force_full_analysis\", *water_reasons, *physio_reasons, *sensor_reasons]\n    elif evidence_groups >= 2:\n        route = \"FULL_ANALYSIS_COMBINED\"\n        reasons = [*water_reasons, *physio_reasons, *sensor_reasons]\n    elif water_reasons:\n        route = \"FULL_ANALYSIS_WATER\"\n        reasons = water_reasons\n    elif physio_reasons:\n        route = \"FULL_ANALYSIS_PHYSIO\"\n        reasons = physio_reasons\n\
+          \    elif sensor_reasons:\n        route = \"FULL_ANALYSIS_SENSOR\"\n        reasons = sensor_reasons\n    elif event_visible:\n        route = \"FULL_ANALYSIS_EVENT\"\n        reasons = [\"context:visible_event\"]\n    elif not heart_rate[\"baseline_ready\"]:\n        route = \"BASELINE_BUILDING\"\n        reasons = [\"heart_rate:baseline_not_ready\"]\n    else:\n        route = \"FAST_PATH_NORMAL\"\n        reasons = []\n\n    full_analysis_required = route.startswith(\"FULL_ANALYSIS_\")\n    if route == \"FAST_PATH_NORMAL\":\n        status = \"normal\"\n        summary = \"当前窗口数据质量合格，未触发水质、生理或传感器复核规则。\"\n        action = \"保持常规监测。\"\n    elif route == \"BASELINE_BUILDING\":\n        status = \"not_assessed\"\n        summary = \"个体心率基线尚未满足最低历史数据要求，本窗口不作生理异常判断。\"\n        action = \"继续采集质量合格且无事件的历史窗口以建立个体基线。\"\n    else:\n        status = \"not_assessed\"\n        summary = \"确定性入口规则已触发完整多智能体分析，当前尚未形成仲裁结论。\"\n        action = \"等待领域分析与仲裁结果。\"\n\n    decision = {\n        \"\
+          window_id\": payload[\"window_id\"],\n        \"analysis_route\": route,\n        \"status\": status,\n        \"full_analysis_required\": full_analysis_required,\n        \"summary\": summary,\n        \"action\": action,\n        \"trigger_reasons\": reasons,\n        \"event_context_used\": event_visible,\n        \"eligible_for_detection_metric\": not event_visible,\n    }\n    contexts, rag_queries = _build_contexts(payload, decision)\n    decision[\"contexts\"] = contexts\n    decision[\"rag_queries\"] = rag_queries\n    return decision\n\n\ndef build_quick_result(payload: dict[str, Any] | None, decision: dict[str, Any]) -> dict[str, Any]:\n    status = decision[\"status\"]\n    if status == \"normal\":\n        risk_type = \"none\"\n        evidence_strength = \"high\"\n    elif status == \"input_error\":\n        risk_type = \"insufficient_evidence\"\n        evidence_strength = \"low\"\n    else:\n        risk_type = \"insufficient_evidence\"\n        evidence_strength\
+          \ = \"low\"\n\n    data_source = \"live\"\n    force_full_analysis = False\n    if isinstance(payload, dict):\n        data_source = payload.get(\"data_source\") if payload.get(\"data_source\") in {\"live\", \"replay\"} else \"live\"\n        force_full_analysis = bool(payload.get(\"force_full_analysis\", False))\n\n    return {\n        \"schema_version\": RESULT_SCHEMA_VERSION,\n        \"window_id\": decision[\"window_id\"],\n        \"analysis_route\": decision[\"analysis_route\"],\n        \"status\": status,\n        \"risk_type\": risk_type,\n        \"evidence_strength\": evidence_strength,\n        \"summary\": decision[\"summary\"],\n        \"action\": decision[\"action\"],\n        \"needs_human_review\": status == \"input_error\",\n        \"event_context_used\": decision[\"event_context_used\"],\n        \"eligible_for_detection_metric\": decision[\"eligible_for_detection_metric\"],\n        \"trigger_reasons\": decision[\"trigger_reasons\"],\n        \"evidence\"\
+          : [],\n        \"agent_outputs\": {},\n        \"memory_candidate\": None,\n        \"processing\": {\n            \"data_source\": data_source,\n            \"force_full_analysis\": force_full_analysis,\n            \"llm_invoked\": False,\n            \"llm_call_count\": 0,\n        },\n    }\n\n\n\n\ndef main(window_payload):\n    payload, _ = _parse_payload(window_payload)\n    decision = evaluate_window(window_payload)\n    quick_result = build_quick_result(payload, decision)\n    contexts = decision.get(\"contexts\", {})\n    rag_queries = decision.get(\"rag_queries\", {})\n    data_source = \"live\"\n    force_full_analysis = False\n    if isinstance(payload, dict):\n        data_source = payload.get(\"data_source\") if payload.get(\"data_source\") in {\"live\", \"replay\"} else \"live\"\n        force_full_analysis = bool(payload.get(\"force_full_analysis\", False))\n    return {\n        \"window_id\": decision[\"window_id\"],\n        \"analysis_route\": decision[\"analysis_route\"\
+          ],\n        \"status\": decision[\"status\"],\n        \"full_analysis_required\": decision[\"full_analysis_required\"],\n        \"summary\": decision[\"summary\"],\n        \"action\": decision[\"action\"],\n        \"trigger_reasons_json\": json.dumps(decision[\"trigger_reasons\"], ensure_ascii=False),\n        \"event_context_used\": decision[\"event_context_used\"],\n        \"eligible_for_detection_metric\": decision[\"eligible_for_detection_metric\"],\n        \"water_context\": contexts.get(\"water_quality\", \"\"),\n        \"physiological_context\": contexts.get(\"physiological\", \"\"),\n        \"sensor_context\": contexts.get(\"sensor\", \"\"),\n        \"adjudication_context\": contexts.get(\"adjudication\", \"\"),\n        \"water_rag_query\": rag_queries.get(\"water_quality\", \"\"),\n        \"physiological_rag_query\": rag_queries.get(\"physiological\", \"\"),\n        \"sensor_rag_query\": rag_queries.get(\"sensor\", \"\"),\n        \"adjudication_rag_query\"\
+          : rag_queries.get(\"adjudication\", \"\"),\n        \"data_source\": data_source,\n        \"force_full_analysis\": force_full_analysis,\n        \"result_json\": json.dumps(quick_result, ensure_ascii=False),\n    }\n"
+        code_language: python3
+        outputs:
+          window_id:
+            children: null
+            type: string
+          analysis_route:
+            children: null
+            type: string
+          status:
+            children: null
+            type: string
+          full_analysis_required:
+            children: null
+            type: boolean
+          summary:
+            children: null
+            type: string
+          action:
+            children: null
+            type: string
+          trigger_reasons_json:
+            children: null
+            type: string
+          event_context_used:
+            children: null
+            type: boolean
+          eligible_for_detection_metric:
+            children: null
+            type: boolean
+          water_context:
+            children: null
+            type: string
+          physiological_context:
+            children: null
+            type: string
+          sensor_context:
+            children: null
+            type: string
+          adjudication_context:
+            children: null
+            type: string
+          water_rag_query:
+            children: null
+            type: string
+          physiological_rag_query:
+            children: null
+            type: string
+          sensor_rag_query:
+            children: null
+            type: string
+          adjudication_rag_query:
+            children: null
+            type: string
+          data_source:
+            children: null
+            type: string
+          force_full_analysis:
+            children: null
+            type: boolean
+          result_json:
+            children: null
+            type: string
+        selected: false
+        title: DI-MAS入口门控
+        type: code
+        variables:
+        - value_selector:
+          - '2100000000001'
+          - window_payload
+          value_type: string
+          variable: window_payload
+      height: 54
+      id: '2100000000002'
+      position:
+        x: 340
+        y: 340
+      positionAbsolute:
+        x: 340
+        y: 340
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: is
+            id: condition-2100000000003
+            value: true
+            varType: boolean
+            variable_selector:
+            - '2100000000002'
+            - full_analysis_required
+          id: 'true'
+          logical_operator: and
+        selected: false
+        title: 是否进入完整分析
+        type: if-else
+      height: 126
+      id: '2100000000003'
+      position:
+        x: 680
+        y: 340
+      positionAbsolute:
+        x: 680
+        y: 340
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        outputs:
+        - value_selector:
+          - '2100000000002'
+          - window_id
+          value_type: string
+          variable: window_id
+        - value_selector:
+          - '2100000000002'
+          - analysis_route
+          value_type: string
+          variable: analysis_route
+        - value_selector:
+          - '2100000000002'
+          - status
+          value_type: string
+          variable: status
+        - value_selector:
+          - '2100000000002'
+          - summary
+          value_type: string
+          variable: summary
+        - value_selector:
+          - '2100000000002'
+          - action
+          value_type: string
+          variable: action
+        - value_selector:
+          - '2100000000002'
+          - result_json
+          value_type: string
+          variable: result_json
+        selected: false
+        title: 快速路径输出
+        type: end
+      height: 366
+      id: '2100000000004'
+      position:
+        x: 1020
+        y: 900
+      positionAbsolute:
+        x: 1020
+        y: 900
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        dataset_ids:
+        - He4OQXL7xRjFItyW+JCIG0wK991Absc9zbYFNEMyFMePOYFlu8JEsJ/JGlMxpWQH
+        multiple_retrieval_config:
+          reranking_enable: true
+          reranking_mode: reranking_model
+          reranking_model:
+            model: gte-rerank
+            provider: langgenius/tongyi/tongyi
+          score_threshold: 0.35
+          top_k: 5
+        query_attachment_selector: []
+        query_variable_selector:
+        - '2100000000002'
+        - water_rag_query
+        retrieval_mode: multiple
+        selected: false
+        title: 水质知识检索
+        type: knowledge-retrieval
+      height: 90
+      id: '2100000000011'
+      position:
+        x: 1020
+        y: 0
+      positionAbsolute:
+        x: 1020
+        y: 0
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        dataset_ids:
+        - RhduYZD0X8Tj9jjcoV4/m0u0dabq4C8kHOWVA35rJ/Zp4ijNLqzBM4uHM46h+9hk
+        multiple_retrieval_config:
+          reranking_enable: true
+          reranking_mode: reranking_model
+          reranking_model:
+            model: gte-rerank
+            provider: langgenius/tongyi/tongyi
+          score_threshold: 0.35
+          top_k: 5
+        query_attachment_selector: []
+        query_variable_selector:
+        - '2100000000002'
+        - physiological_rag_query
+        retrieval_mode: multiple
+        selected: false
+        title: 生理知识检索
+        type: knowledge-retrieval
+      height: 90
+      id: '2100000000012'
+      position:
+        x: 1020
+        y: 180
+      positionAbsolute:
+        x: 1020
+        y: 180
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        dataset_ids:
+        - RxXHlWWZ+LGULY7ONG/P/Xp6Ey5f1sFjgbdA5HhgO7gaBi3Li//YkG9cjVQVgSvn
+        multiple_retrieval_config:
+          reranking_enable: true
+          reranking_mode: reranking_model
+          reranking_model:
+            model: gte-rerank
+            provider: langgenius/tongyi/tongyi
+          score_threshold: 0.35
+          top_k: 5
+        query_attachment_selector: []
+        query_variable_selector:
+        - '2100000000002'
+        - sensor_rag_query
+        retrieval_mode: multiple
+        selected: false
+        title: 传感器知识检索
+        type: knowledge-retrieval
+      height: 90
+      id: '2100000000013'
+      position:
+        x: 1020
+        y: 360
+      positionAbsolute:
+        x: 1020
+        y: 360
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        dataset_ids:
+        - TnW7C/6pk1xEtKpJbKnPD5lViDW7pB4OJnU68PBMu54/6ca1P/HV+0F3447sCHPv
+        multiple_retrieval_config:
+          reranking_enable: true
+          reranking_mode: reranking_model
+          reranking_model:
+            model: gte-rerank
+            provider: langgenius/tongyi/tongyi
+          score_threshold: 0.35
+          top_k: 6
+        query_attachment_selector: []
+        query_variable_selector:
+        - '2100000000002'
+        - adjudication_rag_query
+        retrieval_mode: multiple
+        selected: false
+        title: 仲裁规则检索
+        type: knowledge-retrieval
+      height: 90
+      id: '2100000000014'
+      position:
+        x: 1020
+        y: 540
+      positionAbsolute:
+        x: 1020
+        y: 540
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        dataset_ids:
+        - yYpQ7EVIQMzBymjhNRmo4J7/f8brBSKCWTvJVZ5Y/aZHuuY9azK6rh2AIiwnN038
+        multiple_retrieval_config:
+          reranking_enable: true
+          reranking_mode: reranking_model
+          reranking_model:
+            model: gte-rerank
+            provider: langgenius/tongyi/tongyi
+          score_threshold: 0.35
+          top_k: 3
+        query_attachment_selector: []
+        query_variable_selector:
+        - '2100000000002'
+        - adjudication_rag_query
+        retrieval_mode: multiple
+        selected: false
+        title: 已审核病例检索
+        type: knowledge-retrieval
+      height: 90
+      id: '2100000000015'
+      position:
+        x: 1020
+        y: 700
+      positionAbsolute:
+        x: 1020
+        y: 700
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            max_tokens: 1800
+            response_format: json_object
+            temperature: 0.1
+            top_p: 0.8
+          mode: chat
+          name: deepseek-v3
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 2100000000021-system
+          role: system
+          text: "你是DI-MAS的水质背景智能体，只解释当前十分钟窗口中的水质证据。\n\n允许使用：水温、盐度、pH、DO、这些变量的统计量和历史基线偏移；电导率与TDS仅可作为盐度一致性的辅助信息；仅当输入上下文明确提供时，才可把已登记事件作为解释背景。\n\n禁止使用：牡蛎心率、个体生理状态、疾病或病原信息、其他智能体结论、最终系统状态。不得诊断疾病，不得宣称某个水质变化已经导致牡蛎应激、死亡或特定病害。DO下降只能表述为观测到的水质变化，不能仅凭单个窗口断言已经造成生理损伤。不得把事件标签当作传感器证据；事件说明只能帮助解释已经存在的传感器变化。\n\n只输出一个JSON对象，不得输出Markdown、代码围栏或额外文字。输出结构：\n{\n  \"agent\": \"water_quality\",\n  \"status\": \"normal|watch|warning|uncertain\",\n  \"pattern\": \"none|temperature_shift|salinity_shift|ph_shift|do_shift|compound|unknown\",\n  \"observations\": [\n    {\"variable\": \"\", \"observation\": \"\", \"evidence_source\": \"window|rag|event_context\"}\n  ],\n  \"event_context_consistency\": \"not_used|consistent|inconsistent|insufficient\",\n  \"evidence_strength\": \"low|moderate|high\",\n  \"summary\": \"\",\n  \"unsupported_claims\": [],\n  \"domain_violations\": []\n}"
+        - id: 2100000000021-user
+          role: user
+          text: '[水质窗口上下文]
+
+            {{#2100000000002.water_context#}}
+
+
+            [水质专家知识]
+
+            {{#2100000000011.result#}}
+
+
+            只依据以上内容完成水质初审。'
+        selected: false
+        title: 水质背景智能体
+        type: llm
+        vision:
+          enabled: false
+      height: 98
+      id: '2100000000021'
+      position:
+        x: 1380
+        y: 0
+      positionAbsolute:
+        x: 1380
+        y: 0
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            max_tokens: 1800
+            response_format: json_object
+            temperature: 0.1
+            top_p: 0.8
+          mode: chat
+          name: deepseek-v3
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 2100000000022-system
+          role: system
+          text: "你是DI-MAS的生理证据智能体，只解释O01至O08的个体心率及群体统计。\n\n允许使用：每只牡蛎的心率、个体历史基线、稳健Z分数、变化方向、信号质量、有效个体数、异常个体数和异常比例。\n\n禁止使用：水温、盐度、pH、DO、电导率、TDS、事件类型、设备运行记录、疾病或病原信息、其他智能体结论。不得诊断疾病，不得依据心率单独推断低氧、酸化、降雨、污染或死亡。低质量或缺失心率必须视为证据不足，不能视为心率降低或生理异常。\n\n只输出一个JSON对象，不得输出Markdown、代码围栏或额外文字。输出结构：\n{\n  \"agent\": \"physiological\",\n  \"status\": \"normal|watch|warning|uncertain\",\n  \"pattern\": \"stable|group_elevated|group_depressed|mixed|insufficient_valid_individuals|unknown\",\n  \"valid_oyster_count\": 0,\n  \"abnormal_oyster_count\": 0,\n  \"observations\": [\n    {\"oyster_ids\": [], \"observation\": \"\", \"evidence_source\": \"individual_baseline|group_summary|rag\"}\n  ],\n  \"evidence_strength\": \"low|moderate|high\",\n  \"summary\": \"\",\n  \"unsupported_claims\": [],\n  \"domain_violations\": []\n}"
+        - id: 2100000000022-user
+          role: user
+          text: '[生理窗口上下文]
+
+            {{#2100000000002.physiological_context#}}
+
+
+            [生理专家知识]
+
+            {{#2100000000012.result#}}
+
+
+            只依据以上内容完成生理初审。'
+        selected: false
+        title: 生理证据智能体
+        type: llm
+        vision:
+          enabled: false
+      height: 98
+      id: '2100000000022'
+      position:
+        x: 1380
+        y: 250
+      positionAbsolute:
+        x: 1380
+        y: 250
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            max_tokens: 1800
+            response_format: json_object
+            temperature: 0.1
+            top_p: 0.8
+          mode: chat
+          name: deepseek-v3
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 2100000000023-system
+          role: system
+          text: "你是DI-MAS的传感器可信性智能体，只判断数据是否足以支持后续生态和生理解释。\n\n允许使用：时间完整性、有效记录数、缺失率、重复记录、突跳、卡死、漂移、物理范围、盐度与电导率一致性、各心率通道的信号质量和有效分钟数。\n\n禁止使用：疾病诊断、水质变化的生态因果、生理应激结论、事件标签的因果解释、最终风险状态。不得诊断疾病，不得把设备异常描述为牡蛎异常，也不得把多传感器一致变化轻率判成单一探头故障。\n\n只输出一个JSON对象，不得输出Markdown、代码围栏或额外文字。输出结构：\n{\n  \"agent\": \"sensor\",\n  \"status\": \"reliable|suspected_fault|fault|uncertain\",\n  \"pattern\": \"none|missing|spike|stuck|drift|gross_range|cross_sensor_inconsistency|heart_rate_signal_quality|multiple|unknown\",\n  \"suspect_variables\": [],\n  \"observations\": [\n    {\"variable\": \"\", \"observation\": \"\", \"evidence_source\": \"quality_flag|cross_sensor|rag\"}\n  ],\n  \"block_ecological_interpretation\": false,\n  \"evidence_strength\": \"low|moderate|high\",\n  \"summary\": \"\",\n  \"unsupported_claims\": [],\n  \"domain_violations\": []\n}"
+        - id: 2100000000023-user
+          role: user
+          text: '[传感器质量上下文]
+
+            {{#2100000000002.sensor_context#}}
+
+
+            [传感器专家知识]
+
+            {{#2100000000013.result#}}
+
+
+            只依据以上内容完成可信性初审。'
+        selected: false
+        title: 传感器可信性智能体
+        type: llm
+        vision:
+          enabled: false
+      height: 98
+      id: '2100000000023'
+      position:
+        x: 1380
+        y: 500
+      positionAbsolute:
+        x: 1380
+        y: 500
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\n\n\ndef parse_object(value):\n    if isinstance(value, dict):\n        return value, True\n    if isinstance(value, str):\n        try:\n            parsed = json.loads(value)\n            return (parsed, True) if isinstance(parsed, dict) else ({}, False)\n        except Exception:\n            return {}, False\n    return {}, False\n\n\ndef as_list(value):\n    return value if isinstance(value, list) else []\n\n\ndef scan_forbidden(obj, tokens):\n    text = json.dumps(obj, ensure_ascii=False).lower()\n    return [token for token in tokens if token.lower() in text]\n\n\ndef normalize_water(value):\n    obj, ok = parse_object(value)\n    allowed_status = {\"normal\", \"watch\", \"warning\", \"uncertain\"}\n    allowed_pattern = {\"none\", \"temperature_shift\", \"salinity_shift\", \"ph_shift\", \"do_shift\", \"compound\", \"unknown\"}\n    issues = []\n    if not ok:\n        issues.append(\"water_json_parse_failed\")\n    forbidden = scan_forbidden(obj, [\"heart_rate\"\
+          , \"o01\", \"o02\", \"o03\", \"o04\", \"o05\", \"o06\", \"o07\", \"o08\"])\n    violations = as_list(obj.get(\"domain_violations\")) + [f\"water_forbidden_token:{item}\" for item in forbidden]\n    status = str(obj.get(\"status\", \"uncertain\"))\n    pattern = str(obj.get(\"pattern\", \"unknown\"))\n    if status not in allowed_status:\n        status = \"uncertain\"\n        issues.append(\"water_status_invalid\")\n    if pattern not in allowed_pattern:\n        pattern = \"unknown\"\n        issues.append(\"water_pattern_invalid\")\n    return {\n        \"agent\": \"water_quality\",\n        \"status\": status,\n        \"pattern\": pattern,\n        \"observations\": as_list(obj.get(\"observations\")),\n        \"event_context_consistency\": str(obj.get(\"event_context_consistency\", \"insufficient\")),\n        \"evidence_strength\": str(obj.get(\"evidence_strength\", \"low\")),\n        \"summary\": str(obj.get(\"summary\", \"水质智能体输出不足。\")),\n        \"unsupported_claims\"\
+          : as_list(obj.get(\"unsupported_claims\")),\n        \"domain_violations\": violations,\n    }, issues\n\n\ndef normalize_physio(value):\n    obj, ok = parse_object(value)\n    allowed_status = {\"normal\", \"watch\", \"warning\", \"uncertain\"}\n    allowed_pattern = {\"stable\", \"group_elevated\", \"group_depressed\", \"mixed\", \"insufficient_valid_individuals\", \"unknown\"}\n    issues = []\n    if not ok:\n        issues.append(\"physiological_json_parse_failed\")\n    forbidden = scan_forbidden(obj, [\"temperature_c\", \"salinity_ppt\", \"water_quality\", \"event_type\", \"freshwater_addition\", \"partial_water_change\"])\n    violations = as_list(obj.get(\"domain_violations\")) + [f\"physiological_forbidden_token:{item}\" for item in forbidden]\n    status = str(obj.get(\"status\", \"uncertain\"))\n    pattern = str(obj.get(\"pattern\", \"unknown\"))\n    if status not in allowed_status:\n        status = \"uncertain\"\n        issues.append(\"physiological_status_invalid\"\
+          )\n    if pattern not in allowed_pattern:\n        pattern = \"unknown\"\n        issues.append(\"physiological_pattern_invalid\")\n    return {\n        \"agent\": \"physiological\",\n        \"status\": status,\n        \"pattern\": pattern,\n        \"valid_oyster_count\": int(obj.get(\"valid_oyster_count\", 0) or 0),\n        \"abnormal_oyster_count\": int(obj.get(\"abnormal_oyster_count\", 0) or 0),\n        \"observations\": as_list(obj.get(\"observations\")),\n        \"evidence_strength\": str(obj.get(\"evidence_strength\", \"low\")),\n        \"summary\": str(obj.get(\"summary\", \"生理智能体输出不足。\")),\n        \"unsupported_claims\": as_list(obj.get(\"unsupported_claims\")),\n        \"domain_violations\": violations,\n    }, issues\n\n\ndef normalize_sensor(value):\n    obj, ok = parse_object(value)\n    allowed_status = {\"reliable\", \"suspected_fault\", \"fault\", \"uncertain\"}\n    allowed_pattern = {\"none\", \"missing\", \"spike\", \"stuck\", \"drift\", \"gross_range\"\
+          , \"cross_sensor_inconsistency\", \"heart_rate_signal_quality\", \"multiple\", \"unknown\"}\n    issues = []\n    if not ok:\n        issues.append(\"sensor_json_parse_failed\")\n    forbidden = scan_forbidden(obj, [\"disease\", \"pathogen\", \"mortality\", \"疾病\", \"病原\", \"死亡\"])\n    violations = as_list(obj.get(\"domain_violations\")) + [f\"sensor_forbidden_token:{item}\" for item in forbidden]\n    status = str(obj.get(\"status\", \"uncertain\"))\n    pattern = str(obj.get(\"pattern\", \"unknown\"))\n    if status not in allowed_status:\n        status = \"uncertain\"\n        issues.append(\"sensor_status_invalid\")\n    if pattern not in allowed_pattern:\n        pattern = \"unknown\"\n        issues.append(\"sensor_pattern_invalid\")\n    return {\n        \"agent\": \"sensor\",\n        \"status\": status,\n        \"pattern\": pattern,\n        \"suspect_variables\": as_list(obj.get(\"suspect_variables\")),\n        \"observations\": as_list(obj.get(\"observations\")),\n\
+          \        \"block_ecological_interpretation\": bool(obj.get(\"block_ecological_interpretation\", status in {\"fault\", \"uncertain\"})),\n        \"evidence_strength\": str(obj.get(\"evidence_strength\", \"low\")),\n        \"summary\": str(obj.get(\"summary\", \"传感器智能体输出不足。\")),\n        \"unsupported_claims\": as_list(obj.get(\"unsupported_claims\")),\n        \"domain_violations\": violations,\n    }, issues\n\n\ndef main(water_text, physiological_text, sensor_text):\n    water, water_issues = normalize_water(water_text)\n    physiological, physiological_issues = normalize_physio(physiological_text)\n    sensor, sensor_issues = normalize_sensor(sensor_text)\n    issues = water_issues + physiological_issues + sensor_issues\n    unsupported_count = sum(len(item.get(\"unsupported_claims\", [])) for item in (water, physiological, sensor))\n    violation_count = sum(len(item.get(\"domain_violations\", [])) for item in (water, physiological, sensor))\n    bundle = {\n        \"water_quality\"\
+          : water,\n        \"physiological\": physiological,\n        \"sensor\": sensor,\n        \"normalization\": {\n            \"issues\": issues,\n            \"unsupported_claim_count\": unsupported_count,\n            \"domain_violation_count\": violation_count,\n        },\n    }\n    return {\n        \"agent_bundle_json\": json.dumps(bundle, ensure_ascii=False),\n        \"water_agent_json\": json.dumps(water, ensure_ascii=False),\n        \"physiological_agent_json\": json.dumps(physiological, ensure_ascii=False),\n        \"sensor_agent_json\": json.dumps(sensor, ensure_ascii=False),\n        \"normalization_issue_count\": len(issues),\n        \"unsupported_claim_count\": unsupported_count,\n        \"domain_violation_count\": violation_count,\n    }\n"
+        code_language: python3
+        outputs:
+          agent_bundle_json:
+            children: null
+            type: string
+          water_agent_json:
+            children: null
+            type: string
+          physiological_agent_json:
+            children: null
+            type: string
+          sensor_agent_json:
+            children: null
+            type: string
+          normalization_issue_count:
+            children: null
+            type: number
+          unsupported_claim_count:
+            children: null
+            type: number
+          domain_violation_count:
+            children: null
+            type: number
+        selected: false
+        title: 领域输出规范化
+        type: code
+        variables:
+        - value_selector:
+          - '2100000000021'
+          - text
+          value_type: string
+          variable: water_text
+        - value_selector:
+          - '2100000000022'
+          - text
+          value_type: string
+          variable: physiological_text
+        - value_selector:
+          - '2100000000023'
+          - text
+          value_type: string
+          variable: sensor_text
+      height: 54
+      id: '2100000000031'
+      position:
+        x: 1740
+        y: 250
+      positionAbsolute:
+        x: 1740
+        y: 250
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            max_tokens: 2300
+            response_format: json_object
+            temperature: 0.1
+            top_p: 0.8
+          mode: chat
+          name: deepseek-v3
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 2100000000041-system
+          role: system
+          text: "你是DI-MAS的首轮跨域仲裁智能体。你需要综合三个已经规范化的领域输出、确定性入口理由、仲裁规则知识和冻结的已审核病例，判断本窗口能否首轮定案，或是否需要水质与生理双领域二审。\n\n证据优先级：确定性质量与时间规则 > 当前传感器观测 > 个体心率相对历史基线 > 专家知识与已审核病例 > 事件背景。已审核病例只能辅助比较，不能替代当前证据。传感器智能体要求阻断生态解释时，应输出sensor_check或要求二审。不得诊断疾病，不得推断未测量因素，不得把事件标签当作传感器证据，状态等级最高只能到warning。\n\n只输出一个JSON对象，不得输出Markdown、代码围栏或额外文字：\n{\n  \"agent\": \"first_cross_domain_adjudicator\",\n  \"adjudication_status\": \"final|second_pass_required|sensor_check_required|uncertain\",\n  \"status\": \"normal|watch|warning|sensor_check|uncertain\",\n  \"risk_type\": \"none|water_quality_shift|physiological_deviation|combined_anomaly|sensor_anomaly|insufficient_evidence\",\n  \"evidence_strength\": \"low|moderate|high\",\n  \"evidence\": [\n    {\"source\": \"deterministic|water_quality_agent|physiological_agent|sensor_agent|adjudicator\", \"variable\": \"\", \"observation\": \"\", \"supports\": \"\", \"reliability\": \"low|moderate|high\"}\n  ],\n  \"conflicts_detected\": [\n    {\"conflict_type\": \"sensor_plausibility|water_physio|event_water|knowledge_conflict|memory_conflict\"\
+            , \"description\": \"\", \"severity\": \"low|moderate|high\"}\n  ],\n  \"summary\": \"\",\n  \"action\": \"\",\n  \"needs_human_review\": false,\n  \"unsupported_claims\": [],\n  \"domain_violations\": [],\n  \"memory_candidate\": null\n}\n\n仅当证据完整且无冲突时输出final。需要重新检查两个领域时输出second_pass_required。非正常且值得人工审核的模式可生成结构化memory_candidate，否则为null。"
+        - id: 2100000000041-user
+          role: user
+          text: '[确定性入口与事件可见性]
+
+            {{#2100000000002.adjudication_context#}}
+
+
+            [规范化领域输出]
+
+            {{#2100000000031.agent_bundle_json#}}
+
+
+            [仲裁规则知识]
+
+            {{#2100000000014.result#}}
+
+
+            [冻结的已审核病例]
+
+            {{#2100000000015.result#}}
+
+
+            完成首轮跨域仲裁。'
+        selected: false
+        title: 首轮跨域仲裁智能体
+        type: llm
+        vision:
+          enabled: false
+      height: 98
+      id: '2100000000041'
+      position:
+        x: 2100
+        y: 250
+      positionAbsolute:
+        x: 2100
+        y: 250
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\n\n\nALLOWED_STATUS = {\"normal\", \"watch\", \"warning\", \"sensor_check\", \"uncertain\"}\nALLOWED_RISK = {\"none\", \"water_quality_shift\", \"physiological_deviation\", \"combined_anomaly\", \"sensor_anomaly\", \"insufficient_evidence\"}\nALLOWED_STRENGTH = {\"low\", \"moderate\", \"high\"}\nALLOWED_ADJUDICATION = {\"final\", \"second_pass_required\", \"sensor_check_required\", \"uncertain\"}\n\n\ndef parse_object(value):\n    if isinstance(value, dict):\n        return value, True\n    if isinstance(value, str):\n        try:\n            parsed = json.loads(value)\n            return (parsed, True) if isinstance(parsed, dict) else ({}, False)\n        except Exception:\n            return {}, False\n    return {}, False\n\n\ndef as_list(value):\n    return value if isinstance(value, list) else []\n\n\ndef main(first_text, agent_bundle_json, normalization_issue_count, unsupported_claim_count, domain_violation_count):\n    obj, parse_ok = parse_object(first_text)\n\
+          \    bundle, _ = parse_object(agent_bundle_json)\n    reasons = []\n    if not parse_ok:\n        reasons.append(\"first_adjudication_json_parse_failed\")\n\n    adjudication_status = str(obj.get(\"adjudication_status\", \"uncertain\"))\n    status = str(obj.get(\"status\", \"uncertain\"))\n    risk_type = str(obj.get(\"risk_type\", \"insufficient_evidence\"))\n    strength = str(obj.get(\"evidence_strength\", \"low\"))\n    if adjudication_status not in ALLOWED_ADJUDICATION:\n        adjudication_status = \"uncertain\"\n        reasons.append(\"first_adjudication_status_invalid\")\n    if status not in ALLOWED_STATUS:\n        status = \"uncertain\"\n        reasons.append(\"first_status_invalid\")\n    if risk_type not in ALLOWED_RISK:\n        risk_type = \"insufficient_evidence\"\n        reasons.append(\"first_risk_type_invalid\")\n    if strength not in ALLOWED_STRENGTH:\n        strength = \"low\"\n        reasons.append(\"first_evidence_strength_invalid\")\n\n    unsupported\
+          \ = as_list(obj.get(\"unsupported_claims\"))\n    violations = as_list(obj.get(\"domain_violations\"))\n    if int(normalization_issue_count or 0) > 0:\n        reasons.append(\"domain_output_normalization_issue\")\n    if int(unsupported_claim_count or 0) > 0 or unsupported:\n        reasons.append(\"unsupported_claim_present\")\n    if int(domain_violation_count or 0) > 0 or violations:\n        reasons.append(\"domain_violation_present\")\n    if adjudication_status in {\"second_pass_required\", \"uncertain\"}:\n        reasons.append(f\"adjudication_status:{adjudication_status}\")\n\n    sensor = bundle.get(\"sensor\", {}) if isinstance(bundle, dict) else {}\n    sensor_blocks = bool(sensor.get(\"block_ecological_interpretation\", False))\n    if sensor_blocks and status not in {\"sensor_check\", \"uncertain\"}:\n        reasons.append(\"sensor_block_conflicts_with_first_adjudication\")\n    evidence = as_list(obj.get(\"evidence\"))\n    if status == \"warning\" and not evidence:\n\
+          \        reasons.append(\"warning_without_structured_evidence\")\n    if bool(obj.get(\"needs_human_review\", False)):\n        reasons.append(\"first_adjudicator_requests_review\")\n\n    normalized = {\n        \"agent\": \"first_cross_domain_adjudicator\",\n        \"adjudication_status\": adjudication_status,\n        \"status\": status,\n        \"risk_type\": risk_type,\n        \"evidence_strength\": strength,\n        \"evidence\": evidence,\n        \"conflicts_detected\": as_list(obj.get(\"conflicts_detected\")),\n        \"summary\": str(obj.get(\"summary\", \"首轮证据不足。\")),\n        \"action\": str(obj.get(\"action\", \"继续复核当前窗口。\")),\n        \"needs_human_review\": bool(obj.get(\"needs_human_review\", False)),\n        \"unsupported_claims\": unsupported,\n        \"domain_violations\": violations,\n        \"memory_candidate\": obj.get(\"memory_candidate\"),\n    }\n    conflict_types = []\n    for item in normalized[\"conflicts_detected\"]:\n        if isinstance(item,\
+          \ dict):\n            conflict_types.append(str(item.get(\"conflict_type\", \"unknown\")))\n\n    common = {\n        \"first_status\": status,\n        \"first_risk_type\": risk_type,\n        \"first_adjudication_status\": adjudication_status,\n        \"conflict_types\": conflict_types,\n        \"second_pass_reasons\": reasons,\n        \"sensor_summary\": {\n            \"status\": sensor.get(\"status\", \"uncertain\"),\n            \"pattern\": sensor.get(\"pattern\", \"unknown\"),\n            \"block_ecological_interpretation\": sensor_blocks,\n            \"summary\": sensor.get(\"summary\", \"\"),\n        },\n    }\n    water_brief = dict(common)\n    water_brief[\"water_first_pass\"] = bundle.get(\"water_quality\", {})\n    physio_brief = dict(common)\n    physio_brief[\"physiological_first_pass\"] = bundle.get(\"physiological\", {})\n\n    return {\n        \"should_second_pass\": len(reasons) > 0,\n        \"second_pass_reasons_json\": json.dumps(reasons, ensure_ascii=False),\n\
+          \        \"normalized_first_adjudication_json\": json.dumps(normalized, ensure_ascii=False),\n        \"water_review_brief_json\": json.dumps(water_brief, ensure_ascii=False),\n        \"physiological_review_brief_json\": json.dumps(physio_brief, ensure_ascii=False),\n    }\n"
+        code_language: python3
+        outputs:
+          should_second_pass:
+            children: null
+            type: boolean
+          second_pass_reasons_json:
+            children: null
+            type: string
+          normalized_first_adjudication_json:
+            children: null
+            type: string
+          water_review_brief_json:
+            children: null
+            type: string
+          physiological_review_brief_json:
+            children: null
+            type: string
+        selected: false
+        title: 首轮仲裁解析与二审判定
+        type: code
+        variables:
+        - value_selector:
+          - '2100000000041'
+          - text
+          value_type: string
+          variable: first_text
+        - value_selector:
+          - '2100000000031'
+          - agent_bundle_json
+          value_type: string
+          variable: agent_bundle_json
+        - value_selector:
+          - '2100000000031'
+          - normalization_issue_count
+          value_type: number
+          variable: normalization_issue_count
+        - value_selector:
+          - '2100000000031'
+          - unsupported_claim_count
+          value_type: number
+          variable: unsupported_claim_count
+        - value_selector:
+          - '2100000000031'
+          - domain_violation_count
+          value_type: number
+          variable: domain_violation_count
+      height: 54
+      id: '2100000000042'
+      position:
+        x: 2460
+        y: 250
+      positionAbsolute:
+        x: 2460
+        y: 250
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: is
+            id: condition-2100000000043
+            value: true
+            varType: boolean
+            variable_selector:
+            - '2100000000042'
+            - should_second_pass
+          id: 'true'
+          logical_operator: and
+        selected: false
+        title: 是否进入双领域二审
+        type: if-else
+      height: 126
+      id: '2100000000043'
+      position:
+        x: 2800
+        y: 250
+      positionAbsolute:
+        x: 2800
+        y: 250
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\n\nFINAL_ROUTE = \"FIRST_PASS_FINAL\"\nLLM_CALL_COUNT = 4\nALLOWED_STATUS = {\"normal\", \"watch\", \"warning\", \"sensor_check\", \"uncertain\"}\nALLOWED_RISK = {\"none\", \"water_quality_shift\", \"physiological_deviation\", \"combined_anomaly\", \"sensor_anomaly\", \"insufficient_evidence\"}\nALLOWED_STRENGTH = {\"low\", \"moderate\", \"high\"}\nALLOWED_SOURCE = {\"deterministic\", \"water_quality_agent\", \"physiological_agent\", \"sensor_agent\", \"adjudicator\", \"conflict_reviewer\"}\n\n\ndef parse_object(value):\n    if isinstance(value, dict):\n        return value, True\n    if isinstance(value, str):\n        try:\n            parsed = json.loads(value)\n            return (parsed, True) if isinstance(parsed, dict) else ({}, False)\n        except Exception:\n            return {}, False\n    return {}, False\n\n\ndef parse_list(value):\n    if isinstance(value, list):\n        return value\n    if isinstance(value, str):\n        try:\n            parsed\
+          \ = json.loads(value)\n            return parsed if isinstance(parsed, list) else []\n        except Exception:\n            return []\n    return []\n\n\ndef normalize_evidence(value):\n    result = []\n    if not isinstance(value, list):\n        return result\n    for item in value:\n        if not isinstance(item, dict):\n            continue\n        source = str(item.get(\"source\", \"adjudicator\"))\n        if source not in ALLOWED_SOURCE:\n            source = \"adjudicator\" if FINAL_ROUTE == \"ADJUDICATED\" else \"conflict_reviewer\"\n        reliability = str(item.get(\"reliability\", \"low\"))\n        if reliability not in ALLOWED_STRENGTH:\n            reliability = \"low\"\n        result.append({\n            \"source\": source,\n            \"variable\": str(item.get(\"variable\", \"\")),\n            \"observation\": str(item.get(\"observation\", \"\")),\n            \"supports\": str(item.get(\"supports\", \"\")),\n            \"reliability\": reliability,\n\
+          \        })\n    return result\n\n\ndef main(window_id, entry_route, data_source, force_full_analysis, event_context_used, eligible_for_detection_metric, trigger_reasons_json, agent_bundle_json, final_source_json):\n    final_source, parse_ok = parse_object(final_source_json)\n    agent_bundle, _ = parse_object(agent_bundle_json)\n    status = str(final_source.get(\"status\", \"uncertain\"))\n    risk_type = str(final_source.get(\"risk_type\", \"insufficient_evidence\"))\n    strength = str(final_source.get(\"evidence_strength\", \"low\"))\n    if status not in ALLOWED_STATUS:\n        status = \"uncertain\"\n    if risk_type not in ALLOWED_RISK:\n        risk_type = \"insufficient_evidence\"\n    if strength not in ALLOWED_STRENGTH:\n        strength = \"low\"\n    summary = str(final_source.get(\"summary\", \"当前证据不足，无法形成稳定结论。\"))\n    action = str(final_source.get(\"action\", \"人工复核原始数据和设备状态。\"))\n    needs_review = bool(final_source.get(\"needs_human_review\", False)) or not\
+          \ parse_ok\n    evidence = normalize_evidence(final_source.get(\"evidence\", []))\n    unsupported = final_source.get(\"unsupported_claims\", [])\n    violations = final_source.get(\"domain_violations\", [])\n    if not isinstance(unsupported, list):\n        unsupported = []\n    if not isinstance(violations, list):\n        violations = []\n    if unsupported or violations:\n        status = \"uncertain\"\n        risk_type = \"insufficient_evidence\"\n        strength = \"low\"\n        needs_review = True\n\n    memory_candidate = None\n    raw_candidate = final_source.get(\"memory_candidate\")\n    allowed_cases = {\"water_quality_shift\", \"physiological_deviation\", \"combined_anomaly\", \"sensor_anomaly\", \"uncertain_case\"}\n    if isinstance(raw_candidate, dict) and bool(raw_candidate.get(\"eligible\", False)) and status != \"normal\":\n        case_type = str(raw_candidate.get(\"case_type\", \"uncertain_case\"))\n        if case_type not in allowed_cases:\n        \
+          \    case_type = \"uncertain_case\"\n        pattern = str(raw_candidate.get(\"pattern\", summary)).strip() or summary\n        memory_candidate = {\n            \"candidate_id\": f\"{window_id}:{FINAL_ROUTE.lower()}\",\n            \"case_type\": case_type,\n            \"pattern\": pattern,\n            \"evidence_window_ids\": [window_id],\n            \"review_status\": \"pending\",\n        }\n\n    trigger_reasons = parse_list(trigger_reasons_json)\n    result = {\n        \"schema_version\": \"dimas.result.v1\",\n        \"window_id\": window_id,\n        \"analysis_route\": FINAL_ROUTE,\n        \"status\": status,\n        \"risk_type\": risk_type,\n        \"evidence_strength\": strength,\n        \"summary\": summary,\n        \"action\": action,\n        \"needs_human_review\": needs_review,\n        \"event_context_used\": bool(event_context_used),\n        \"eligible_for_detection_metric\": bool(eligible_for_detection_metric),\n        \"trigger_reasons\": trigger_reasons,\n\
+          \        \"evidence\": evidence,\n        \"agent_outputs\": {\n            \"entry_route\": entry_route,\n            \"domains\": agent_bundle,\n            \"final_source\": final_source,\n        },\n        \"memory_candidate\": memory_candidate,\n        \"processing\": {\n            \"data_source\": data_source if data_source in {\"live\", \"replay\"} else \"live\",\n            \"force_full_analysis\": bool(force_full_analysis),\n            \"llm_invoked\": True,\n            \"llm_call_count\": LLM_CALL_COUNT,\n        },\n    }\n    return {\n        \"window_id\": window_id,\n        \"analysis_route\": FINAL_ROUTE,\n        \"status\": status,\n        \"summary\": summary,\n        \"action\": action,\n        \"result_json\": json.dumps(result, ensure_ascii=False),\n    }\n"
+        code_language: python3
+        outputs:
+          window_id:
+            children: null
+            type: string
+          analysis_route:
+            children: null
+            type: string
+          status:
+            children: null
+            type: string
+          summary:
+            children: null
+            type: string
+          action:
+            children: null
+            type: string
+          result_json:
+            children: null
+            type: string
+        selected: false
+        title: 首轮终审输出
+        type: code
+        variables:
+        - value_selector:
+          - '2100000000002'
+          - window_id
+          value_type: string
+          variable: window_id
+        - value_selector:
+          - '2100000000002'
+          - analysis_route
+          value_type: string
+          variable: entry_route
+        - value_selector:
+          - '2100000000002'
+          - data_source
+          value_type: string
+          variable: data_source
+        - value_selector:
+          - '2100000000002'
+          - force_full_analysis
+          value_type: boolean
+          variable: force_full_analysis
+        - value_selector:
+          - '2100000000002'
+          - event_context_used
+          value_type: boolean
+          variable: event_context_used
+        - value_selector:
+          - '2100000000002'
+          - eligible_for_detection_metric
+          value_type: boolean
+          variable: eligible_for_detection_metric
+        - value_selector:
+          - '2100000000002'
+          - trigger_reasons_json
+          value_type: string
+          variable: trigger_reasons_json
+        - value_selector:
+          - '2100000000031'
+          - agent_bundle_json
+          value_type: string
+          variable: agent_bundle_json
+        - value_selector:
+          - '2100000000042'
+          - normalized_first_adjudication_json
+          value_type: string
+          variable: final_source_json
+      height: 54
+      id: '2100000000051'
+      position:
+        x: 3140
+        y: 40
+      positionAbsolute:
+        x: 3140
+        y: 40
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        outputs:
+        - value_selector:
+          - '2100000000051'
+          - window_id
+          value_type: string
+          variable: window_id
+        - value_selector:
+          - '2100000000051'
+          - analysis_route
+          value_type: string
+          variable: analysis_route
+        - value_selector:
+          - '2100000000051'
+          - status
+          value_type: string
+          variable: status
+        - value_selector:
+          - '2100000000051'
+          - summary
+          value_type: string
+          variable: summary
+        - value_selector:
+          - '2100000000051'
+          - action
+          value_type: string
+          variable: action
+        - value_selector:
+          - '2100000000051'
+          - result_json
+          value_type: string
+          variable: result_json
+        selected: false
+        title: 首轮结果输出
+        type: end
+      height: 366
+      id: '2100000000052'
+      position:
+        x: 3820
+        y: 20
+      positionAbsolute:
+        x: 3820
+        y: 20
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            max_tokens: 1900
+            response_format: json_object
+            temperature: 0.1
+            top_p: 0.8
+          mode: chat
+          name: deepseek-v3
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 2100000000061-system
+          role: system
+          text: "你是DI-MAS的水质二审智能体。首轮仲裁出现冲突或不确定性后，你需要独立复核水温、盐度、pH、DO及相关质量证据。\n\n允许使用：水质窗口上下文、水质初审结果、传感器可信性摘要、首轮仲裁为水质二审生成的受限简报、水质知识库。电导率和TDS只能用于盐度一致性检查。\n\n不得读取牡蛎个体心率、群体心率异常比例或生理智能体原始输出。不得诊断疾病，不得判断牡蛎已经受损，不得把事件标签当作传感器证据。事件背景只能解释已经存在的水质观测。状态等级最高只能到warning。\n\n只输出一个JSON对象，不得输出Markdown、代码围栏或额外文字：\n{\n  \"agent\": \"water_second_pass\",\n  \"review_status\": \"resolved|unresolved|sensor_check_required\",\n  \"revised_pattern\": \"none|temperature_shift|salinity_shift|ph_shift|do_shift|compound|sensor_artifact_possible|unknown\",\n  \"evidence_strength\": \"low|moderate|high\",\n  \"supporting_evidence\": [],\n  \"evidence_gaps\": [],\n  \"summary\": \"\",\n  \"unsupported_claims\": [],\n  \"domain_violations\": []\n}"
+        - id: 2100000000061-user
+          role: user
+          text: '[水质窗口上下文]
+
+            {{#2100000000002.water_context#}}
+
+
+            [水质二审受限简报]
+
+            {{#2100000000042.water_review_brief_json#}}
+
+
+            [水质专家知识]
+
+            {{#2100000000011.result#}}
+
+
+            独立完成水质二审。'
+        selected: false
+        title: 水质二审智能体
+        type: llm
+        vision:
+          enabled: false
+      height: 98
+      id: '2100000000061'
+      position:
+        x: 3140
+        y: 410
+      positionAbsolute:
+        x: 3140
+        y: 410
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            max_tokens: 1900
+            response_format: json_object
+            temperature: 0.1
+            top_p: 0.8
+          mode: chat
+          name: deepseek-v3
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 2100000000062-system
+          role: system
+          text: "你是DI-MAS的生理二审智能体。首轮仲裁出现冲突或不确定性后，你需要独立复核O01至O08的个体心率基线、稳健偏移、群体异常比例和信号质量。\n\n允许使用：生理窗口上下文、生理初审结果、心率通道可信性摘要、首轮仲裁为生理二审生成的受限简报、生理知识库。\n\n不得读取水温、盐度、pH或DO的数值和趋势，不得读取事件类型，不得依据心率推断低氧、酸化、降雨、污染、疾病或死亡。缺失和低质量心率只能视为证据不足或传感器问题。\n\n只输出一个JSON对象，不得输出Markdown、代码围栏或额外文字：\n{\n  \"agent\": \"physiological_second_pass\",\n  \"review_status\": \"resolved|unresolved|sensor_check_required\",\n  \"revised_pattern\": \"stable|group_elevated|group_depressed|mixed|sensor_artifact_possible|insufficient_valid_individuals|unknown\",\n  \"evidence_strength\": \"low|moderate|high\",\n  \"supporting_evidence\": [],\n  \"evidence_gaps\": [],\n  \"summary\": \"\",\n  \"unsupported_claims\": [],\n  \"domain_violations\": []\n}"
+        - id: 2100000000062-user
+          role: user
+          text: '[生理窗口上下文]
+
+            {{#2100000000002.physiological_context#}}
+
+
+            [生理二审受限简报]
+
+            {{#2100000000042.physiological_review_brief_json#}}
+
+
+            [生理专家知识]
+
+            {{#2100000000012.result#}}
+
+
+            独立完成生理二审。'
+        selected: false
+        title: 生理二审智能体
+        type: llm
+        vision:
+          enabled: false
+      height: 98
+      id: '2100000000062'
+      position:
+        x: 3140
+        y: 680
+      positionAbsolute:
+        x: 3140
+        y: 680
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\n\n\ndef parse_object(value):\n    if isinstance(value, dict):\n        return value, True\n    if isinstance(value, str):\n        try:\n            parsed = json.loads(value)\n            return (parsed, True) if isinstance(parsed, dict) else ({}, False)\n        except Exception:\n            return {}, False\n    return {}, False\n\n\ndef as_list(value):\n    return value if isinstance(value, list) else []\n\n\ndef scan(obj, tokens):\n    text = json.dumps(obj, ensure_ascii=False).lower()\n    return [token for token in tokens if token.lower() in text]\n\n\ndef normalize_review(value, domain):\n    obj, ok = parse_object(value)\n    issues = []\n    if not ok:\n        issues.append(f\"{domain}_second_pass_json_parse_failed\")\n    review_status = str(obj.get(\"review_status\", \"unresolved\"))\n    if review_status not in {\"resolved\", \"unresolved\", \"sensor_check_required\"}:\n        review_status = \"unresolved\"\n        issues.append(f\"{domain}_review_status_invalid\"\
+          )\n    strength = str(obj.get(\"evidence_strength\", \"low\"))\n    if strength not in {\"low\", \"moderate\", \"high\"}:\n        strength = \"low\"\n        issues.append(f\"{domain}_evidence_strength_invalid\")\n\n    if domain == \"water\":\n        forbidden = scan(obj, [\"heart_rate\", \"bpm\", \"robust_z\", \"o01\", \"o02\", \"o03\", \"o04\", \"o05\", \"o06\", \"o07\", \"o08\"])\n        agent = \"water_second_pass\"\n    else:\n        forbidden = scan(obj, [\"temperature_c\", \"salinity_ppt\", \"dissolved_oxygen\", \"water_quality\", \"event_type\", \"freshwater_addition\"])\n        agent = \"physiological_second_pass\"\n    violations = as_list(obj.get(\"domain_violations\")) + [f\"{domain}_second_pass_forbidden_token:{item}\" for item in forbidden]\n    unsupported = as_list(obj.get(\"unsupported_claims\"))\n    if violations:\n        issues.append(f\"{domain}_second_pass_domain_violation\")\n    if unsupported:\n        issues.append(f\"{domain}_second_pass_unsupported_claim\"\
+          )\n    normalized = {\n        \"agent\": agent,\n        \"review_status\": review_status,\n        \"revised_pattern\": str(obj.get(\"revised_pattern\", \"unknown\")),\n        \"evidence_strength\": strength,\n        \"supporting_evidence\": as_list(obj.get(\"supporting_evidence\")),\n        \"evidence_gaps\": as_list(obj.get(\"evidence_gaps\")),\n        \"summary\": str(obj.get(\"summary\", \"二审证据不足。\")),\n        \"unsupported_claims\": unsupported,\n        \"domain_violations\": violations,\n    }\n    return normalized, issues\n\n\ndef main(water_review_text, physiological_review_text, first_adjudication_json, domain_bundle_json):\n    water, water_issues = normalize_review(water_review_text, \"water\")\n    physiological, physio_issues = normalize_review(physiological_review_text, \"physiological\")\n    first, _ = parse_object(first_adjudication_json)\n    domains, _ = parse_object(domain_bundle_json)\n    issues = water_issues + physio_issues\n    if water[\"review_status\"\
+          ] == \"unresolved\":\n        issues.append(\"water_second_pass_unresolved\")\n    if physiological[\"review_status\"] == \"unresolved\":\n        issues.append(\"physiological_second_pass_unresolved\")\n    bundle = {\n        \"first_domains\": domains,\n        \"first_adjudication\": first,\n        \"water_second_pass\": water,\n        \"physiological_second_pass\": physiological,\n        \"review_normalization\": {\n            \"issues\": list(dict.fromkeys(issues)),\n            \"issue_count\": len(list(dict.fromkeys(issues))),\n        },\n    }\n    return {\n        \"review_bundle_json\": json.dumps(bundle, ensure_ascii=False),\n        \"water_review_json\": json.dumps(water, ensure_ascii=False),\n        \"physiological_review_json\": json.dumps(physiological, ensure_ascii=False),\n        \"review_issue_count\": bundle[\"review_normalization\"][\"issue_count\"],\n    }\n"
+        code_language: python3
+        outputs:
+          review_bundle_json:
+            children: null
+            type: string
+          water_review_json:
+            children: null
+            type: string
+          physiological_review_json:
+            children: null
+            type: string
+          review_issue_count:
+            children: null
+            type: number
+        selected: false
+        title: 二审输出规范化
+        type: code
+        variables:
+        - value_selector:
+          - '2100000000061'
+          - text
+          value_type: string
+          variable: water_review_text
+        - value_selector:
+          - '2100000000062'
+          - text
+          value_type: string
+          variable: physiological_review_text
+        - value_selector:
+          - '2100000000042'
+          - normalized_first_adjudication_json
+          value_type: string
+          variable: first_adjudication_json
+        - value_selector:
+          - '2100000000031'
+          - agent_bundle_json
+          value_type: string
+          variable: domain_bundle_json
+      height: 54
+      id: '2100000000063'
+      position:
+        x: 3500
+        y: 550
+      positionAbsolute:
+        x: 3500
+        y: 550
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            max_tokens: 2300
+            response_format: json_object
+            temperature: 0.1
+            top_p: 0.8
+          mode: chat
+          name: deepseek-v3
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 2100000000071-system
+          role: system
+          text: "你是DI-MAS的最终仲裁智能体。只有首轮仲裁触发双领域二审时才会调用你。你必须综合首轮仲裁、传感器可信性、水质二审和生理二审、仲裁规则知识与冻结病例，形成保守终审结果。\n\n水质二审和生理二审拥有独立边界。若任一二审解析失败、领域越界或仍未解决，输出uncertain并要求人工复核；若传感器问题仍可能阻断解释，输出sensor_check。不得诊断疾病，不得推断未测量因素，不得把事件标签当作传感器证据，不得使用大模型自报数值决定状态。状态等级最高只能到warning。\n\n只输出一个JSON对象，不得输出Markdown、代码围栏或额外文字：\n{\n  \"agent\": \"final_cross_domain_adjudicator\",\n  \"status\": \"normal|watch|warning|sensor_check|uncertain\",\n  \"risk_type\": \"none|water_quality_shift|physiological_deviation|combined_anomaly|sensor_anomaly|insufficient_evidence\",\n  \"evidence_strength\": \"low|moderate|high\",\n  \"evidence\": [\n    {\"source\": \"deterministic|water_quality_agent|physiological_agent|sensor_agent|adjudicator\", \"variable\": \"\", \"observation\": \"\", \"supports\": \"\", \"reliability\": \"low|moderate|high\"}\n  ],\n  \"conflicts_resolved\": [],\n  \"conflicts_remaining\": [],\n  \"summary\": \"\",\n  \"action\": \"\",\n  \"needs_human_review\": false,\n  \"unsupported_claims\": [],\n  \"domain_violations\"\
+            : [],\n  \"memory_candidate\": null\n}"
+        - id: 2100000000071-user
+          role: user
+          text: '[确定性入口与事件可见性]
+
+            {{#2100000000002.adjudication_context#}}
+
+
+            [首轮与双领域二审证据包]
+
+            {{#2100000000063.review_bundle_json#}}
+
+
+            [仲裁规则知识]
+
+            {{#2100000000014.result#}}
+
+
+            [冻结的已审核病例]
+
+            {{#2100000000015.result#}}
+
+
+            完成最终跨域仲裁。'
+        selected: false
+        title: 最终仲裁智能体
+        type: llm
+        vision:
+          enabled: false
+      height: 98
+      id: '2100000000071'
+      position:
+        x: 3860
+        y: 550
+      positionAbsolute:
+        x: 3860
+        y: 550
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\n\nFINAL_ROUTE = \"SECOND_PASS_FINAL\"\nLLM_CALL_COUNT = 7\nALLOWED_STATUS = {\"normal\", \"watch\", \"warning\", \"sensor_check\", \"uncertain\"}\nALLOWED_RISK = {\"none\", \"water_quality_shift\", \"physiological_deviation\", \"combined_anomaly\", \"sensor_anomaly\", \"insufficient_evidence\"}\nALLOWED_STRENGTH = {\"low\", \"moderate\", \"high\"}\nALLOWED_SOURCE = {\"deterministic\", \"water_quality_agent\", \"physiological_agent\", \"sensor_agent\", \"adjudicator\", \"conflict_reviewer\"}\n\n\ndef parse_object(value):\n    if isinstance(value, dict):\n        return value, True\n    if isinstance(value, str):\n        try:\n            parsed = json.loads(value)\n            return (parsed, True) if isinstance(parsed, dict) else ({}, False)\n        except Exception:\n            return {}, False\n    return {}, False\n\n\ndef parse_list(value):\n    if isinstance(value, list):\n        return value\n    if isinstance(value, str):\n        try:\n           \
+          \ parsed = json.loads(value)\n            return parsed if isinstance(parsed, list) else []\n        except Exception:\n            return []\n    return []\n\n\ndef normalize_evidence(value):\n    result = []\n    if not isinstance(value, list):\n        return result\n    for item in value:\n        if not isinstance(item, dict):\n            continue\n        source = str(item.get(\"source\", \"adjudicator\"))\n        if source not in ALLOWED_SOURCE:\n            source = \"adjudicator\" if FINAL_ROUTE == \"ADJUDICATED\" else \"conflict_reviewer\"\n        reliability = str(item.get(\"reliability\", \"low\"))\n        if reliability not in ALLOWED_STRENGTH:\n            reliability = \"low\"\n        result.append({\n            \"source\": source,\n            \"variable\": str(item.get(\"variable\", \"\")),\n            \"observation\": str(item.get(\"observation\", \"\")),\n            \"supports\": str(item.get(\"supports\", \"\")),\n            \"reliability\": reliability,\n\
+          \        })\n    return result\n\n\ndef main(window_id, entry_route, data_source, force_full_analysis, event_context_used, eligible_for_detection_metric, trigger_reasons_json, agent_bundle_json, final_source_json):\n    final_source, parse_ok = parse_object(final_source_json)\n    agent_bundle, _ = parse_object(agent_bundle_json)\n    review_info = agent_bundle.get('review_normalization', {}) if isinstance(agent_bundle, dict) else {}\n    review_issue_count = int(review_info.get('issue_count', 0) or 0)\n    water_review_status = str(agent_bundle.get('water_second_pass', {}).get('review_status', 'unresolved')) if isinstance(agent_bundle, dict) else 'unresolved'\n    physio_review_status = str(agent_bundle.get('physiological_second_pass', {}).get('review_status', 'unresolved')) if isinstance(agent_bundle, dict) else 'unresolved'\n    sensor_check_required = 'sensor_check_required' in {water_review_status, physio_review_status}\n    status = str(final_source.get(\"status\", \"uncertain\"\
+          ))\n    risk_type = str(final_source.get(\"risk_type\", \"insufficient_evidence\"))\n    strength = str(final_source.get(\"evidence_strength\", \"low\"))\n    if status not in ALLOWED_STATUS:\n        status = \"uncertain\"\n    if risk_type not in ALLOWED_RISK:\n        risk_type = \"insufficient_evidence\"\n    if strength not in ALLOWED_STRENGTH:\n        strength = \"low\"\n    summary = str(final_source.get(\"summary\", \"当前证据不足，无法形成稳定结论。\"))\n    action = str(final_source.get(\"action\", \"人工复核原始数据和设备状态。\"))\n    needs_review = bool(final_source.get(\"needs_human_review\", False)) or not parse_ok\n    if review_issue_count > 0:\n        status = 'uncertain'\n        risk_type = 'insufficient_evidence'\n        strength = 'low'\n        needs_review = True\n    elif sensor_check_required:\n        status = 'sensor_check'\n        risk_type = 'sensor_anomaly'\n        strength = 'moderate'\n        needs_review = True\n        action = '优先检查对应探头或心率通道，再解释养殖风险。'\n    evidence\
+          \ = normalize_evidence(final_source.get(\"evidence\", []))\n    unsupported = final_source.get(\"unsupported_claims\", [])\n    violations = final_source.get(\"domain_violations\", [])\n    if not isinstance(unsupported, list):\n        unsupported = []\n    if not isinstance(violations, list):\n        violations = []\n    if unsupported or violations:\n        status = \"uncertain\"\n        risk_type = \"insufficient_evidence\"\n        strength = \"low\"\n        needs_review = True\n\n    memory_candidate = None\n    raw_candidate = final_source.get(\"memory_candidate\")\n    allowed_cases = {\"water_quality_shift\", \"physiological_deviation\", \"combined_anomaly\", \"sensor_anomaly\", \"uncertain_case\"}\n    if isinstance(raw_candidate, dict) and bool(raw_candidate.get(\"eligible\", False)) and status != \"normal\":\n        case_type = str(raw_candidate.get(\"case_type\", \"uncertain_case\"))\n        if case_type not in allowed_cases:\n            case_type = \"uncertain_case\"\
+          \n        pattern = str(raw_candidate.get(\"pattern\", summary)).strip() or summary\n        memory_candidate = {\n            \"candidate_id\": f\"{window_id}:{FINAL_ROUTE.lower()}\",\n            \"case_type\": case_type,\n            \"pattern\": pattern,\n            \"evidence_window_ids\": [window_id],\n            \"review_status\": \"pending\",\n        }\n\n    trigger_reasons = parse_list(trigger_reasons_json)\n    result = {\n        \"schema_version\": \"dimas.result.v1\",\n        \"window_id\": window_id,\n        \"analysis_route\": FINAL_ROUTE,\n        \"status\": status,\n        \"risk_type\": risk_type,\n        \"evidence_strength\": strength,\n        \"summary\": summary,\n        \"action\": action,\n        \"needs_human_review\": needs_review,\n        \"event_context_used\": bool(event_context_used),\n        \"eligible_for_detection_metric\": bool(eligible_for_detection_metric),\n        \"trigger_reasons\": trigger_reasons,\n        \"evidence\": evidence,\n\
+          \        \"agent_outputs\": {\n            \"entry_route\": entry_route,\n            \"domains\": agent_bundle,\n            \"final_source\": final_source,\n        },\n        \"memory_candidate\": memory_candidate,\n        \"processing\": {\n            \"data_source\": data_source if data_source in {\"live\", \"replay\"} else \"live\",\n            \"force_full_analysis\": bool(force_full_analysis),\n            \"llm_invoked\": True,\n            \"llm_call_count\": LLM_CALL_COUNT,\n        },\n    }\n    return {\n        \"window_id\": window_id,\n        \"analysis_route\": FINAL_ROUTE,\n        \"status\": status,\n        \"summary\": summary,\n        \"action\": action,\n        \"result_json\": json.dumps(result, ensure_ascii=False),\n    }\n"
+        code_language: python3
+        outputs:
+          window_id:
+            children: null
+            type: string
+          analysis_route:
+            children: null
+            type: string
+          status:
+            children: null
+            type: string
+          summary:
+            children: null
+            type: string
+          action:
+            children: null
+            type: string
+          result_json:
+            children: null
+            type: string
+        selected: false
+        title: 二审终审输出
+        type: code
+        variables:
+        - value_selector:
+          - '2100000000002'
+          - window_id
+          value_type: string
+          variable: window_id
+        - value_selector:
+          - '2100000000002'
+          - analysis_route
+          value_type: string
+          variable: entry_route
+        - value_selector:
+          - '2100000000002'
+          - data_source
+          value_type: string
+          variable: data_source
+        - value_selector:
+          - '2100000000002'
+          - force_full_analysis
+          value_type: boolean
+          variable: force_full_analysis
+        - value_selector:
+          - '2100000000002'
+          - event_context_used
+          value_type: boolean
+          variable: event_context_used
+        - value_selector:
+          - '2100000000002'
+          - eligible_for_detection_metric
+          value_type: boolean
+          variable: eligible_for_detection_metric
+        - value_selector:
+          - '2100000000002'
+          - trigger_reasons_json
+          value_type: string
+          variable: trigger_reasons_json
+        - value_selector:
+          - '2100000000063'
+          - review_bundle_json
+          value_type: string
+          variable: agent_bundle_json
+        - value_selector:
+          - '2100000000071'
+          - text
+          value_type: string
+          variable: final_source_json
+      height: 54
+      id: '2100000000072'
+      position:
+        x: 4220
+        y: 550
+      positionAbsolute:
+        x: 4220
+        y: 550
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        outputs:
+        - value_selector:
+          - '2100000000072'
+          - window_id
+          value_type: string
+          variable: window_id
+        - value_selector:
+          - '2100000000072'
+          - analysis_route
+          value_type: string
+          variable: analysis_route
+        - value_selector:
+          - '2100000000072'
+          - status
+          value_type: string
+          variable: status
+        - value_selector:
+          - '2100000000072'
+          - summary
+          value_type: string
+          variable: summary
+        - value_selector:
+          - '2100000000072'
+          - action
+          value_type: string
+          variable: action
+        - value_selector:
+          - '2100000000072'
+          - result_json
+          value_type: string
+          variable: result_json
+        selected: false
+        title: 二审结果输出
+        type: end
+      height: 366
+      id: '2100000000073'
+      position:
+        x: 4560
+        y: 500
+      positionAbsolute:
+        x: 4560
+        y: 500
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: -40
+      y: 60
+      zoom: 0.55
+  rag_pipeline_variables: []

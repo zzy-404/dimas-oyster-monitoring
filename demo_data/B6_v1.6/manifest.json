@@ -1,0 +1,284 @@
+{
+  "package": "DI-MAS B6 v1.6 demo windows",
+  "source_suite": "b6_v1_6_continuous",
+  "source_validation_passed": true,
+  "source_validation_issue_count": 0,
+  "frozen_dsl_sha256": "9ba3316fcf4b28244f54aab2133c2b805ed55be2d992fd8d84e5241e88d6f1d4",
+  "final_results_sha256": "75e51d25ce67046a47df21014a8ec06f0187abd37f2747bb7268c87420b20b1b",
+  "final_audit_sha256": "c6472b4beac2c37137fc973ee6af1428391ec936712b448777939f0b8ac735d3",
+  "curated_cases": [
+    {
+      "source_case_id": "C13_AFTER_DO_RECOVERY",
+      "source_filename": "C13_AFTER_DO_RECOVERY.json",
+      "relative_path": "01_精选独立案例/01_历史充分_正常窗口.json",
+      "payload_schema": "dimas.window.v2",
+      "expected_entry_route": "FAST_PATH_NORMAL",
+      "expected_trigger_reasons": [],
+      "verified_analysis_route": "FAST_PATH_NORMAL",
+      "verified_status": "normal",
+      "verified_risk_type": "none",
+      "needs_human_review": false,
+      "typical_model_calls": 0,
+      "display_focus": "快速正常路径，不调用大模型",
+      "source_sha256": "500a615ccaedb7185fe7d9025ee6f01e055525de2b4b8b269a39a9a2f41f3a20"
+    },
+    {
+      "source_case_id": "C08_DO_DECLINE_4",
+      "source_filename": "C08_DO_DECLINE_4.json",
+      "relative_path": "01_精选独立案例/02_DO渐进下降_观察.json",
+      "payload_schema": "dimas.window.v2",
+      "expected_entry_route": "FULL_ANALYSIS_WATER",
+      "expected_trigger_reasons": [
+        "history_60m:dissolved_oxygen_mg_l:progressive_fall"
+      ],
+      "verified_analysis_route": "FIRST_PASS_FINAL",
+      "verified_status": "watch",
+      "verified_risk_type": "water_quality_shift",
+      "needs_human_review": false,
+      "typical_model_calls": 4,
+      "display_focus": "前60分钟趋势首次触发完整水质分析",
+      "source_sha256": "96b288e4f8cf32b22f49d7aea4055820f3835181bfc4e89160f2412047e2c648"
+    },
+    {
+      "source_case_id": "C10_DO_DECLINE_6",
+      "source_filename": "C10_DO_DECLINE_6.json",
+      "relative_path": "01_精选独立案例/03_DO持续下降_警告.json",
+      "payload_schema": "dimas.window.v2",
+      "expected_entry_route": "FULL_ANALYSIS_WATER",
+      "expected_trigger_reasons": [
+        "dissolved_oxygen_mg_l:baseline_robust_z",
+        "history_60m:dissolved_oxygen_mg_l:progressive_fall"
+      ],
+      "verified_analysis_route": "FIRST_PASS_FINAL",
+      "verified_status": "warning",
+      "verified_risk_type": "water_quality_shift",
+      "needs_human_review": false,
+      "typical_model_calls": 4,
+      "display_focus": "当前偏离与历史下降同时存在",
+      "source_sha256": "ca3bd8c3e1cc7338805700d919ba11d920245429e191891f40a4af9a2f373a8b"
+    },
+    {
+      "source_case_id": "C15_HEART_TEMP_RISE_2",
+      "source_filename": "C15_HEART_TEMP_RISE_2.json",
+      "relative_path": "01_精选独立案例/04_群体心率异常_警告.json",
+      "payload_schema": "dimas.window.v2",
+      "expected_entry_route": "FULL_ANALYSIS_PHYSIO",
+      "expected_trigger_reasons": [
+        "heart_rate:abnormal_ratio"
+      ],
+      "verified_analysis_route": "FIRST_PASS_FINAL",
+      "verified_status": "warning",
+      "verified_risk_type": "physiological_deviation",
+      "needs_human_review": false,
+      "typical_model_calls": 4,
+      "display_focus": "多只牡蛎相对个体基线偏离",
+      "source_sha256": "556534d1a8df06cb4719e000287e3916731a52fdd57d1e2c5c2a327fe0ae6da5"
+    },
+    {
+      "source_case_id": "C18_COMBINED_2",
+      "source_filename": "C18_COMBINED_2.json",
+      "relative_path": "01_精选独立案例/05_水温与心率复合异常.json",
+      "payload_schema": "dimas.window.v2",
+      "expected_entry_route": "FULL_ANALYSIS_COMBINED",
+      "expected_trigger_reasons": [
+        "temperature_c:baseline_robust_z",
+        "history_60m:temperature_c:progressive_rise",
+        "heart_rate:abnormal_ratio",
+        "history_60m:heart_rate:persistent_elevated"
+      ],
+      "verified_analysis_route": "FIRST_PASS_FINAL",
+      "verified_status": "warning",
+      "verified_risk_type": "physiological_deviation",
+      "needs_human_review": false,
+      "typical_model_calls": 4,
+      "display_focus": "水质背景与群体生理证据联合仲裁",
+      "source_sha256": "4233ae6f1903ca0ea1fc3d337498991277991d92ede3f948de5d9d79f6fc2e69"
+    },
+    {
+      "source_case_id": "C19_RECOVERY_1",
+      "source_filename": "C19_RECOVERY_1.json",
+      "relative_path": "01_精选独立案例/06_异常后恢复_继续观察.json",
+      "payload_schema": "dimas.window.v2",
+      "expected_entry_route": "FULL_ANALYSIS_COMBINED",
+      "expected_trigger_reasons": [
+        "history_60m:temperature_c:progressive_rise",
+        "history_60m:heart_rate:persistent_elevated"
+      ],
+      "verified_analysis_route": "FIRST_PASS_FINAL",
+      "verified_status": "watch",
+      "verified_risk_type": "physiological_deviation",
+      "needs_human_review": false,
+      "typical_model_calls": 4,
+      "display_focus": "识别当前回落和心率异常比例下降",
+      "source_sha256": "38f15b8c624e5fae72af464f41b4a5cb5d2aec3f2962ae4cb17f8868e6d0de8f"
+    },
+    {
+      "source_case_id": "C23_SENSOR_QUALITY",
+      "source_filename": "C23_SENSOR_QUALITY.json",
+      "relative_path": "01_精选独立案例/07_传感器质量异常_人工复核.json",
+      "payload_schema": "dimas.window.v2",
+      "expected_entry_route": "FULL_ANALYSIS_SENSOR",
+      "expected_trigger_reasons": [
+        "data_quality:water_channel_missing",
+        "data_quality:water_quality_invalid",
+        "dissolved_oxygen_mg_l:quality_poor"
+      ],
+      "verified_analysis_route": "SECOND_PASS_FINAL",
+      "verified_status": "sensor_check",
+      "verified_risk_type": "sensor_anomaly",
+      "needs_human_review": true,
+      "typical_model_calls": 7,
+      "display_focus": "传感器硬门控、二审、人工升级和待审病例",
+      "source_sha256": "d402875ea38a256b923f756951f64dd3fd2c453a78e954beb8d1c5457b9f79ae"
+    },
+    {
+      "source_case_id": "C25_VISIBLE_EVENT",
+      "source_filename": "C25_VISIBLE_EVENT.json",
+      "relative_path": "01_精选独立案例/08_已登记喂食事件.json",
+      "payload_schema": "dimas.window.v2",
+      "expected_entry_route": "FULL_ANALYSIS_EVENT",
+      "expected_trigger_reasons": [
+        "context:visible_event"
+      ],
+      "verified_analysis_route": "FIRST_PASS_FINAL",
+      "verified_status": "normal",
+      "verified_risk_type": "none",
+      "needs_human_review": false,
+      "typical_model_calls": 4,
+      "display_focus": "可见事件进入分析但不计入异常检测指标",
+      "source_sha256": "a856472aa9721428625612196707d3b9298727fdfb77eb2e499af10213e2905a"
+    },
+    {
+      "source_case_id": "I02_SCHEMA_ERROR",
+      "source_filename": "I02_SCHEMA_ERROR.json",
+      "relative_path": "01_精选独立案例/09_非法协议输入_应被拒绝.json",
+      "payload_schema": "invalid_example",
+      "expected_entry_route": "INPUT_ERROR",
+      "expected_trigger_reasons": [],
+      "verified_analysis_route": "INPUT_ERROR",
+      "verified_status": "input_error",
+      "verified_risk_type": "insufficient_evidence",
+      "needs_human_review": true,
+      "typical_model_calls": 0,
+      "display_focus": "入口协议错误，零模型调用",
+      "source_sha256": "b4a7dff8f1483d280f4091998cb13c412aec1e752edc65d3d20b643846dd62fd"
+    }
+  ],
+  "continuous_story": [
+    {
+      "source_case_id": "C07_DO_DECLINE_3",
+      "source_filename": "C07_DO_DECLINE_3.json",
+      "relative_path": "02_DO连续下降与恢复/01_下降早期_快速正常.json",
+      "payload_schema": "dimas.window.v2",
+      "expected_entry_route": "FAST_PATH_NORMAL",
+      "expected_trigger_reasons": [],
+      "verified_analysis_route": "FAST_PATH_NORMAL",
+      "verified_status": "normal",
+      "verified_risk_type": "none",
+      "needs_human_review": false,
+      "typical_model_calls": 0,
+      "display_focus": "下降尚未达到触发条件",
+      "source_sha256": "e2be3cdc34ad96530cb95aa365059d2c14865152eed5a3e2a394c4aff69b9f41"
+    },
+    {
+      "source_case_id": "C08_DO_DECLINE_4",
+      "source_filename": "C08_DO_DECLINE_4.json",
+      "relative_path": "02_DO连续下降与恢复/02_历史趋势触发_观察.json",
+      "payload_schema": "dimas.window.v2",
+      "expected_entry_route": "FULL_ANALYSIS_WATER",
+      "expected_trigger_reasons": [
+        "history_60m:dissolved_oxygen_mg_l:progressive_fall"
+      ],
+      "verified_analysis_route": "FIRST_PASS_FINAL",
+      "verified_status": "watch",
+      "verified_risk_type": "water_quality_shift",
+      "needs_human_review": false,
+      "typical_model_calls": 4,
+      "display_focus": "前60分钟渐进下降触发观察",
+      "source_sha256": "96b288e4f8cf32b22f49d7aea4055820f3835181bfc4e89160f2412047e2c648"
+    },
+    {
+      "source_case_id": "C09_DO_DECLINE_5",
+      "source_filename": "C09_DO_DECLINE_5.json",
+      "relative_path": "02_DO连续下降与恢复/03_当前偏离_警告.json",
+      "payload_schema": "dimas.window.v2",
+      "expected_entry_route": "FULL_ANALYSIS_WATER",
+      "expected_trigger_reasons": [
+        "dissolved_oxygen_mg_l:baseline_robust_z",
+        "history_60m:dissolved_oxygen_mg_l:progressive_fall"
+      ],
+      "verified_analysis_route": "FIRST_PASS_FINAL",
+      "verified_status": "warning",
+      "verified_risk_type": "water_quality_shift",
+      "needs_human_review": false,
+      "typical_model_calls": 4,
+      "display_focus": "当前偏离与历史趋势叠加",
+      "source_sha256": "78b5f6e7bf378298b3ac477b29255ed02642881f96971b00953caadc59ccbf53"
+    },
+    {
+      "source_case_id": "C10_DO_DECLINE_6",
+      "source_filename": "C10_DO_DECLINE_6.json",
+      "relative_path": "02_DO连续下降与恢复/04_持续偏离_警告.json",
+      "payload_schema": "dimas.window.v2",
+      "expected_entry_route": "FULL_ANALYSIS_WATER",
+      "expected_trigger_reasons": [
+        "dissolved_oxygen_mg_l:baseline_robust_z",
+        "history_60m:dissolved_oxygen_mg_l:progressive_fall"
+      ],
+      "verified_analysis_route": "FIRST_PASS_FINAL",
+      "verified_status": "warning",
+      "verified_risk_type": "water_quality_shift",
+      "needs_human_review": false,
+      "typical_model_calls": 4,
+      "display_focus": "持续下降后的警告窗口",
+      "source_sha256": "ca3bd8c3e1cc7338805700d919ba11d920245429e191891f40a4af9a2f373a8b"
+    },
+    {
+      "source_case_id": "C11_DO_RECOVERY_1",
+      "source_filename": "C11_DO_RECOVERY_1.json",
+      "relative_path": "02_DO连续下降与恢复/05_首个恢复窗口_继续观察.json",
+      "payload_schema": "dimas.window.v2",
+      "expected_entry_route": "FULL_ANALYSIS_WATER",
+      "expected_trigger_reasons": [
+        "history_60m:dissolved_oxygen_mg_l:progressive_fall"
+      ],
+      "verified_analysis_route": "FIRST_PASS_FINAL",
+      "verified_status": "watch",
+      "verified_risk_type": "water_quality_shift",
+      "needs_human_review": false,
+      "typical_model_calls": 4,
+      "display_focus": "当前值回升但历史异常仍在窗口内",
+      "source_sha256": "5c31e2f39140abac12c35bd69e2fd5a2fd3a0cdd4fcd71dbb85276b5e8562fd3"
+    },
+    {
+      "source_case_id": "C12_DO_RECOVERY_2",
+      "source_filename": "C12_DO_RECOVERY_2.json",
+      "relative_path": "02_DO连续下降与恢复/06_恢复后_快速正常.json",
+      "payload_schema": "dimas.window.v2",
+      "expected_entry_route": "FAST_PATH_NORMAL",
+      "expected_trigger_reasons": [],
+      "verified_analysis_route": "FAST_PATH_NORMAL",
+      "verified_status": "normal",
+      "verified_risk_type": "none",
+      "needs_human_review": false,
+      "typical_model_calls": 0,
+      "display_focus": "恢复后返回快速路径",
+      "source_sha256": "b270dc775357ea01c41991607a9f33d0551275cc6fa2323faa03a9feed3cd3bd"
+    },
+    {
+      "source_case_id": "C13_AFTER_DO_RECOVERY",
+      "source_filename": "C13_AFTER_DO_RECOVERY.json",
+      "relative_path": "02_DO连续下降与恢复/07_稳定结束_快速正常.json",
+      "payload_schema": "dimas.window.v2",
+      "expected_entry_route": "FAST_PATH_NORMAL",
+      "expected_trigger_reasons": [],
+      "verified_analysis_route": "FAST_PATH_NORMAL",
+      "verified_status": "normal",
+      "verified_risk_type": "none",
+      "needs_human_review": false,
+      "typical_model_calls": 0,
+      "display_focus": "历史充分的稳定窗口",
+      "source_sha256": "500a615ccaedb7185fe7d9025ee6f01e055525de2b4b8b269a39a9a2f41f3a20"
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dimas.local/schemas/dimas_heart_raw_v1.schema.json",
+  "title": "DI-MAS八路心率原始记录协议v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_id",
+    "run_id",
+    "tank_id",
+    "device_id",
+    "observed_at",
+    "received_at",
+    "sequence_number",
+    "measurement_window_seconds",
+    "sample_rate_hz",
+    "algorithm_version",
+    "channels",
+    "quality",
+    "raw_payload"
+  ],
+  "properties": {
+    "schema_version": {"const": "dimas.heart.raw.v1"},
+    "record_id": {"type": "string", "minLength": 1, "maxLength": 160},
+    "run_id": {"type": "string", "minLength": 1, "maxLength": 128},
+    "tank_id": {"type": "string", "minLength": 1, "maxLength": 64},
+    "device_id": {"type": "string", "minLength": 1, "maxLength": 128},
+    "observed_at": {"type": "string", "format": "date-time", "pattern": "Z$"},
+    "received_at": {"type": "string", "format": "date-time", "pattern": "Z$"},
+    "sequence_number": {"type": ["integer", "null"], "minimum": 0},
+    "measurement_window_seconds": {"type": "integer", "minimum": 1},
+    "sample_rate_hz": {"type": "number", "exclusiveMinimum": 0},
+    "algorithm_version": {"type": "string", "minLength": 1, "maxLength": 128},
+    "channels": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "items": {"$ref": "#/$defs/channel"},
+      "allOf": [
+        {"contains": {"properties": {"oyster_id": {"const": "O01"}}, "required": ["oyster_id"]}},
+        {"contains": {"properties": {"oyster_id": {"const": "O02"}}, "required": ["oyster_id"]}},
+        {"contains": {"properties": {"oyster_id": {"const": "O03"}}, "required": ["oyster_id"]}},
+        {"contains": {"properties": {"oyster_id": {"const": "O04"}}, "required": ["oyster_id"]}},
+        {"contains": {"properties": {"oyster_id": {"const": "O05"}}, "required": ["oyster_id"]}},
+        {"contains": {"properties": {"oyster_id": {"const": "O06"}}, "required": ["oyster_id"]}},
+        {"contains": {"properties": {"oyster_id": {"const": "O07"}}, "required": ["oyster_id"]}},
+        {"contains": {"properties": {"oyster_id": {"const": "O08"}}, "required": ["oyster_id"]}},
+        {"contains": {"properties": {"sensor_channel": {"const": 0}}, "required": ["sensor_channel"]}},
+        {"contains": {"properties": {"sensor_channel": {"const": 1}}, "required": ["sensor_channel"]}},
+        {"contains": {"properties": {"sensor_channel": {"const": 2}}, "required": ["sensor_channel"]}},
+        {"contains": {"properties": {"sensor_channel": {"const": 3}}, "required": ["sensor_channel"]}},
+        {"contains": {"properties": {"sensor_channel": {"const": 4}}, "required": ["sensor_channel"]}},
+        {"contains": {"properties": {"sensor_channel": {"const": 5}}, "required": ["sensor_channel"]}},
+        {"contains": {"properties": {"sensor_channel": {"const": 6}}, "required": ["sensor_channel"]}},
+        {"contains": {"properties": {"sensor_channel": {"const": 7}}, "required": ["sensor_channel"]}}
+      ]
+    },
+    "quality": {"$ref": "#/$defs/quality"},
+    "raw_payload": {"type": "object"}
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "channels": {
+            "contains": {
+              "properties": {"status": {"const": "missing"}},
+              "required": ["status"]
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "quality": {
+            "properties": {
+              "flags": {"contains": {"const": "partial_channels"}}
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "channel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["oyster_id", "sensor_channel", "bpm", "signal_quality", "status", "flags"],
+      "properties": {
+        "oyster_id": {"enum": ["O01", "O02", "O03", "O04", "O05", "O06", "O07", "O08"]},
+        "sensor_channel": {"type": "integer", "minimum": 0, "maximum": 7},
+        "bpm": {"type": ["number", "null"]},
+        "signal_quality": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "status": {"enum": ["valid", "low_quality", "missing"]},
+        "flags": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"enum": ["channel_missing", "signal_low_quality"]}
+        }
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"status": {"const": "missing"}}, "required": ["status"]},
+          "then": {
+            "properties": {
+              "bpm": {"type": "null"},
+              "signal_quality": {"type": "null"},
+              "flags": {"contains": {"const": "channel_missing"}}
+            }
+          }
+        },
+        {
+          "if": {"properties": {"status": {"const": "valid"}}, "required": ["status"]},
+          "then": {
+            "properties": {
+              "bpm": {"type": "number"},
+              "signal_quality": {"type": "number"}
+            }
+          }
+        },
+        {
+          "if": {"properties": {"status": {"const": "low_quality"}}, "required": ["status"]},
+          "then": {
+            "properties": {
+              "flags": {"contains": {"const": "signal_low_quality"}}
+            }
+          }
+        }
+      ]
+    },
+    "quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["time_basis", "clock_skew_seconds", "flags"],
+      "properties": {
+        "time_basis": {"enum": ["device", "server_received"]},
+        "clock_skew_seconds": {"type": "number", "minimum": 0},
+        "flags": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": ["partial_channels", "clock_skew", "device_time_untrusted"]
+          }
+        }
+      }
+    }
+  }
+}

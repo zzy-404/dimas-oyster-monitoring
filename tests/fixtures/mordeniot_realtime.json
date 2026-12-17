@@ -1,0 +1,16 @@
+{
+  "code": 200,
+  "mess": "获取成功",
+  "data": {
+    "device_info": {
+      "id": 6396,
+      "collection_interval_time": 60,
+      "ts_time": "2026-07-30 10:37:58",
+      "name": "001-水质",
+      "status": "OFFLINE",
+      "time": 1785379078,
+      "voltage": 11.8
+    },
+    "passage": []
+  }
+}

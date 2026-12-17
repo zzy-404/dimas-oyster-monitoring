@@ -1,0 +1,258 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dimas.local/schemas/dimas_window_v1.schema.json",
+  "title": "DI-MAS十分钟窗口输入协议v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "window_id",
+    "run_id",
+    "tank_id",
+    "data_source",
+    "force_full_analysis",
+    "generated_at",
+    "window",
+    "water_quality",
+    "heart_rate",
+    "data_quality",
+    "event_context"
+  ],
+  "properties": {
+    "schema_version": {"const": "dimas.window.v1"},
+    "window_id": {"type": "string", "minLength": 1, "maxLength": 128},
+    "run_id": {"type": "string", "minLength": 1, "maxLength": 128},
+    "tank_id": {"const": "tank01"},
+    "data_source": {"enum": ["live", "replay"]},
+    "force_full_analysis": {"type": "boolean"},
+    "generated_at": {"type": "string", "format": "date-time"},
+    "window": {"$ref": "#/$defs/window"},
+    "water_quality": {"$ref": "#/$defs/waterQuality"},
+    "heart_rate": {"$ref": "#/$defs/heartRate"},
+    "data_quality": {"$ref": "#/$defs/dataQuality"},
+    "event_context": {"$ref": "#/$defs/eventContext"}
+  },
+  "$defs": {
+    "nullableNumber": {
+      "type": ["number", "null"]
+    },
+    "qualityFlag": {
+      "enum": ["good", "usable", "poor", "missing"]
+    },
+    "changeFlag": {
+      "enum": ["stable", "shift", "spike", "drift", "stuck", "unknown"]
+    },
+    "window": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["window_start", "window_end", "duration_seconds", "boundary"],
+      "properties": {
+        "window_start": {"type": "string", "format": "date-time"},
+        "window_end": {"type": "string", "format": "date-time"},
+        "duration_seconds": {"const": 600},
+        "boundary": {"const": "left_closed_right_open"}
+      }
+    },
+    "statistic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mean",
+        "min",
+        "max",
+        "std",
+        "slope_per_min",
+        "valid_count",
+        "expected_count",
+        "missing_rate",
+        "quality_flag",
+        "baseline_robust_z",
+        "change_flag"
+      ],
+      "properties": {
+        "mean": {"$ref": "#/$defs/nullableNumber"},
+        "min": {"$ref": "#/$defs/nullableNumber"},
+        "max": {"$ref": "#/$defs/nullableNumber"},
+        "std": {"$ref": "#/$defs/nullableNumber"},
+        "slope_per_min": {"$ref": "#/$defs/nullableNumber"},
+        "valid_count": {"type": "integer", "minimum": 0},
+        "expected_count": {"type": "integer", "minimum": 1},
+        "missing_rate": {"type": "number", "minimum": 0, "maximum": 1},
+        "quality_flag": {"$ref": "#/$defs/qualityFlag"},
+        "baseline_robust_z": {"$ref": "#/$defs/nullableNumber"},
+        "change_flag": {"$ref": "#/$defs/changeFlag"}
+      }
+    },
+    "waterQuality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["temperature_c", "salinity_ppt", "ph", "dissolved_oxygen_mg_l"],
+      "properties": {
+        "temperature_c": {"$ref": "#/$defs/statistic"},
+        "salinity_ppt": {"$ref": "#/$defs/statistic"},
+        "ph": {"$ref": "#/$defs/statistic"},
+        "dissolved_oxygen_mg_l": {"$ref": "#/$defs/statistic"},
+        "dissolved_oxygen_saturation_pct": {"$ref": "#/$defs/statistic"},
+        "do_probe_temperature_c": {"$ref": "#/$defs/statistic"},
+        "conductivity_ms_cm": {"$ref": "#/$defs/statistic"},
+        "tds_mg_l": {"$ref": "#/$defs/statistic"}
+      }
+    },
+    "heartRateIndividual": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "oyster_id",
+        "bpm_mean",
+        "bpm_min",
+        "bpm_max",
+        "bpm_std",
+        "valid_minutes",
+        "expected_minutes",
+        "missing_rate",
+        "signal_quality",
+        "quality_flag",
+        "baseline_bpm",
+        "baseline_mad",
+        "deviation_pct",
+        "robust_z",
+        "direction",
+        "abnormal"
+      ],
+      "properties": {
+        "oyster_id": {"enum": ["O01", "O02", "O03", "O04", "O05", "O06", "O07", "O08"]},
+        "bpm_mean": {"$ref": "#/$defs/nullableNumber"},
+        "bpm_min": {"$ref": "#/$defs/nullableNumber"},
+        "bpm_max": {"$ref": "#/$defs/nullableNumber"},
+        "bpm_std": {"$ref": "#/$defs/nullableNumber"},
+        "valid_minutes": {"type": "integer", "minimum": 0, "maximum": 10},
+        "expected_minutes": {"const": 10},
+        "missing_rate": {"type": "number", "minimum": 0, "maximum": 1},
+        "signal_quality": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "quality_flag": {"$ref": "#/$defs/qualityFlag"},
+        "baseline_bpm": {"$ref": "#/$defs/nullableNumber"},
+        "baseline_mad": {"$ref": "#/$defs/nullableNumber"},
+        "deviation_pct": {"$ref": "#/$defs/nullableNumber"},
+        "robust_z": {"$ref": "#/$defs/nullableNumber"},
+        "direction": {"enum": ["stable", "elevated", "depressed", "unknown"]},
+        "abnormal": {"type": "boolean"}
+      }
+    },
+    "heartRate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "expected_oyster_count",
+        "minimum_valid_oyster_count",
+        "valid_oyster_count",
+        "abnormal_oyster_count",
+        "abnormal_ratio",
+        "median_robust_z",
+        "group_direction",
+        "baseline_ready",
+        "individuals"
+      ],
+      "properties": {
+        "expected_oyster_count": {"const": 8},
+        "minimum_valid_oyster_count": {"const": 6},
+        "valid_oyster_count": {"type": "integer", "minimum": 0, "maximum": 8},
+        "abnormal_oyster_count": {"type": "integer", "minimum": 0, "maximum": 8},
+        "abnormal_ratio": {"type": "number", "minimum": 0, "maximum": 1},
+        "median_robust_z": {"$ref": "#/$defs/nullableNumber"},
+        "group_direction": {"enum": ["stable", "elevated", "depressed", "mixed", "unknown"]},
+        "baseline_ready": {"type": "boolean"},
+        "individuals": {
+          "type": "array",
+          "minItems": 8,
+          "maxItems": 8,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/heartRateIndividual"},
+          "allOf": [
+            {"contains": {"type": "object", "properties": {"oyster_id": {"const": "O01"}}, "required": ["oyster_id"]}},
+            {"contains": {"type": "object", "properties": {"oyster_id": {"const": "O02"}}, "required": ["oyster_id"]}},
+            {"contains": {"type": "object", "properties": {"oyster_id": {"const": "O03"}}, "required": ["oyster_id"]}},
+            {"contains": {"type": "object", "properties": {"oyster_id": {"const": "O04"}}, "required": ["oyster_id"]}},
+            {"contains": {"type": "object", "properties": {"oyster_id": {"const": "O05"}}, "required": ["oyster_id"]}},
+            {"contains": {"type": "object", "properties": {"oyster_id": {"const": "O06"}}, "required": ["oyster_id"]}},
+            {"contains": {"type": "object", "properties": {"oyster_id": {"const": "O07"}}, "required": ["oyster_id"]}},
+            {"contains": {"type": "object", "properties": {"oyster_id": {"const": "O08"}}, "required": ["oyster_id"]}}
+          ]
+        }
+      }
+    },
+    "dataQuality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "window_valid",
+        "water_quality_valid",
+        "heart_rate_valid",
+        "max_clock_skew_seconds",
+        "late_record_count",
+        "duplicate_record_count",
+        "flags"
+      ],
+      "properties": {
+        "window_valid": {"type": "boolean"},
+        "water_quality_valid": {"type": "boolean"},
+        "heart_rate_valid": {"type": "boolean"},
+        "max_clock_skew_seconds": {"type": "number", "minimum": 0},
+        "late_record_count": {"type": "integer", "minimum": 0},
+        "duplicate_record_count": {"type": "integer", "minimum": 0},
+        "flags": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "timestamp_gap",
+              "clock_skew",
+              "duplicate_records",
+              "water_channel_missing",
+              "heart_rate_channels_below_minimum",
+              "salinity_conductivity_inconsistent",
+              "probe_stuck",
+              "heart_rate_signal_poor"
+            ]
+          }
+        }
+      }
+    },
+    "eventContext": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "present",
+        "visible_to_agents",
+        "event_id",
+        "event_type",
+        "phase",
+        "event_start",
+        "event_end",
+        "note"
+      ],
+      "properties": {
+        "present": {"type": "boolean"},
+        "visible_to_agents": {"type": "boolean"},
+        "event_id": {"type": ["string", "null"], "maxLength": 128},
+        "event_type": {
+          "enum": [
+            "none",
+            "feeding",
+            "partial_water_change",
+            "freshwater_addition",
+            "aerator_state_change",
+            "chiller_state_change",
+            "filter_maintenance",
+            "sensor_maintenance",
+            "oyster_handling",
+            "other"
+          ]
+        },
+        "phase": {"enum": ["none", "pre", "during", "recovery"]},
+        "event_start": {"type": ["string", "null"], "format": "date-time"},
+        "event_end": {"type": ["string", "null"], "format": "date-time"},
+        "note": {"type": "string", "maxLength": 1000}
+      }
+    }
+  }
+}

@@ -1,0 +1,622 @@
+app:
+  description: 单一大模型
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: workflow
+  name: Baseline_1_IoT-v0.4-continuous
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: jaguarliuu/rookie_text2data:1.0.3@3041f4cfe193deb03f716fedfd2e7dae1601021cf39f94c462af8d6babd1e3fd
+    version: null
+kind: app
+version: 0.5.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: trigger-webhook
+        targetType: tool
+      id: 1777808716348-source-1777808755796-target
+      source: '1777808716348'
+      sourceHandle: source
+      target: '1777808755796'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: 1777808755796-source-1778901828368-target
+      source: '1777808755796'
+      sourceHandle: source
+      target: '1778901828368'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 1778901828368-source-1778902099019-target
+      source: '1778901828368'
+      sourceHandle: source
+      target: '1778902099019'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        async_mode: true
+        body: []
+        content_type: application/json
+        headers: []
+        method: POST
+        params: []
+        response_body: ''
+        selected: false
+        status_code: 200
+        title: Webhook 触发器
+        type: trigger-webhook
+        variables:
+        - label: raw
+          required: true
+          value_selector: []
+          value_type: object
+          variable: _webhook_raw
+        webhook_debug_url: ''
+        webhook_url: ''
+      height: 129
+      id: '1777808716348'
+      position:
+        x: -243.48224990211725
+        y: 273
+      positionAbsolute:
+        x: -243.48224990211725
+        y: 273
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Database type
+            ja_JP: Database type
+            pt_BR: Database type
+            zh_Hans: 数据库类型
+          label:
+            en_US: Database type
+            ja_JP: Database type
+            pt_BR: Database type
+            zh_Hans: 数据库类型
+          llm_description: Database type
+          max: null
+          min: null
+          name: db_type
+          options:
+          - icon: ''
+            label:
+              en_US: MySQL
+              ja_JP: MySQL
+              pt_BR: MySQL
+              zh_Hans: MySQL
+            value: mysql
+          - icon: ''
+            label:
+              en_US: PostgreSQL
+              ja_JP: PostgreSQL
+              pt_BR: PostgreSQL
+              zh_Hans: PostgreSQL
+            value: postgresql
+          - icon: ''
+            label:
+              en_US: SQL Server
+              ja_JP: SQL Server
+              pt_BR: SQL Server
+              zh_Hans: SQL Server
+            value: sqlserver
+          - icon: ''
+            label:
+              en_US: Oracle
+              ja_JP: Oracle
+              pt_BR: Oracle
+              zh_Hans: Oracle
+            value: oracle
+          - icon: ''
+            label:
+              en_US: GaussDB
+              ja_JP: GaussDB
+              pt_BR: GaussDB
+              zh_Hans: 华为高斯数据库
+            value: gaussdb
+          - icon: ''
+            label:
+              en_US: KingbaseES
+              ja_JP: KingbaseES
+              pt_BR: KingbaseES
+              zh_Hans: 人大金仓数据库
+            value: kingbase
+          - icon: ''
+            label:
+              en_US: DM Database
+              ja_JP: DM Database
+              pt_BR: DM Database
+              zh_Hans: 达梦数据库
+            value: dm
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Database ip/host
+            ja_JP: Database ip/host
+            pt_BR: Database ip/host
+            zh_Hans: 数据库IP/域名
+          label:
+            en_US: Database ip/host
+            ja_JP: Database ip/host
+            pt_BR: Database ip/host
+            zh_Hans: 数据库IP/域名
+          llm_description: Database ip/host
+          max: null
+          min: null
+          name: host
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Database port
+            ja_JP: Database port
+            pt_BR: Database port
+            zh_Hans: 数据库端口
+          label:
+            en_US: Database port
+            ja_JP: Database port
+            pt_BR: Database port
+            zh_Hans: 数据库端口
+          llm_description: Database port
+          max: 65535
+          min: 1
+          name: port
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: number
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Database name
+            ja_JP: Database name
+            pt_BR: Database name
+            zh_Hans: 数据库名称
+          label:
+            en_US: Database name
+            ja_JP: Database name
+            pt_BR: Database name
+            zh_Hans: 数据库名称
+          llm_description: Database name
+          max: null
+          min: null
+          name: db_name
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Username
+            ja_JP: Username
+            pt_BR: Username
+            zh_Hans: 用户名
+          label:
+            en_US: Username
+            ja_JP: Username
+            pt_BR: Username
+            zh_Hans: 用户名
+          llm_description: Username
+          max: null
+          min: null
+          name: username
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Password
+            ja_JP: Password
+            pt_BR: Password
+            zh_Hans: 密码
+          label:
+            en_US: Password
+            ja_JP: Password
+            pt_BR: Password
+            zh_Hans: 密码
+          llm_description: Password
+          max: null
+          min: null
+          name: password
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: secret-input
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Schema name
+            ja_JP: Schema name
+            pt_BR: Schema name
+            zh_Hans: 数据库Schema PGSQL用户选填，默认为public
+          label:
+            en_US: Schema name
+            ja_JP: Schema name
+            pt_BR: Schema name
+            zh_Hans: 数据库Schema（PGSQL默认为public，Oracle/DM默认为用户名大写）
+          llm_description: Schema name
+          max: null
+          min: null
+          name: schema
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Fetching data from the database using natural language.
+            ja_JP: Fetching data from the database using natural language.
+            pt_BR: Fetching data from the database using natural language.
+            zh_Hans: Fetching data from the database using natural language.
+          label:
+            en_US: SQL string
+            ja_JP: SQL string
+            pt_BR: SQL string
+            zh_Hans: 待执行的 SQL 语句
+          llm_description: Fetching data from the database using natural language.
+          max: null
+          min: null
+          name: sql
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: json
+          form: llm
+          human_description:
+            en_US: result_format
+            ja_JP: result_format
+            pt_BR: result_format
+            zh_Hans: 返回数据格式
+          label:
+            en_US: result_format
+            ja_JP: result_format
+            pt_BR: result_format
+            zh_Hans: 返回数据格式
+          llm_description: result_format
+          max: null
+          min: null
+          name: result_format
+          options:
+          - icon: ''
+            label:
+              en_US: JSON
+              ja_JP: JSON
+              pt_BR: JSON
+              zh_Hans: JSON
+            value: json
+          - icon: ''
+            label:
+              en_US: TEXT
+              ja_JP: TEXT
+              pt_BR: TEXT
+              zh_Hans: TEXT
+            value: text
+          - icon: ''
+            label:
+              en_US: CSV
+              ja_JP: CSV
+              pt_BR: CSV
+              zh_Hans: CSV
+            value: csv
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        params:
+          db_name: ''
+          db_type: ''
+          host: ''
+          password: ''
+          port: ''
+          result_format: ''
+          schema: ''
+          sql: ''
+          username: ''
+        plugin_id: jaguarliuu/rookie_text2data
+        plugin_unique_identifier: jaguarliuu/rookie_text2data:1.0.3@3041f4cfe193deb03f716fedfd2e7dae1601021cf39f94c462af8d6babd1e3fd
+        provider_icon: /console/api/workspaces/current/plugin/icon?tenant_id=c65366b5-d90d-4472-9330-03b863413141&filename=9585e221a1e207d23f39a174ec40644ef73683bd5cbb96d80f0e2656a0bfc618.svg
+        provider_id: jaguarliuu/rookie_text2data/rookie_text2data
+        provider_name: jaguarliuu/rookie_text2data/rookie_text2data
+        provider_type: builtin
+        selected: false
+        title: 获取最新一条数据
+        tool_configurations: {}
+        tool_description: sql 执行器
+        tool_label: rookie_excute_sql
+        tool_name: rookie_excute_sql
+        tool_node_version: '2'
+        tool_parameters:
+          db_name:
+            type: mixed
+            value: water1
+          db_type:
+            type: constant
+            value: mysql
+          host:
+            type: mixed
+            value: host.docker.internal
+          password:
+            type: mixed
+            value: ZiYang250488282
+          port:
+            type: constant
+            value: 3306
+          result_format:
+            type: constant
+            value: json
+          schema:
+            type: mixed
+            value: null
+          sql:
+            type: mixed
+            value: "SELECT
+    timestamp,
+    water_temp,
+    salinity,
+    ph_value,
+    oyster_heart_rate,
+    conductivity,
+    tds,
+    heart_rate_quality,
+    event_label
+FROM oyster_full_status
+ORDER BY timestamp DESC
+LIMIT 1;"
+          username:
+            type: mixed
+            value: root
+        type: tool
+      height: 51
+      id: '1777808755796'
+      position:
+        x: 168.4784231768242
+        y: 294
+      positionAbsolute:
+        x: 168.4784231768242
+        y: 294
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "\nimport json\nfrom datetime import datetime\n\nMODEL_NAME = \"Baseline_1_IoT_threshold\"\n\n\ndef parse_any(value):\n    if value is None:\n        return []\n    if isinstance(value, list):\n        return value\n    if isinstance(value, dict):\n        if \"result\" in value:\n            return parse_any(value.get(\"result\"))\n        if \"data\" in value:\n            return parse_any(value.get(\"data\"))\n        return [value]\n    if isinstance(value, str):\n        try:\n            return parse_any(json.loads(value))\n        except Exception:\n            return []\n    return []\n\n\ndef parse_timestamp(value):\n    if not value:\n        return datetime.min\n    text = str(value).replace(\"T\", \" \").replace(\"Z\", \"\")\n    for fmt in (\"%Y-%m-%d %H:%M:%S\", \"%Y-%m-%d %H:%M\", \"%Y/%m/%d %H:%M:%S\"):\n        try:\n            return datetime.strptime(text[:19], fmt)\n        except Exception:\n            pass\n    return datetime.min\n\n\ndef to_float(value):\n    try:\n        if value is None or value == \"\":\n            return None\n        return float(value)\n    except Exception:\n        return None\n\n\ndef safe_value(row, key, default=None):\n    if not isinstance(row, dict):\n        return default\n    value = row.get(key)\n    return default if value in [None, \"\"] else value\n\n\ndef get_float(row, key):\n    return to_float(safe_value(row, key))\n\n\ndef add_trigger(triggers, variable, value, level, risk_type, reason):\n    triggers.append({\n        \"variable\": variable,\n        \"value\": value,\n        \"level\": level,\n        \"risk_type\": risk_type,\n        \"reason\": reason,\n    })\n\n\ndef level_rank(level):\n    return {\"normal\": 0, \"watch\": 1, \"warning\": 2, \"critical\": 3, \"sensor_fault\": 4}.get(level, 0)\n\n\ndef main(latest_data):\n    rows = parse_any(latest_data)\n    rows = sorted(rows, key=lambda r: parse_timestamp(r.get(\"timestamp\")) if isinstance(r, dict) else datetime.min)\n    latest = rows[-1] if rows else {}\n\n    water_temp = get_float(latest, \"water_temp\")\n    salinity = get_float(latest, \"salinity\")\n    ph_value = get_float(latest, \"ph_value\")\n    heart_rate = get_float(latest, \"oyster_heart_rate\")\n    conductivity = get_float(latest, \"conductivity\")\n    tds = get_float(latest, \"tds\")\n    heart_rate_quality = get_float(latest, \"heart_rate_quality\")\n    event_label = str(safe_value(latest, \"event_label\", \"none\") or \"none\")\n\n    triggers = []\n    sensor_faults = []\n\n    hard_ranges = {\n        \"water_temp\": (0, 40),\n        \"salinity\": (0, 50),\n        \"ph_value\": (0, 14),\n        \"oyster_heart_rate\": (0, 180),\n        \"conductivity\": (0, 100),\n        \"tds\": (0, 100000),\n    }\n    values = {\n        \"water_temp\": water_temp,\n        \"salinity\": salinity,\n        \"ph_value\": ph_value,\n        \"oyster_heart_rate\": heart_rate,\n        \"conductivity\": conductivity,\n        \"tds\": tds,\n    }\n    for variable, value in values.items():\n        low, high = hard_ranges[variable]\n        if value is None:\n            sensor_faults.append(f\"{variable} missing\")\n        elif value < low or value > high:\n            sensor_faults.append(f\"{variable} out_of_range={value}\")\n\n    if heart_rate_quality is not None and heart_rate_quality < 0.4:\n        sensor_faults.append(f\"heart_rate_quality={heart_rate_quality} below 0.4\")\n\n    if salinity is not None:\n        if salinity <= 8 or salinity >= 35:\n            add_trigger(triggers, \"salinity\", salinity, \"critical\", \"water_quality_shift\", \"salinity outside hard threshold\")\n        elif salinity < 12 or salinity > 32:\n            add_trigger(triggers, \"salinity\", salinity, \"warning\", \"water_quality_shift\", \"salinity outside warning threshold\")\n\n    if ph_value is not None:\n        if ph_value <= 6.8 or ph_value >= 9.2:\n            add_trigger(triggers, \"ph_value\", ph_value, \"critical\", \"water_quality_shift\", \"pH outside hard threshold\")\n        elif ph_value < 7.4 or ph_value > 8.8:\n            add_trigger(triggers, \"ph_value\", ph_value, \"warning\", \"water_quality_shift\", \"pH outside warning threshold\")\n\n    if water_temp is not None:\n        if water_temp <= 10 or water_temp >= 35:\n            add_trigger(triggers, \"water_temp\", water_temp, \"critical\", \"water_quality_shift\", \"temperature outside hard threshold\")\n        elif water_temp < 15 or water_temp > 32:\n            add_trigger(triggers, \"water_temp\", water_temp, \"warning\", \"water_quality_shift\", \"temperature outside warning threshold\")\n\n    if heart_rate is not None:\n        if heart_rate <= 5 or heart_rate >= 90:\n            add_trigger(triggers, \"oyster_heart_rate\", heart_rate, \"warning\", \"physiological_deviation\", \"heart rate outside conservative threshold\")\n\n    if conductivity is not None and salinity is not None:\n        if salinity <= 10 and conductivity >= 50:\n            sensor_faults.append(\"salinity/conductivity inconsistency\")\n        if salinity >= 30 and conductivity <= 10:\n            sensor_faults.append(\"salinity/conductivity inconsistency\")\n\n    if sensor_faults:\n        final_route = \"IOT_THRESHOLD_SENSOR_CHECK\"\n        risk_level = \"sensor_fault\"\n        risk_type = \"sensor_fault\"\n        confidence = 0.80\n        decision_summary = \"硬阈值基线检测到传感器或数据可信性问题。\"\n        recommended_action = \"先复核探头、时间戳、校准状态和原始读数，再解释养殖风险。\"\n    elif triggers:\n        worst = max(triggers, key=lambda item: level_rank(item[\"level\"]))\n        final_route = \"IOT_THRESHOLD_FINAL\"\n        risk_level = worst[\"level\"]\n        risk_type = \"compound\" if len({t[\"risk_type\"] for t in triggers}) > 1 else worst[\"risk_type\"]\n        confidence = 0.65 + min(0.20, 0.05 * len(triggers))\n        decision_summary = f\"硬阈值基线触发{len(triggers)}项规则，最高等级为{risk_level}。\"\n        recommended_action = \"提高监测频率，复核水温、盐度、pH、心率和事件记录。\"\n    else:\n        final_route = \"IOT_THRESHOLD_FINAL\"\n        risk_level = \"normal\"\n        risk_type = \"none\"\n        confidence = 0.72\n        decision_summary = \"硬阈值基线未发现当前单点数据越界。\"\n        recommended_action = \"保持常规连续监测。\"\n\n    simple_output = {\n        \"final_route\": final_route,\n        \"risk_level\": risk_level,\n        \"risk_type\": risk_type,\n        \"confidence\": round(float(confidence), 3),\n        \"decision_summary\": decision_summary,\n        \"recommended_action\": recommended_action,\n    }\n    final_output = {\n        **simple_output,\n        \"model\": MODEL_NAME,\n        \"final_display_message\": f\"{decision_summary} {recommended_action}\",\n        \"latest_snapshot\": {\n            \"timestamp\": safe_value(latest, \"timestamp\"),\n            \"water_temp\": water_temp,\n            \"salinity\": salinity,\n            \"ph_value\": ph_value,\n            \"oyster_heart_rate\": heart_rate,\n            \"conductivity\": conductivity,\n            \"tds\": tds,\n            \"heart_rate_quality\": heart_rate_quality,\n            \"event_label\": event_label,\n        },\n        \"triggered_rules\": triggers,\n        \"sensor_faults\": sensor_faults,\n        \"note\": \"B1 is a hard-threshold IoT baseline without LLM, RAG, multi-agent adjudication or case memory.\",\n    }\n    return {\n        **simple_output,\n        \"final_display_message\": final_output[\"final_display_message\"],\n        \"simple_output_json\": json.dumps(simple_output, ensure_ascii=False),\n        \"final_output_json\": json.dumps(final_output, ensure_ascii=False),\n    }\n"
+        code_language: python3
+        outputs:
+          final_route:
+            children: null
+            type: string
+          risk_level:
+            children: null
+            type: string
+          risk_type:
+            children: null
+            type: string
+          confidence:
+            children: null
+            type: number
+          decision_summary:
+            children: null
+            type: string
+          recommended_action:
+            children: null
+            type: string
+          final_display_message:
+            children: null
+            type: string
+          simple_output_json:
+            children: null
+            type: string
+          final_output_json:
+            children: null
+            type: string
+
+        selected: false
+        title: 传统硬阈值判断
+        type: code
+        variables:
+        - value_selector:
+          - '1777808755796'
+          - json
+          value_type: array[object]
+          variable: latest_data
+      height: 51
+      id: '1778901828368'
+      position:
+        x: 470.4784231768242
+        y: 294
+      positionAbsolute:
+        x: 470.4784231768242
+        y: 294
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        outputs:
+        - value_selector:
+          - '1778901828368'
+          - final_route
+          value_type: string
+          variable: final_route
+        - value_selector:
+          - '1778901828368'
+          - risk_level
+          value_type: string
+          variable: risk_level
+        - value_selector:
+          - '1778901828368'
+          - risk_type
+          value_type: string
+          variable: risk_type
+        - value_selector:
+          - '1778901828368'
+          - confidence
+          value_type: number
+          variable: confidence
+        - value_selector:
+          - '1778901828368'
+          - decision_summary
+          value_type: string
+          variable: decision_summary
+        - value_selector:
+          - '1778901828368'
+          - recommended_action
+          value_type: string
+          variable: recommended_action
+        - value_selector:
+          - '1778901828368'
+          - final_display_message
+          value_type: string
+          variable: final_display_message
+        - value_selector:
+          - '1778901828368'
+          - simple_output_json
+          value_type: string
+          variable: simple_output_json
+        - value_selector:
+          - '1778901828368'
+          - final_output_json
+          value_type: string
+          variable: final_output_json
+
+        selected: true
+        title: 输出
+        type: end
+      height: 272
+      id: '1778902099019'
+      position:
+        x: 772.4784231768242
+        y: 294
+      positionAbsolute:
+        x: 772.4784231768242
+        y: 294
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: 204.7300856329644
+      y: 214.6099837609122
+      zoom: 0.3789291416275998
+  rag_pipeline_variables: []

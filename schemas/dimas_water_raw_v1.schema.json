@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dimas.local/schemas/dimas_water_raw_v1.schema.json",
+  "title": "DI-MAS水质原始记录协议v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_id",
+    "run_id",
+    "tank_id",
+    "device_id",
+    "observed_at",
+    "received_at",
+    "sequence_number",
+    "measurements",
+    "quality",
+    "raw_payload"
+  ],
+  "properties": {
+    "schema_version": {"const": "dimas.water.raw.v1"},
+    "record_id": {"type": "string", "minLength": 1, "maxLength": 160},
+    "run_id": {"type": "string", "minLength": 1, "maxLength": 128},
+    "tank_id": {"type": "string", "minLength": 1, "maxLength": 64},
+    "device_id": {"type": "string", "minLength": 1, "maxLength": 128},
+    "observed_at": {"type": "string", "format": "date-time", "pattern": "Z$"},
+    "received_at": {"type": "string", "format": "date-time", "pattern": "Z$"},
+    "sequence_number": {"type": ["integer", "null"], "minimum": 0},
+    "measurements": {"$ref": "#/$defs/measurements"},
+    "quality": {"$ref": "#/$defs/quality"},
+    "raw_payload": {"type": "object"}
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "measurements": {
+            "anyOf": [
+              {"properties": {"temperature_c": {"type": "null"}}},
+              {"properties": {"salinity_ppt": {"type": "null"}}},
+              {"properties": {"ph": {"type": "null"}}},
+              {"properties": {"dissolved_oxygen_mg_l": {"type": "null"}}}
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "quality": {
+            "properties": {
+              "flags": {"contains": {"const": "partial_measurement"}}
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "nullableNumber": {"type": ["number", "null"]},
+    "measurements": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "temperature_c",
+        "salinity_ppt",
+        "ph",
+        "dissolved_oxygen_mg_l",
+        "dissolved_oxygen_saturation_pct",
+        "do_probe_temperature_c",
+        "conductivity_ms_cm",
+        "tds_mg_l"
+      ],
+      "properties": {
+        "temperature_c": {"$ref": "#/$defs/nullableNumber"},
+        "salinity_ppt": {"$ref": "#/$defs/nullableNumber"},
+        "ph": {"$ref": "#/$defs/nullableNumber"},
+        "dissolved_oxygen_mg_l": {"$ref": "#/$defs/nullableNumber"},
+        "dissolved_oxygen_saturation_pct": {"$ref": "#/$defs/nullableNumber"},
+        "do_probe_temperature_c": {"$ref": "#/$defs/nullableNumber"},
+        "conductivity_ms_cm": {"$ref": "#/$defs/nullableNumber"},
+        "tds_mg_l": {"$ref": "#/$defs/nullableNumber"}
+      }
+    },
+    "quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["time_basis", "clock_skew_seconds", "flags"],
+      "properties": {
+        "time_basis": {"enum": ["device", "server_received"]},
+        "clock_skew_seconds": {"type": "number", "minimum": 0},
+        "flags": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": ["partial_measurement", "clock_skew", "device_time_untrusted"]
+          }
+        }
+      }
+    }
+  }
+}
