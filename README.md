@@ -176,3 +176,5 @@ B6 工作流验证记录（见 `dify/validation/`）：
 ## 作者
 
 朱梓杨 · 广东海洋大学（信息与计算科学）
+
+GitHub: [@zzy-404](https://github.com/zzy-404) · 项目仓库: https://github.com/zzy-404/dimas-oyster-monitoring
