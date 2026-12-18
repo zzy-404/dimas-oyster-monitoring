@@ -100,14 +100,14 @@ def load_api_config(environ: Mapping[str, str]) -> ApiConfig:
         run_id=run_id,
         tank_id=tank_id,
         water_source_id=environ.get(
-            "DIMAS_WATER_SOURCE_ID", "mordeniot-6396"
+            "DIMAS_WATER_SOURCE_ID", "mordeniot-1001"
         ).strip(),
         dify_base_url=environ.get(
             "DIMAS_DIFY_BASE_URL", "http://127.0.0.1/v1"
         ).strip(),
         dify_api_key=api_key,
         workflow_version=environ.get(
-            "DIMAS_DIFY_WORKFLOW_VERSION", "DI-MAS-B6-v1.6.1"
+            "DIMAS_DIFY_WORKFLOW_VERSION", "oyster-monitoring-workflow-v1.6.1"
         ).strip(),
         replay_manifest=Path(
             environ.get(

@@ -140,7 +140,7 @@ async function openHeartProfile(oysterId: string): Promise<void> {
       <footer class="dashboard-footer">
         <span>{{ mode === 'live' ? '真实监测' : '演示回放' }}</span>
         <span>页面更新 {{ formatShanghaiTime(dashboard.generated_at) }}</span>
-        <span>工作流 DI-MAS-B6-v1.6.1</span>
+        <span>Dify 多智能体工作流</span>
       </footer>
     </main>
 

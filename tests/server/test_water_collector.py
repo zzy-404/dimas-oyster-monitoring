@@ -91,11 +91,11 @@ class WaterCollectorTests(unittest.TestCase):
             client,
             self.database,
             WaterCollectorConfig(
-                source_id="mordeniot-6396",
+                source_id="mordeniot-1001",
                 run_id="run_001",
                 tank_id="tank01",
-                device_id="mordeniot-6396",
-                host_id=6396,
+                device_id="mordeniot-1001",
+                host_id=1001,
                 experiment_start=experiment_start or self.experiment_start,
                 per_page=per_page,
                 page_spacing_seconds=0.1,
@@ -156,7 +156,7 @@ class WaterCollectorTests(unittest.TestCase):
         self.assertEqual(2, summary.page_count)
         self.assertEqual([0.1], sleeps)
         self.assertEqual(
-            ["mordeniot:6396:187488436", "mordeniot:6396:187488437"],
+            ["mordeniot:1001:187488436", "mordeniot:1001:187488437"],
             [record.record_id for record in records],
         )
 
@@ -208,7 +208,7 @@ class WaterCollectorTests(unittest.TestCase):
                     ]
                 )
                 summary = self.build_collector(client).sync_history(self.now)
-                source_status = self.database.fetch_source_status("mordeniot-6396")
+                source_status = self.database.fetch_source_status("mordeniot-1001")
                 self.assertEqual(expected_status, summary.status)
                 self.assertEqual(expected_status, source_status.sync_status)
                 self.assertEqual(category, source_status.last_error_category)
@@ -220,7 +220,7 @@ class WaterCollectorTests(unittest.TestCase):
         client = FakeVendorClient(realtime=realtime)
 
         summary = self.build_collector(client).sync_realtime(self.now)
-        status = self.database.fetch_source_status("mordeniot-6396")
+        status = self.database.fetch_source_status("mordeniot-1001")
 
         self.assertEqual("offline", summary.status)
         self.assertEqual("ok", status.sync_status)
@@ -247,7 +247,7 @@ class WaterCollectorTests(unittest.TestCase):
                 "data": {
                     "list": [
                         {
-                            "id": 6396,
+                            "id": 1001,
                             "name": "001-水质",
                             "status": "ONLINE",
                             "collection_interval_time": 60,
@@ -259,7 +259,7 @@ class WaterCollectorTests(unittest.TestCase):
         )
 
         summary = self.build_collector(client).sync_hosts(self.now)
-        status = self.database.fetch_source_status("mordeniot-6396")
+        status = self.database.fetch_source_status("mordeniot-1001")
 
         self.assertEqual("success", summary.status)
         self.assertEqual("001-水质", status.device_name)

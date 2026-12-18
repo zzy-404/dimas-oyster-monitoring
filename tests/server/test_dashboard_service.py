@@ -79,7 +79,7 @@ class DashboardServiceTests(unittest.TestCase):
             DashboardServiceConfig(
                 run_id="run_001",
                 tank_id="tank01",
-                workflow_version="DI-MAS-B6-v1.6.1",
+                workflow_version="oyster-monitoring-workflow-v1.6.1",
             ),
             clock=lambda: self.now,
         )

@@ -112,7 +112,7 @@ class VendorClientTests(unittest.TestCase):
         start = datetime(2026, 7, 30, 10, 0, tzinfo=timezone.utc)
         end = datetime(2026, 7, 30, 10, 10, tzinfo=timezone.utc)
 
-        payload = client.get_history(6396, start, end, page=1)
+        payload = client.get_history(1001, start, end, page=1)
 
         self.assertEqual(200, payload["code"])
         self.assertIn("files", session.calls[0])
@@ -122,7 +122,7 @@ class VendorClientTests(unittest.TestCase):
         )
         self.assertTrue(session.calls[0]["url"].endswith("/login/account_login"))
         self.assertTrue(session.calls[1]["url"].endswith("/history/list"))
-        self.assertEqual(6396, session.calls[1]["params"]["id"])
+        self.assertEqual(1001, session.calls[1]["params"]["id"])
 
     def test_valid_token_is_reused(self) -> None:
         client, session = self.build_client(
@@ -133,8 +133,8 @@ class VendorClientTests(unittest.TestCase):
             ]
         )
 
-        client.get_realtime(6396)
-        client.get_realtime(6396)
+        client.get_realtime(1001)
+        client.get_realtime(1001)
 
         self.assertEqual(3, len(session.calls))
         self.assertEqual(1, sum("account_login" in call["url"] for call in session.calls))
@@ -149,8 +149,8 @@ class VendorClientTests(unittest.TestCase):
             ]
         )
 
-        client.get_realtime(6396)
-        client.get_realtime(6396)
+        client.get_realtime(1001)
+        client.get_realtime(1001)
 
         self.assertEqual(2, sum("account_login" in call["url"] for call in session.calls))
         self.assertEqual("Bearer fresh", session.calls[-1]["headers"]["Authorization"])
@@ -165,7 +165,7 @@ class VendorClientTests(unittest.TestCase):
             ]
         )
 
-        result = client.get_realtime(6396)
+        result = client.get_realtime(1001)
 
         self.assertTrue(result["data"]["ok"])
         self.assertEqual(4, len(session.calls))
@@ -200,7 +200,7 @@ class VendorClientTests(unittest.TestCase):
         )
 
         with self.assertRaises(VendorApiError) as raised:
-            client.get_realtime(6396)
+            client.get_realtime(1001)
 
         self.assertEqual("network_error", raised.exception.category)
         self.assertTrue(raised.exception.retryable)
@@ -213,7 +213,7 @@ class VendorClientTests(unittest.TestCase):
         )
 
         with self.assertRaises(VendorApiError) as raised:
-            client.get_realtime(6396)
+            client.get_realtime(1001)
 
         self.assertEqual("invalid_json", raised.exception.category)
         self.assertEqual("invalid_json", str(raised.exception))
@@ -223,7 +223,7 @@ class VendorClientTests(unittest.TestCase):
         start = datetime(2026, 7, 30, tzinfo=timezone.utc)
 
         with self.assertRaisesRegex(ValueError, "开始时间必须早于结束时间"):
-            client.get_history(6396, start, start)
+            client.get_history(1001, start, start)
 
         self.assertEqual([], session.calls)
 
@@ -246,7 +246,7 @@ class VendorClientTests(unittest.TestCase):
         client._token = VendorToken("old-token", NOW + timedelta(hours=1))
 
         with ThreadPoolExecutor(max_workers=2) as executor:
-            results = list(executor.map(lambda _: client.get_realtime(6396), range(2)))
+            results = list(executor.map(lambda _: client.get_realtime(1001), range(2)))
 
         self.assertEqual([True, True], [item["data"]["ok"] for item in results])
         self.assertEqual(1, session.login_calls)

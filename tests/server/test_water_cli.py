@@ -22,7 +22,7 @@ class FakeVendorClient:
             "data": {
                 "list": [
                     {
-                        "id": 6396,
+                        "id": 1001,
                         "name": "001-水质",
                         "status": "OFFLINE",
                         "collection_interval_time": 60,
@@ -62,7 +62,7 @@ class WaterCliTests(unittest.TestCase):
         return {
             "DIMAS_WATER_ACCOUNT": "account",
             "DIMAS_WATER_PASSWORD": "secret",
-            "DIMAS_WATER_HOST_ID": "6396",
+            "DIMAS_WATER_HOST_ID": "1001",
             "DIMAS_RUN_ID": "run_001",
             "DIMAS_EXPERIMENT_START": "2026-07-30T00:00:00+08:00",
         }

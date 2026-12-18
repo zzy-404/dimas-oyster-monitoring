@@ -34,7 +34,7 @@ class SyncDatabaseTests(unittest.TestCase):
 
     def test_sync_attempts_are_appended(self) -> None:
         first = SyncAttempt(
-            source_id="mordeniot-6396",
+            source_id="mordeniot-1001",
             endpoint="history",
             started_at="2026-07-31T00:00:00Z",
             finished_at="2026-07-31T00:00:01Z",
@@ -48,7 +48,7 @@ class SyncDatabaseTests(unittest.TestCase):
             error_category=None,
         )
         second = SyncAttempt(
-            source_id="mordeniot-6396",
+            source_id="mordeniot-1001",
             endpoint="realtime",
             started_at="2026-07-31T00:05:00Z",
             finished_at="2026-07-31T00:05:01Z",
@@ -74,8 +74,8 @@ class SyncDatabaseTests(unittest.TestCase):
 
     def test_source_status_is_upserted_and_read_as_dataclass(self) -> None:
         initial = SourceStatus(
-            source_id="mordeniot-6396",
-            host_id=6396,
+            source_id="mordeniot-1001",
+            host_id=1001,
             device_name=None,
             platform_status=None,
             sync_status="failed",
@@ -87,8 +87,8 @@ class SyncDatabaseTests(unittest.TestCase):
             updated_at="2026-07-31T00:00:00Z",
         )
         recovered = SourceStatus(
-            source_id="mordeniot-6396",
-            host_id=6396,
+            source_id="mordeniot-1001",
+            host_id=1001,
             device_name="001-水质",
             platform_status="ONLINE",
             sync_status="ok",

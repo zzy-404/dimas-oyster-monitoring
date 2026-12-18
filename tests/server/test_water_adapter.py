@@ -34,7 +34,7 @@ class WaterAdapterTests(unittest.TestCase):
         sample = parse_history_payload(self.load_payload()).samples[-1]
         record = build_water_record(
             sample,
-            AdapterConfig("run_001", "tank01", "mordeniot-6396", 6396),
+            AdapterConfig("run_001", "tank01", "mordeniot-1001", 1001),
             datetime(2026, 7, 30, 2, 38, 5, tzinfo=timezone.utc),
         )
         self.assertEqual(25.9, record.measurements.temperature_c)
@@ -52,7 +52,7 @@ class WaterAdapterTests(unittest.TestCase):
         sample = parse_history_payload(payload).samples[-1]
         record = build_water_record(
             sample,
-            AdapterConfig("run_001", "tank01", "mordeniot-6396", 6396),
+            AdapterConfig("run_001", "tank01", "mordeniot-1001", 1001),
             datetime(2026, 7, 30, 2, 38, 5, tzinfo=timezone.utc),
         )
         self.assertIsNone(record.measurements.dissolved_oxygen_mg_l)

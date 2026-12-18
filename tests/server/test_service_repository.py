@@ -132,7 +132,7 @@ class ServiceRepositoryTests(unittest.TestCase):
             run_id="run_001",
             tank_id="tank01",
             data_source="replay",
-            workflow_version="DI-MAS-B6-v1.6.1",
+            workflow_version="oyster-monitoring-workflow-v1.6.1",
             status="running",
             started_at="2026-07-31T00:20:00Z",
             finished_at=None,
@@ -158,12 +158,12 @@ class ServiceRepositoryTests(unittest.TestCase):
         )
 
         stored = self.repository.find_successful_analysis(
-            "window-001", "DI-MAS-B6-v1.6.1"
+            "window-001", "oyster-monitoring-workflow-v1.6.1"
         )
         self.assertIsNone(
             self.repository.find_successful_analysis(
                 "window-001",
-                "DI-MAS-B6-v1.6.1",
+                "oyster-monitoring-workflow-v1.6.1",
                 data_source="live",
             )
         )
@@ -171,7 +171,7 @@ class ServiceRepositoryTests(unittest.TestCase):
             stored,
             self.repository.find_successful_analysis(
                 "window-001",
-                "DI-MAS-B6-v1.6.1",
+                "oyster-monitoring-workflow-v1.6.1",
                 data_source="replay",
             ),
         )
@@ -191,7 +191,7 @@ class ServiceRepositoryTests(unittest.TestCase):
             run_id="run_001",
             tank_id="tank01",
             data_source="replay",
-            workflow_version="DI-MAS-B6-v1.6.1",
+            workflow_version="oyster-monitoring-workflow-v1.6.1",
             status="succeeded",
             started_at="2026-07-31T00:30:00Z",
             finished_at="2026-07-31T00:30:02Z",

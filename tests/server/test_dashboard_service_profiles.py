@@ -22,7 +22,7 @@ class DashboardHeartProfilesTests(unittest.TestCase):
             config=DashboardServiceConfig(
                 run_id="formal_30d_01",
                 tank_id="tank01",
-                workflow_version="DI-MAS-B6-v1.6.1",
+                workflow_version="oyster-monitoring-workflow-v1.6.1",
             ),
         )
 

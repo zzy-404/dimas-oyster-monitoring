@@ -3,7 +3,7 @@
   "mess": "获取成功",
   "data": {
     "device_info": {
-      "id": 6396,
+      "id": 1001,
       "collection_interval_time": 60,
       "ts_time": "2026-07-30 10:37:58",
       "name": "001-水质",

@@ -4,7 +4,7 @@
 
 ## 一、在 Dify 中运行
 
-1. 打开 `DI-MAS-B6-v1.6.1-memory-policy-hardening` 工作流。
+1. 导入 `dify/oyster-monitoring-workflow.yml`，并打开名称为 `oyster-monitoring-workflow` 的工作流。
 2. 点击“运行”，找到唯一输入变量 `window_payload`。
 3. 打开一个 JSON 文件，全选其完整内容并粘贴到 `window_payload`。
 4. 运行后重点查看 `analysis_route`、`status`、`risk_type`、`summary`、`action`、`trigger_reasons`和`needs_human_review`。

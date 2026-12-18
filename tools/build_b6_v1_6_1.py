@@ -14,12 +14,7 @@ except ModuleNotFoundError:
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_DESTINATION = (
-    ROOT
-    / "基线模型和消融模型"
-    / "最终版"
-    / "DI-MAS-B6-v1.6.1-memory-policy-hardening.yml"
-)
+DEFAULT_DESTINATION = ROOT / "dify" / "oyster-monitoring-workflow.yml"
 
 BIOLOGICAL_CASE_TYPES = {
     "water_quality_shift",
@@ -247,11 +242,10 @@ def _append_deterministic_memory_rule(node: dict[str, Any]) -> None:
 
 def build_workflow() -> dict[str, Any]:
     workflow = copy.deepcopy(v16.build_workflow())
-    workflow["app"]["name"] = "DI-MAS-B6-v1.6.1-memory-policy-hardening"
+    workflow["app"]["name"] = "oyster-monitoring-workflow"
     workflow["app"]["description"] = (
-        "B6 v1.6.1病例记忆加固版：保留v1.6全部时间上下文与双领域二审拓扑，"
-        "以确定性病例准入替代大模型自愿候选，排除纯传感器异常，并将待审核病例"
-        "压缩为单病例单分段的中文病例卡。"
+        "牡蛎养殖多智能体监测与分析工作流：结合水质、生理和传感器领域分析，"
+        "通过跨领域仲裁、条件复核和人工审核管理分析结果。"
     )
     nodes = workflow["workflow"]["graph"]["nodes"]
     by_title = {node["data"].get("title", ""): node for node in nodes}

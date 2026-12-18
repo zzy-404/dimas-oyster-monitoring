@@ -42,7 +42,7 @@ class DemoDatabaseTests(unittest.TestCase):
                 self.assertEqual(0, len(repository.list_open_alerts("demo_run", "tank01", "live")))
                 self.assertEqual(1, len(repository.list_open_alerts("demo_run", "tank01", "replay")))
                 self.assertEqual(2, len(repository.list_pending_review_tasks("demo_run", "tank01", "replay")))
-                self.assertEqual("ONLINE", database.fetch_source_status("mordeniot-6396").platform_status)
+                self.assertEqual("ONLINE", database.fetch_source_status("mordeniot-1001").platform_status)
 
             self.assertEqual(180, summary.water_records)
             self.assertFalse(summary.heart_seeded)

@@ -161,8 +161,8 @@ def create_demo_database(
 
         database.upsert_source_status(
             SourceStatus(
-                source_id="mordeniot-6396",
-                host_id=6396,
+                source_id="mordeniot-1001",
+                host_id=1001,
                 device_name="软件演示水质主机",
                 platform_status="ONLINE",
                 sync_status="ok",
@@ -183,7 +183,7 @@ def create_demo_database(
             run_id=run_id,
             tank_id="tank01",
             data_source="replay",
-            workflow_version="DI-MAS-B6-v1.6.1",
+            workflow_version="oyster-monitoring-workflow-v1.6.1",
             status="succeeded",
             started_at=utc_text(analysis_finished - timedelta(seconds=3)),
             finished_at=utc_text(analysis_finished),

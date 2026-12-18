@@ -1,9 +1,9 @@
 app:
-  description: B6 v1.6.1病例记忆加固版：保留v1.6全部时间上下文与双领域二审拓扑，以确定性病例准入替代大模型自愿候选，排除纯传感器异常，并将待审核病例压缩为单病例单分段的中文病例卡。
+  description: 牡蛎养殖多智能体监测与分析工作流：结合水质、生理和传感器领域分析，通过跨领域仲裁、条件复核和人工审核管理分析结果。
   icon: 🤖
   icon_background: '#D1E0FF'
   mode: workflow
-  name: DI-MAS-B6-v1.6.1-memory-policy-hardening
+  name: oyster-monitoring-workflow
   use_icon_as_answer_icon: false
 dependencies:
 - current_identifier: null

@@ -3185,7 +3185,7 @@ workflow:
               ,\n  \"indexing_technique\": \"high_quality\",\n  \"process_rule\":\
               \ {\n    \"mode\": \"automatic\"\n  }\n}"
           type: json
-        headers: 'Authorization:Bearer dataset-Q0h7AWhXxraqJrGY2jCBx3Lv
+        headers: 'Authorization:Bearer <已撤销令牌占位符>
 
           Content-Type:application/json'
         method: post
@@ -3430,7 +3430,7 @@ workflow:
               ,\n  \"indexing_technique\": \"high_quality\",\n  \"process_rule\":\
               \ {\n    \"mode\": \"automatic\"\n  }\n}"
           type: json
-        headers: 'Authorization:Bearer dataset-Q0h7AWhXxraqJrGY2jCBx3Lv
+        headers: 'Authorization:Bearer <已撤销令牌占位符>
 
           Content-Type:application/json'
         method: post

@@ -34,7 +34,7 @@ class DashboardServiceConfig:
     run_id: str
     tank_id: str
     workflow_version: str
-    water_source_id: str = "mordeniot-6396"
+    water_source_id: str = "mordeniot-1001"
 
     def __post_init__(self) -> None:
         if not self.run_id or not self.workflow_version:
